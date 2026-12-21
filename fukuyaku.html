@@ -1,0 +1,1781 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>服薬情報等提供書（トレーシングレポート）作成</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#eef3f4; --panel:#ffffff; --panel2:#f4f8f8; --ink:#18323a; --sub:#5b737c;
+--line:#cfdde1; --accent:#0e7c86; --accent-d:#0a5f67; --accent-soft:#e0f0f1;
+--warn-bg:#fff4e0; --warn-line:#e0a83c; --warn-ink:#7a5200;
+--danger-bg:#fdecec; --danger-line:#d9534f; --danger-ink:#8c1d18;
+--ok-bg:#e7f4ec; --ok-line:#3d9970; --ok-ink:#1d5c3d;
+--out-bg:#fbfdfd; --radius:14px;
+--shadow:0 1px 3px rgba(24,50,58,0.08),0 6px 18px rgba(24,50,58,0.05);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#101a1d; --panel:#1a272b; --panel2:#1f2f34; --ink:#e3edef; --sub:#9db4bb;
+--line:#33474e; --accent:#2fb3bf; --accent-d:#7fd3db; --accent-soft:#173a3f;
+--warn-bg:#3a2f14; --warn-line:#c99a35; --warn-ink:#f2d492;
+--danger-bg:#3d1a18; --danger-line:#e07a74; --danger-ink:#f6c0bb;
+--ok-bg:#173328; --ok-line:#4cb183; --ok-ink:#a9dfc4;
+--out-bg:#162226; --shadow:0 1px 3px rgba(0,0,0,0.35);
+}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+font-size:15px; line-height:1.6;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 14px 36px}
+.privacy{
+display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:var(--radius);
+padding:9px 14px;margin-top:14px;font-size:13.5px;
+}
+.privacy>p{margin:0;flex:1 1 300px}
+.privacy strong{color:var(--accent-d)}
+.reset-btn{
+min-height:40px;padding:7px 16px;border-radius:10px;border:1.5px solid var(--accent);
+background:var(--panel);color:var(--accent-d);font-weight:700;
+}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mode-tabs>button{
+min-height:52px;border-radius:var(--radius);border:2px solid var(--line);
+background:var(--panel);font-weight:900;font-size:16px;padding:8px;
+box-shadow:var(--shadow);color:var(--sub);
+}
+.mode-tabs>button>small{display:block;font-weight:500;font-size:12.5px;margin-top:1px}
+.mode-tabs>button.active{border-color:var(--accent);background:var(--accent);color:#fff}
+.calc-note{
+border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);
+border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.55;
+}
+.calc-note strong{font-weight:900}
+.calc-note .how{display:block;font-size:12.5px;opacity:.9}
+.phone-ico{width:1.05em;height:1.05em;vertical-align:-0.16em;margin-right:4px;color:#1f6fd6}
+@media (prefers-color-scheme: dark){.phone-ico{color:#6db3f2}}
+.calc-note.danger{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:16px;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
+section.card{
+background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+box-shadow:var(--shadow);padding:16px;margin-bottom:14px;
+}
+h2{font-size:16.5px;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+h2>.num{
+flex:none;width:25px;height:25px;border-radius:50%;background:var(--accent);color:#fff;
+display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:900;
+}
+.lead{margin:-4px 0 12px;color:var(--sub);font-size:13px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.flabel{font-weight:700;font-size:14px;margin-bottom:6px;display:block}
+.flabel>.opt{font-weight:500;color:var(--sub);font-size:12.5px;margin-left:6px}
+.note{font-size:12.5px;color:var(--sub);margin:5px 0 0}
+.hint{font-size:12.5px;color:var(--sub);margin:-2px 0 7px;line-height:1.55}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg>label{position:relative;display:inline-flex}
+.seg>label>input{position:absolute;inset:0;cursor:pointer;margin:0;appearance:none;-webkit-appearance:none;background:transparent;border:0}
+.pill{
+display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;
+border:1.5px solid var(--line);background:var(--panel2);font-weight:500;font-size:14px;
+}
+.seg>label>input:checked+.pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.seg>label>input:focus-visible+.pill{outline:3px solid var(--accent);outline-offset:2px}
+.chipgrid{display:flex;flex-wrap:wrap;gap:8px}
+.chipgrid>label{position:relative;display:inline-flex}
+.chipgrid>label>input{position:absolute;inset:0;cursor:pointer;margin:0;appearance:none;-webkit-appearance:none;background:transparent;border:0}
+.chipgrid .pill{min-height:40px;padding:7px 14px;font-size:13.5px}
+.chipgrid>label>input:checked+.pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.chipgrid>label>input:checked+.pill::before{content:"✓ ";font-weight:900}
+.chipgrid>label>input:focus-visible+.pill{outline:3px solid var(--accent);outline-offset:2px}
+/* 症状チップは「あるものだけタップ」。選択中だけ赤（未選択＝なし） */
+.chipgrid.danger-chips{align-items:stretch}
+.chipgrid.danger-chips>label{flex:1 1 220px;max-width:100%}
+.chipgrid.danger-chips .pill{width:100%}
+.chipgrid.danger-chips>label>input:checked+.pill{background:var(--danger-line);border-color:var(--danger-line)}
+.chipgrid.closing-chips{align-items:stretch}
+.chipgrid.closing-chips>label{flex:1 1 230px;max-width:100%}
+.chipgrid.closing-chips .pill{width:100%}
+.pill-stack{flex-direction:column;align-items:flex-start;gap:1px;border-radius:18px;padding-top:7px;padding-bottom:7px}
+.pill-stack>small{font-size:11.5px;font-weight:400;opacity:.85;line-height:1.45}
+.chipgrid>label>input:checked+.pill-stack::before{content:none}
+.chipgrid>label>input:checked+.pill-stack>span::before{content:"✓ ";font-weight:900}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+input[type="text"],input[type="number"],input[type="month"],select,textarea{
+width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;
+background:var(--panel);font-size:15px;
+}
+textarea{resize:vertical;line-height:1.65}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.inline-num{display:flex;align-items:center;gap:8px}
+.inline-num>input{width:110px}
+.subfields{margin-top:9px}
+[hidden]{display:none!important}
+.warnings{display:grid;gap:8px;margin-bottom:12px}
+.warnings:empty{margin-bottom:0}
+.warn{
+border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);
+border-radius:10px;padding:7px 13px;font-size:13.5px;line-height:1.55;
+}
+.warn.danger{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink);font-weight:700;font-size:14.5px;padding:11px 15px;border-radius:var(--radius)}
+.out-col{position:sticky;top:12px}
+@media (max-width:920px){.out-col{position:static}}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;flex-wrap:wrap}
+.out-head>h3{margin:0;font-size:15px}
+h3>.tag{
+display:inline-block;background:var(--accent);color:#fff;border-radius:6px;
+padding:1px 8px;font-size:12.5px;font-weight:900;margin-right:7px;vertical-align:2px;
+}
+.copy-btn{
+min-height:44px;padding:8px 20px;border-radius:10px;border:1.5px solid var(--accent);
+background:var(--panel);color:var(--accent-d);font-weight:900;font-size:14.5px;
+}
+.copy-btn.next{
+background:var(--accent);color:#fff;padding:8px 24px;
+box-shadow:0 0 0 3px var(--accent-soft),0 0 0 5px var(--accent);
+}
+.copy-btn.copied{background:var(--ok-line);border-color:var(--ok-line);color:#fff;box-shadow:none}
+.copy-status{
+margin:0 0 12px;padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:700;
+background:var(--accent-soft);color:var(--accent-d);border:1.5px solid var(--accent);
+}
+.copy-status.done{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-line)}
+.out-text{background:var(--out-bg);font-size:14.5px}
+.charcount{font-size:12px;color:var(--sub);text-align:right;margin-top:3px}
+.cat-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cat-list>button{
+min-height:40px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);
+background:var(--panel2);font-weight:700;font-size:13.5px;
+}
+.cat-list>button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat-list>button.xcat{border-color:var(--danger-line);color:var(--danger-ink)}
+.cat-list>button.xcat.active{background:var(--danger-line);border-color:var(--danger-line);color:#fff}
+.pat-list{display:grid;gap:8px;margin-bottom:14px}
+.pat-list>button{
+min-height:46px;text-align:left;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);
+background:var(--panel2);font-size:14.5px;font-weight:500;
+}
+.pat-list>button.active{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.badge-x{display:inline-block;background:var(--danger-line);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;margin-left:8px;vertical-align:1px}
+.badge-ok{display:inline-block;background:var(--ok-line);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;margin-left:8px;vertical-align:1px}
+details.steps{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:2px 16px;margin-bottom:14px}
+details.steps>summary{min-height:46px;display:flex;align-items:center;font-weight:900;font-size:15px;cursor:pointer;list-style:none}
+details.steps>summary::-webkit-details-marker{display:none}
+details.steps>summary::after{content:"▸";margin-left:auto;color:var(--accent);font-size:18px}
+details.steps[open]>summary::after{content:"▾"}
+details.steps>ol{margin:2px 0 14px;padding-left:1.5em}
+details.steps>ol>li{margin-bottom:6px;font-size:14px}
+.trap{color:var(--danger-ink);font-weight:700}
+.foot-note{color:var(--sub);font-size:12.5px;text-align:center;margin:6px 0 0}
+
+.notice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:9px}
+.notice-grid>button{min-height:60px;text-align:left;padding:11px 15px;border-radius:12px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent-d);font-weight:900;font-size:15px;line-height:1.5}
+.notice-grid>button small{display:block;font-weight:500;color:var(--sub);font-size:12.5px;margin-top:2px}
+.notice-grid>button.xnotice{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink)}
+.subhead{font-size:14px;font-weight:900;margin:14px 0 7px}
+.subhead:first-of-type{margin-top:2px}
+.search-row{margin-bottom:12px}
+.pat-row{display:flex;gap:7px;align-items:stretch}
+.pat-row>.pat-main{flex:1;min-height:46px;text-align:left;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel2);font-size:14.5px;font-weight:500}
+.pat-row>.pat-main.active{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.pat-row>.pat-main small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.star-btn{flex:none;width:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-size:20px;color:var(--sub)}
+.star-btn.pinned{color:#e0a83c;border-color:#e0a83c;background:var(--warn-bg)}
+.point-box{border:1.5px solid var(--ok-line);background:var(--ok-bg);color:var(--ok-ink);border-radius:10px;padding:8px 13px;font-size:13.5px;margin-bottom:12px;line-height:1.55}
+.point-box.xpoint{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink)}
+details.example{border:1px solid var(--line);border-radius:10px;padding:2px 13px;margin-bottom:14px;background:var(--panel2)}
+details.example>summary{min-height:40px;display:flex;align-items:center;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--sub)}
+details.example p{font-size:13px;color:var(--sub);margin:0 0 9px;line-height:1.65}
+details.example p strong{color:var(--ink)}
+.req{color:var(--danger-ink);font-weight:900;font-size:12px;margin-left:6px}
+.extra-inputs{margin-top:10px;display:grid;gap:10px}
+.other-wrap{margin-top:8px}
+.empty-note{color:var(--sub);font-size:13.5px;margin:0 0 12px}
+details.cat-acc{border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--panel)}
+details.cat-acc>summary{
+min-height:54px;display:flex;align-items:center;gap:8px;padding:10px 14px;
+font-weight:900;font-size:15px;cursor:pointer;list-style:none;
+}
+details.cat-acc>summary::-webkit-details-marker{display:none}
+details.cat-acc>summary::after{content:"▸";color:var(--accent);font-size:19px;flex:none}
+details.cat-acc[open]>summary::after{content:"▾"}
+details.cat-acc[open]{border-color:var(--accent)}
+details.cat-acc.xcat>summary{color:var(--danger-ink)}
+.cat-count{margin-left:auto;color:var(--sub);font-size:12.5px;font-weight:500;flex:none}
+.badge-sel{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;flex:none}
+.cat-acc-body{padding:2px 10px 10px}
+.cat-acc-body .pat-list{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="mode-tabs" role="tablist" aria-label="モード">
+<button type="button" id="modeBtnA" class="active">2ロ リフィル<small>整形外科リフィルの聞き取り（20点）</small></button>
+<button type="button" id="modeBtnB">2イ パターン集<small>通常処方の文例から選ぶ（20点／一部算定×）</small></button>
+</div>
+
+<p class="calc-note" id="calcNote" role="note"></p>
+
+<div class="layout">
+<div class="in-col">
+
+<!-- ===== モードA ===== -->
+<div id="panelA">
+<form id="formA" autocomplete="off">
+<section class="card">
+<h2><span class="num">1</span>薬</h2>
+<div class="field">
+<span class="flabel">薬<span class="opt">症状の例を切り替えるためだけ・報告書には出ません</span></span>
+<div class="seg" role="radiogroup" aria-label="薬（症状の例を切り替えるためだけ・報告書には出ません）">
+<label><input type="radio" name="drug" value="alpha"><span class="pill">アルファカルシドール</span></label>
+<label><input type="radio" name="drug" value="elde" checked><span class="pill">エルデカルシトール</span></label>
+<label><input type="radio" name="drug" value="bazed"><span class="pill">バゼドキシフェン＋エルデカルシトール</span></label>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num">2</span>聞き取り</h2>
+<p class="lead">初期値は「問題なし」側です。症状・変化はあるものだけタップしてください。問題がなければ、そのまま右（下）の生成文をコピーできます。</p>
+
+<div class="grid2">
+<div class="field">
+<span class="flabel">残薬</span>
+<div class="seg" role="radiogroup" aria-label="残薬">
+<label><input type="radio" name="zanyaku" value="none" checked><span class="pill">なし（飲み切り）</span></label>
+<label><input type="radio" name="zanyaku" value="ari"><span class="pill">あり</span></label>
+</div>
+<div class="subfields" id="zanyakuWrap" hidden>
+<span class="flabel" style="font-size:13px">残薬量<span class="opt">だいたいで可</span></span>
+<div class="seg" role="radiogroup" aria-label="残薬量" style="margin-bottom:8px">
+<label><input type="radio" name="zanyakuDaysChip" value="約3"><span class="pill">約3日分</span></label>
+<label><input type="radio" name="zanyakuDaysChip" value="約7"><span class="pill">約1週間分</span></label>
+<label><input type="radio" name="zanyakuDaysChip" value="約14"><span class="pill">約2週間分</span></label>
+<label><input type="radio" name="zanyakuDaysChip" value="約30"><span class="pill">約1か月分</span></label>
+<label><input type="radio" name="zanyakuDaysChip" value="__other__"><span class="pill">その他（自由入力）</span></label>
+</div>
+<div class="other-wrap" id="zanyakuDaysOtherWrap" hidden>
+<div class="inline-num"><input type="number" id="zanyakuDays" min="1" max="365" inputmode="numeric" aria-label="残薬の日数"><span>日分</span></div>
+</div>
+<select id="zanyakuReason" aria-label="残薬の理由">
+<option value="飲み忘れ">理由：飲み忘れ</option>
+<option value="自己判断で休んだ">理由：自己判断で休んだ</option>
+<option value="体調不良">理由：体調不良</option>
+<option value="other">理由：その他</option>
+</select>
+<div id="zanyakuReasonOtherWrap" hidden style="margin-top:8px">
+<input type="text" id="zanyakuReasonOther" placeholder="理由を入力" aria-label="残薬の理由（その他）">
+</div>
+</div>
+</div>
+<div class="field">
+<span class="flabel">飲み忘れ<span class="opt">任意</span></span>
+<div class="seg" role="radiogroup" aria-label="飲み忘れ">
+<label><input type="radio" name="forgetChip" value="1〜2"><span class="pill">月1〜2回</span></label>
+<label><input type="radio" name="forgetChip" value="3〜5"><span class="pill">月3〜5回</span></label>
+<label><input type="radio" name="forgetChip" value="10"><span class="pill">月10回程度</span></label>
+<label><input type="radio" name="forgetChip" value="__other__"><span class="pill">その他（自由入力）</span></label>
+</div>
+<div class="other-wrap" id="forgetOtherWrap" hidden>
+<div class="inline-num"><span>月</span><input type="number" id="forget" min="0" max="31" inputmode="numeric" aria-label="飲み忘れ（月○回）"><span>回程度</span></div>
+</div>
+</div>
+</div>
+
+<div class="field">
+<span class="flabel">気になる症状・変化<span class="opt"><svg class="phone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>電話ではこの順に聞く・あるものだけタップ（なければ触らない＝「なし」で生成）</span></span>
+<div class="chipgrid danger-chips" id="symptomChips">
+<label><input type="checkbox" name="symptomChip" value="selfStop"><span class="pill pill-stack"><span>自己中断</span><small>「自己判断でやめたり減らしたりしていませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="fall"><span class="pill pill-stack"><span>転倒・骨折</span><small>「転んだり、骨折したりしていませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="backPain"><span class="pill pill-stack"><span>腰背部痛の悪化</span><small>「腰や背中の痛みは悪くなっていませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="hyperCa"><span class="pill pill-stack"><span>高カルシウム血症を疑う症状</span><small>「だるさ・吐き気・のどの渇きなどはありませんか」<br>倦怠感・イライラ感・嘔気・口渇感・食欲減退・便秘・意識障害</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="legPain"><span class="pill pill-stack"><span>下肢の疼痛・浮腫</span><small>「足の痛みや腫れはありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="dyspnea"><span class="pill pill-stack"><span>突然の呼吸困難・胸痛</span><small>「急な息苦しさや胸の痛みはありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="vision"><span class="pill pill-stack"><span>急性視力障害</span><small>「見え方の異常はありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="hotFlash"><span class="pill pill-stack"><span>ほてり・下肢痙攣</span><small>「ほてりや足のつりはありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="surgery"><span class="pill pill-stack"><span>手術・入院・長期安静の予定</span><small>「手術や入院、長く安静にする予定はありませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="other"><span class="pill pill-stack"><span>その他</span><small>「その他、体調の変化はありませんか」</small></span></label>
+</div>
+<div class="subfields" id="symptomWrap" hidden>
+<textarea id="symptomDetail" rows="2" placeholder="詳細：内容と時期（例：1週間前から倦怠感と口渇感あり／先月、自宅で転倒し打撲／2週間前から自己判断で中断）" aria-label="症状・変化の詳細"></textarea>
+</div>
+</div>
+
+<div class="field">
+<span class="flabel">併用薬・サプリメントの変更</span>
+<p class="hint">カルシウム製剤・ビタミンDサプリの使用開始・中止もここに含みます。</p>
+<div class="seg" role="radiogroup" aria-label="併用薬・サプリメントの変更">
+<label><input type="radio" name="concom" value="none" checked><span class="pill">なし</span></label>
+<label><input type="radio" name="concom" value="ari"><span class="pill">あり</span></label>
+</div>
+<div class="subfields" id="concomWrap" hidden>
+<div class="seg" role="radiogroup" aria-label="併用薬・サプリメント変更の内容">
+<label><input type="radio" name="concomChip" value="他院でカルシウム製剤が開始"><span class="pill">他院でカルシウム製剤が開始</span></label>
+<label><input type="radio" name="concomChip" value="ビタミンDサプリを使用中"><span class="pill">ビタミンDサプリを使用中</span></label>
+<label><input type="radio" name="concomChip" value="カルシウムサプリを使用中"><span class="pill">カルシウムサプリを使用中</span></label>
+<label><input type="radio" name="concomChip" value="他院で新しい薬が開始"><span class="pill">他院で新しい薬が開始</span></label>
+<label><input type="radio" name="concomChip" value="市販薬を使用開始"><span class="pill">市販薬を使用開始</span></label>
+<label><input type="radio" name="concomChip" value="__other__"><span class="pill">その他（自由入力）</span></label>
+</div>
+<div class="other-wrap" id="concomOtherWrap" hidden>
+<input type="text" id="concomDetail" placeholder="内容を入力" aria-label="併用薬・サプリメント変更の内容（その他）">
+</div>
+</div>
+</div>
+
+<div class="field">
+<label class="flabel" for="blood">最後の採血<span class="opt">任意・分かる範囲で</span></label>
+<input type="month" id="blood">
+<p class="note">活性型ビタミンD製剤は血清カルシウム値の定期測定（3〜6か月に1回程度）が添付文書にあります。</p>
+</div>
+
+<div class="field">
+<span class="flabel">継続服用の工夫<span class="opt">任意・複数選択可</span></span>
+<div class="chipgrid" id="kufuChips">
+<label><input type="checkbox" name="kufu" value="服薬カレンダーを使用"><span class="pill">服薬カレンダーを使用</span></label>
+<label><input type="checkbox" name="kufu" value="一包化"><span class="pill">一包化</span></label>
+<label><input type="checkbox" name="kufu" value="お薬ケース（ピルケース）を使用"><span class="pill">お薬ケース（ピルケース）を使用</span></label>
+<label><input type="checkbox" name="kufu" value="家族の見守り"><span class="pill">家族の見守り</span></label>
+<label><input type="checkbox" name="kufu" value="食事とセットで服用"><span class="pill">食事とセットで服用</span></label>
+<label><input type="checkbox" name="kufu" value="スマホのアラーム・リマインダー"><span class="pill">スマホのアラーム・リマインダー</span></label>
+<label><input type="checkbox" name="kufu" value="飲み忘れ防止のため置き場所を固定"><span class="pill">置き場所を固定</span></label>
+<label><input type="checkbox" id="kufuOtherCheck" value="その他"><span class="pill">その他</span></label>
+</div>
+<div class="subfields" id="kufuOtherWrap" hidden>
+<input type="text" id="kufuOther" placeholder="工夫の内容" aria-label="継続服用の工夫（その他）">
+</div>
+</div>
+
+<div class="field">
+<label class="flabel" for="freeNote">自由所見<span class="opt">任意</span></label>
+<textarea id="freeNote" rows="2" placeholder="その他、処方医へ伝えたいことがあれば"></textarea>
+</div>
+
+<div class="field">
+<span class="flabel">提案文の締め</span>
+<p class="hint">初期値は確認依頼型です。受診勧奨が必要な症状を選ぶと受診勧奨型になります。目的に合わせて手動でも切り替えられ、提案文の末尾だけが差し替わります。</p>
+<div class="chipgrid closing-chips" id="closingChipsA"></div>
+</div>
+</section>
+</form>
+</div>
+
+<!-- ===== モードB ===== -->
+<div id="panelB" hidden>
+<section class="card">
+<h2><span class="num">1</span>こんなときは2イかも</h2>
+<p class="lead">鑑査・投薬の合間に当てはまるものがあればタップしてください。対応する文例が開いて、すぐ入力できます。</p>
+<div class="notice-grid" id="noticeList"></div>
+</section>
+<details class="steps">
+<summary>残薬の拾い上げ手順</summary>
+<ol>
+<li><strong>声かけは全員に1文だけ</strong>：投薬時に「お薬、余ってませんか」と聞く（定期薬・多剤の人は特に）</li>
+<li><strong>余ってたら3つだけ聞く</strong>：量・理由・次回も要るかどうか。量はだいたいでよく、正確に数えさせない</li>
+<li><strong>要るかどうかで分ける</strong>：要らない場合は同意を取り（「先生に文書でお伝えしてもいいですか」）、「不要」の3件から文例を選ぶ。薬は必要だけど余っている場合は、疑義照会で日数調整（報告書は出さない）</li>
+<li><strong>不要の場合</strong>：紙を直接渡し、薬歴OPに📣の1文を残す。算定は次回来局時</li>
+<li><strong>次回確認する</strong>：処方が調整されたか、残薬が減ったかを確認する（経過報告になることもある）</li>
+</ol>
+</details>
+<section class="card">
+<h2><span class="num">2</span>患者メモを貼る<span style="font-size:13px;color:var(--sub);font-weight:500">任意</span></h2>
+<p class="lead">聞き取りメモを貼ると、キーワードから合う文例候補を出します。AI生成はせず、キーワード照合のみです。メモは保存・送信されず、リロードで消えます。患者名などの個人情報は貼らないでください。</p>
+<div class="field">
+<label class="flabel" for="memoInput">患者メモ</label>
+<textarea id="memoInput" rows="3" placeholder="例：残薬が2週間分ある。昼の薬をよく飲み忘れるとのこと"></textarea>
+</div>
+<div id="memoCandidates"></div>
+
+<h2 style="margin-top:16px"><span class="num">3</span>文例を探す・選ぶ</h2>
+<p class="lead">カテゴリをタップすると開きます。検索すると、該当するカテゴリが開いた状態で出ます。★でよく使う文例を固定すると上に出ます（固定した文例だけがこのブラウザに保存されます）。「不要」の3件は、申し出た人と薬剤名（症状が落ち着いた場合は症状・現在の状態も）だけで完成する定型文です。その他の文例は別の薬に置き換える前提の空欄版で、元の実例は「記入例」としてだけ表示します。</p>
+<div class="search-row">
+<label class="flabel" for="patSearch">キーワード検索<span class="opt">薬剤名・症状・カテゴリ・本文（例：飲み忘れ、不要、しびれ、合剤）</span></label>
+<input type="search" id="patSearch" placeholder="検索語を入力" autocomplete="off">
+</div>
+<div id="pinnedWrap" hidden>
+<p class="subhead">★ 固定した文例</p>
+<div class="pat-list" id="pinnedList"></div>
+</div>
+<p class="subhead" id="patHead">カテゴリ（タップで開く）</p>
+<div id="patList"></div>
+<div class="point-box" id="patPoint"></div>
+<details class="example" id="patExample">
+<summary>記入例（元の実例・生成には使いません）</summary>
+<div id="patExampleBody"></div>
+</details>
+
+<h2 style="font-size:15.5px"><span class="num">4</span>置き換え入力</h2>
+<p class="lead">選択肢がある項目はドロップダウンから選べます。「その他（自由入力）」を選んだときだけ入力欄が開きます。自由入力は薬剤名・患者の言葉など固有のものだけです。申し出・相談が起点の文例では「申し出た人」（患者様本人／ご家族）の選択が必須です。必須項目が空欄・未選択だと生成文に◯◯が残り、警告が出ます。頻度・推奨量など根拠が要る数値は、添付文書等で確認した内容を入れてください。</p>
+<div id="speakerWrap"></div>
+<div id="patFields"></div>
+
+<div id="extraWrap">
+<p class="subhead">追加で入れるとよい項目</p>
+<p class="hint">当てはまるものだけチェックしてください。選んだ項目の値はドロップダウンで選べ、対応する一文が報告文・提案文に足されます。</p>
+<div class="chipgrid" id="extraChips"></div>
+<div class="extra-inputs" id="extraInputs"></div>
+</div>
+
+<p class="subhead">提案文の締め</p>
+<p class="hint">文例の目的に合わせて初期値を選んでいます。ドロップダウンで切り替えると提案文の末尾だけが差し替わります（追加項目は締めの前に足されます）。</p>
+<div id="closingSelectB"></div>
+</section>
+</div>
+
+<details class="steps">
+<summary>Musubiでの作成手順</summary>
+<ol>
+<li>画面右上の<strong>電話マーク</strong> →「服薬情報提供書・残薬調整」→［新規追加］</li>
+<li>「過去処方リスト」から、紐づける処方（リフィル2・3回目の調剤など）を選択する</li>
+<li>種別は<strong>「服薬情報提供書」</strong>（残薬調整報告書ではない）。<span class="trap">処方日は自動表示で編集できない</span>ので、紐づける処方を間違えない</li>
+<li>対象の薬剤を選択。服用中の薬剤は［処方から転記］又は［患者サマリから転記］（<span class="trap">処方の候補は自局処方のみ</span>。他院薬は患者サマリ側で拾う）</li>
+<li>「報告」「提案事項」欄に、このページで生成した文を貼り付ける</li>
+<li>患者の同意を選択する（<span class="trap">必須。選んでいないと保存できない</span>）</li>
+<li>回答欄の「未記入時も表示」のチェックを<strong>外す</strong>（回答欄を印刷する紙に表示せず、相手に返信の負担をかけない）</li>
+<li>［内容確定］する（<span class="trap">一時保存のままでは印刷できない</span>。離れる前に［一時保存］）</li>
+<li>一覧からプレビューで内容を確認し、<strong>印刷して紙を直接渡す</strong>（FAXはしない）</li>
+<li>薬歴OP（次回への申し送り）には生成文C（次回来局時の算定コメント）を貼る</li>
+<li>レセコンに服薬情報等提供料2ロ／2イを入力する。返信があったら「回答」に追記する</li>
+</ol>
+</details>
+</div>
+
+<!-- ===== 出力 ===== -->
+<div class="out-col">
+<div class="warnings" id="warnings" aria-live="polite"></div>
+<section class="card">
+<h2><span class="num">3</span>生成文（編集できます）</h2>
+<p class="lead">2ロは▪️箇条書き、2イは文例の文章のまま生成されます。A→B→Cの順にコピーして Musubi へ貼り付けてください。入力を変えると再生成され、コピー済みのチェックは外れます。</p>
+<p class="copy-status" id="copyStatus" aria-live="polite"></p>
+<div class="field">
+<div class="out-head">
+<h3><span class="tag">A</span> Musubi「報告」欄用<span style="color:var(--sub);font-weight:500;font-size:13px">　①聞き取り・現状</span></h3>
+<button type="button" class="copy-btn" data-copy="outReport">コピー</button>
+</div>
+<textarea class="out-text" id="outReport" rows="11"></textarea>
+<div class="charcount" id="countReport"></div>
+</div>
+<div class="field">
+<div class="out-head">
+<h3><span class="tag">B</span> Musubi「提案事項」欄用<span style="color:var(--sub);font-weight:500;font-size:13px">　②薬剤師の評価・提案</span></h3>
+<button type="button" class="copy-btn" data-copy="outProposal">コピー</button>
+</div>
+<textarea class="out-text" id="outProposal" rows="5"></textarea>
+<div class="charcount" id="countProposal"></div>
+</div>
+<div class="field">
+<div class="out-head">
+<h3><span class="tag">C</span> 薬歴OP（次回への申し送り）</h3>
+<button type="button" class="copy-btn" data-copy="outYakureki">コピー</button>
+</div>
+<textarea class="out-text" id="outYakureki" rows="4"></textarea>
+<div class="charcount" id="countYakureki"></div>
+</div>
+</section>
+<p class="foot-note">症状が強い場合は報告書を渡して終わりにせず、その場で受診勧奨・処方医への連絡を優先してください。調剤を続けてよいか疑わしい場合は疑義照会が先です。</p>
+</div>
+</div>
+
+<div class="privacy" role="note">
+<p>🔒 <strong>患者名などの個人情報は入力しないでください。</strong>入力内容は保存・送信されず、リロードで消えます。固定した文例だけがこのブラウザに保存されます。生成文は Musubi「報告」「提案事項」欄へ貼り付けます。</p>
+<button type="button" class="reset-btn" id="resetBtn">入力をリセット</button>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id);};
+var mode = "A";
+function calcNoteHTML(consentText){
+return "<strong>算定の確認</strong><br>"
++ "・患者又は家族等の同意<br>"
++ "・同じ医師へ今月「服薬情報等提供料2」を算定していない（医師ごとに月1回まで）<br>"
++ "・在宅・居宅との重複なし<br>"
++ "・調剤後薬剤管理指導料・吸入薬指導加算で出す報告書では算定しない（それぞれのタブで作る）"
++ "<span class=\"how\"><svg class=\"phone-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>同意の聞き方：「" + consentText + "」</span>";
+}
+var CALC_NOTE_A = calcNoteHTML("先生の診察がない期間の飲み具合や体調を、文書で先生にお知らせしてもいいですか");
+var CALC_NOTE_B = calcNoteHTML("先生に、飲み具合や体調のことを文書でお知らせしてもいいですか");
+
+var YAKUREKI_BILLABLE_I = "📣トレーシングレポート提出済み：次回来局時「服薬情報等提供料２イ」（20点）を算定してください";
+var YAKUREKI_BILLABLE_RO = "📣トレーシングレポート提出済み：次回来局時「服薬情報等提供料２ロ」（20点）を算定してください";
+
+/* ============ モードB 文例データ（置き換え前提の空欄版＋記入例） ============ */
+/* fields: [key, ラベル, プレースホルダ（入力例）, 必須か]。初期値は空欄で、実例の数値は記入例側にだけ残す */
+var CATS = [
+{name:"不要", closing:"confirm", billable:true, pats:[
+{id:"fuyo-1", title:"あまり使用しておらず必要ない（申し出）", keywords:"不要 使っていない 使用していない 必要ない 申し出 残薬 使用頻度", closing:"confirm",
+report:"{speaker}より、{drug}について「あまり使用しておらず、必要はないです」と申し出がありました。",
+proposal:"次回診察時に、{drug}の服用状況と処方継続の要否をご確認いただけますと幸いです。",
+proposalClosings:{
+change:"次回ご処方の際に、{drug}の服用状況と処方継続の要否をご検討いただけますと幸いです。",
+confirm:"次回診察時に、{drug}の服用状況と処方継続の要否をご確認いただけますと幸いです。",
+info:"{drug}の服用状況と処方継続の要否についてお伝えいたします。次回受診の際に、参考になれば幸いです。",
+side:"{drug}の服用状況と処方継続の要否についてお伝えいたします。受診の際は、ご確認をお願い申し上げます。",
+strong:"{drug}の服用状況と処方継続の要否についてお伝えいたします。ご高診のほど、よろしくお願い申し上げます。"},
+point:"定型文です。申し出た人と薬剤名を選ぶ・入れるだけで完成します。あまり使っておらず、必要性を感じていない申し出のときに使います。残薬量は聞けたときだけ任意で足してください（2イ 20点）。",
+fields:[["drug","薬剤名","例：◯◯錠5mg",true]],
+extras:[
+{label:"残薬量（任意・聞けたときだけ）", target:"report", tpl:"残薬は{value}です。", ph:"例：14日分"}],
+exampleReport:"「◯◯はあまり使用しておらず、必要はないです。」と申し出がありました。",
+exampleProposal:"次回診察時、◯◯の服用状況についてご確認をお願いいたします。"},
+{id:"fuyo-2", title:"あまり使っていないので次回からなくても大丈夫", keywords:"不要 次回から なくても 次回処方 削除 申し出 残薬", closing:"change",
+report:"{speaker}より、{drug}について「あまり使っていないので、次回からなくても大丈夫です」と申し出がありました。",
+proposal:"次回ご処方の際に、{drug}の処方継続の要否をご検討いただけますと幸いです。",
+proposalClosings:{
+change:"次回ご処方の際に、{drug}の処方継続の要否をご検討いただけますと幸いです。",
+confirm:"次回診察時に、{drug}の処方継続の要否をご確認いただけますと幸いです。",
+info:"{drug}の処方継続の要否についてお伝えいたします。次回受診の際に、参考になれば幸いです。",
+side:"{drug}の処方継続の要否についてお伝えいたします。受診の際は、ご確認をお願い申し上げます。",
+strong:"{drug}の処方継続の要否についてお伝えいたします。ご高診のほど、よろしくお願い申し上げます。"},
+point:"定型文です。申し出た人と薬剤名を選ぶ・入れるだけで完成します。次回処方からの削除希望がはっきりしているときに使います。残薬量・最後に使用した時期を足すと判断材料になります（2イ 20点）。",
+fields:[["drug","薬剤名","例：◯◯軟膏",true]],
+extras:[
+{label:"残薬量", target:"report", tpl:"残薬は{value}です。", ph:"例：14日分"},
+{label:"最後に使用した時期", target:"report", tpl:"最後に使用したのは{value}とのことです。", ph:"例：1か月ほど前"}],
+exampleReport:"◯◯について、患者様より「あまり使っていないので、次回からなくても大丈夫です。」と申し出がありました。",
+exampleProposal:"次回診察時、◯◯の処方継続の要否についてご検討お願いいたします。"},
+{id:"fuyo-3", title:"症状が落ち着き不要になった（整腸剤など）", keywords:"ビオスリー 便通 整腸剤 不要 改善 症状が落ち着き 便秘", closing:"confirm",
+report:"{speaker}より、{symptom}の症状は落ち着いており、{drug}を服用しなくても{current}であると聴取しました。",
+proposal:"次回診察時に、{drug}の処方継続の要否をご確認いただけますと幸いです。",
+proposalClosings:{
+change:"次回ご処方の際に、{drug}の処方継続の要否をご検討いただけますと幸いです。",
+confirm:"次回診察時に、{drug}の処方継続の要否をご確認いただけますと幸いです。",
+info:"{drug}の処方継続の要否についてお伝えいたします。次回受診の際に、参考になれば幸いです。",
+side:"{drug}の処方継続の要否についてお伝えいたします。受診の際は、ご確認をお願い申し上げます。",
+strong:"{drug}の処方継続の要否についてお伝えいたします。ご高診のほど、よろしくお願い申し上げます。"},
+point:"定型文です。症状が改善して不要になったときに使います。薬剤名・症状・現在の状態を入れると「便秘の症状は落ち着いており、ビオスリー配合錠を服用しなくても便通は良好である…」の形になります（2イ 20点）。",
+fields:[["drug","薬剤名","例：ビオスリー配合錠",true],
+["symptom","症状","例：便秘／腹部の張り",true],
+["current","現在の状態","例：便通は良好",true]],
+extras:[
+{label:"服用しなくなった時期", target:"report", tpl:"服用しなくなったのは{value}頃とのことです。", ph:"例：1か月前"},
+{label:"残薬量", target:"report", tpl:"残薬は{value}です。", ph:"例：14日分"}],
+exampleReport:"「入院中は便秘気味でビオスリーを服用していたが、最近はビオスリーを服用していなくても便通は良好である。」と聴取しました。",
+exampleProposal:"次回診察時、ビオスリーの処方継続の要否についてご検討お願いいたします。"},
+{id:"fuyo-4", title:"他院の薬と重複（同効薬の重複投与）", keywords:"重複 NSAIDs 他院 同効薬 ロキソプロフェン セレコキシブ",
+report:"{date}より{dept1}{doc1}先生より{newDrug}が新たに処方されました。",
+proposal:"現在、貴科（{dept2}）{doc2}先生より{oldDrug}が処方されており、{drugClass}の重複投与となっております。患者様へは{told}よう注意喚起いたしました。{oldDrug}の処方継続の要否についてお伝えいたします。",
+point:"算定のポイント：他院処方との重複は薬局でしか気づけない情報で、2イの典型例です。患者へ伝えた内容まで書くと指導の記録にもなります。",
+fields:[["date","新規処方の日付","例：◯月◯日",true],
+["dept1","新規処方の診療科","例：整形外科",true],["doc1","新規処方の医師名","例：◯◯",true],
+["newDrug","新規薬剤","例：セレコキシブ錠100mg",true],
+["dept2","貴科の診療科","例：脳神経内科",true],["doc2","貴科の医師名","例：◯◯",true],
+["oldDrug","既存薬剤","例：ロキソプロフェン錠60mg",true],
+["drugClass","重複する薬効分類","例：NSAIDs",true],
+["told","患者へ伝えたこと","例：重複して服用しない",true]],
+extras:[
+{label:"重複に気づいた経緯", target:"report", tpl:"{value}", ph:"例：お薬手帳を確認したところ、他院でも同効薬が処方されていることが分かりました。"},
+{label:"現在の服用状況", target:"report", tpl:"現在の服用状況は、{value}とのことです。", ph:"例：両方を服用していた／新しい薬のみ服用し、従来薬は服用していない"}],
+exampleReport:"◯月◯日より整形外科◯◯先生よりセレコキシブ2錠（朝夕食後）が新たに処方されました。",
+exampleProposal:"現在、貴科（脳神経内科）◯先生よりロキソプロフェンが処方されており、NSAIDsの重複投与となっております。患者様へは重複して服用しないよう注意喚起いたしました。つきましては、次回診察時にロキソプロフェンの処方継続の要否につきご検討くださいますようお願いいたします。"}
+]},
+{name:"服用時点の変更", closing:"change", billable:true, pats:[
+{id:"jiten-1", title:"生活に合わず飲めていない→服用時点の変更", keywords:"夕食後 眠る 飲めない 朝食後 クロピドグレル 生活",
+report:"{speaker}より「{reason}」と申し出がありました。",
+proposal:"現在の{from}では服用が困難なため、{drug}の用法を{to}へ変更することで服薬の確実性が高まるものと考えます。",
+point:"算定のポイント：飲めていない理由が生活リズムにあることまで伝わると、用法変更の判断がしやすくなります。",
+fields:[["reason","申し出の内容（引用）","例：夕食後すぐに眠ってしまい、内服が困難です",true],
+["drug","薬剤名","例：クロピドグレル錠75mg",true],
+["from","現在の服用時点","例：夕食後",true],["to","変更後の服用時点","例：朝食後",true]],
+exampleReport:"患者様家族より「夕食後すぐに眠ってしまい、クロピドグレルの内服が困難」と申し出がありました。",
+exampleProposal:"可能であれば、服薬の確実性を高めるためにクロピドグレルの用法を朝食後に変更していただけますと幸いです。ご検討のほど、よろしくお願いいたします。"}
+]},
+{name:"薬剤変更の提案", closing:"change", billable:true, pats:[
+{id:"henko-1", extraExclude:["患者の希望・困りごと","変更で期待できること"], title:"投与日数制限のない薬への変更（通院負担）", keywords:"睡眠薬 ブロチゾラム 投与制限 通院 エスゾピクロン ベルソムラ ラメルテオン",
+report:"{speaker}より「{limit}の投与制限のある{drug}のためだけに通院するのは大変」と相談を受けました。{circumstance}",
+proposal:"投与日数に制限のない薬への変更が一案かと存じます。なお{alt}等は投与日数制限がなく、{merit}とされています。",
+point:"算定のポイント：通院負担という患者個別の事情と、代替薬の根拠の両方が要ります。代替薬の利点は添付文書等で確認した内容を入れてください。",
+fields:[["drug","薬剤名","例：ブロチゾラム錠0.25mg",true],
+["limit","投与制限","例：30日",true],
+["circumstance","患者の事情（文章で）","例：患者様は足が悪く、離島から通院しており、頻回の通院は困難な様子でした。",true],
+["alt","代替候補","例：エスゾピクロン、ベルソムラ、ラメルテオン",true],
+["merit","代替薬の利点・根拠（確認した内容）","例：ブロチゾラムとの比較において筋弛緩作用が弱い",true]],
+exampleReport:"「30日の投与制限のあるブロチゾラムのためだけに通院するのは大変」と相談をうけました。",
+exampleProposal:"患者様は足が悪く、離島から通院しており、頻回の通院は困難のようで、投与日数に制限のない睡眠薬の話をすると前向きな様子でしたので、次回検討していただけないでしょうか。なおエスゾピクロン、ベルソムラ、ラメルテオン等は投与日数制限がなく、ブロチゾラムとの比較において筋弛緩作用が弱いとされており、高齢者の不眠に対する効果や忍容性が報告されています。次回受診の際に参考になれば幸いです。"},
+{id:"henko-2", extraExclude:["患者の希望・困りごと","変更で期待できること"], title:"1日1回の合剤への変更（飲み忘れ）", keywords:"合剤 飲み忘れ 1日1回 カンデサルタン アムロジピン 残薬",
+report:"{speaker}より「{quote}」と伺いました。",
+proposal:"現在{current}となっており、{missed}。1日1回服用可能な合剤{candidateNote}への変更が一案かと存じます。",
+point:"算定のポイント：飲み忘れの実態（残薬量・頻度）があると合剤化の根拠になります。合剤候補は任意で、括弧書きで入れてください。残薬を書くときは、残薬が出ないために伝えたことも一緒に書きます（追加項目）。",
+extras:[
+{label:"残薬量", target:"report", tpl:"残薬は{value}です。", ph:"例：約2週間分"},
+{label:"残薬を減らすために伝えたこと", target:"report", tpl:"患者様へは、{value}お伝えしました。", ph:"例：服薬カレンダーを活用するよう"}],
+fields:[["quote","患者の言葉（引用）","例：薬を飲み忘れてしまう。1日1回だったら飲み忘れが少しは減ると思う",true],
+["current","現在の処方","例：カンデサルタン錠8mg 1錠/夕食後、アムロジピン錠2.5mg 1錠/朝食後",true],
+["missed","飲み忘れ・残薬の状況","例：残薬や飲み忘れが目立ちます",true],
+["candidateNote","合剤候補（任意・括弧書きで）","例：（◯◯配合錠など）",false]],
+exampleReport:"「薬を飲み忘れてしまう。1日1回だったら飲み忘れが少しは減ると思う。」と伺いました。",
+exampleProposal:"現在カンデサルタン錠8mg 1錠/夕食後、アムロジピン2.5mg 1錠/朝食後となっており、残薬や飲み忘れが目立ちます。1日1回服用可能な合剤への変更をご検討いただけますか。"},
+{id:"henko-3", title:"服用間隔の長い製剤への変更（週1→月1回など）", keywords:"アレンドロン酸 週1 月1回 ビスホスホネート 飲み忘れ",
+report:"{speaker}より「{freq}製剤の{drug}をよく飲み忘れる。」と伺いました。",
+proposal:"{burden}次回受診時に改めて服薬状況をご確認いただいたうえで、{freq}回の服用が困難な場合には、{alt}への変更も一案かと存じます。",
+point:"算定のポイント：飲み忘れの実態に加え、その薬特有の負担（服薬時の注意点など）を書くと提案の説得力が上がります。",
+fields:[["drug","薬剤名","例：アレンドロン酸錠35mg",true],
+["freq","現在の服用間隔","例：週1",true],
+["burden","患者の負担（文章で）","例：ビスホスホネート製剤は服薬時の注意点が多く、患者様にとって負担になっている可能性があります。",true],
+["alt","代替製剤","例：月1回製剤",true]],
+exampleReport:"「週1製剤のアレンドロン酸35mgをよく飲み忘れる。」と伺いました。",
+exampleProposal:"ビスホスホネート製剤は服薬時の注意点が多く、患者様にとって負担になっている可能性があります。次回受診時に改めて服薬状況を確認し、週1回の服用が困難な場合には、月1回製剤への変更についてもご検討いただけましたら幸いです。"}
+]},
+{name:"服薬アドヒアランス", closing:"info", billable:true, pats:[
+{id:"adherence-1", title:"自己判断で調節して飲んでいる", keywords:"自己調節 自己判断 減らしている 調節",
+report:"{speaker}より「{drug}は{how}飲んで調節している。」と伺いました。",
+proposal:"{reason}ため、{drug}を自己調節して飲まれているようです。調節の可否や服用の必要性について、患者様へのご説明が必要かと存じます。",
+point:"算定のポイント：調節の仕方と理由の両方が要ります。理由が分からないままでは医師も対応を決められません。",
+fields:[["drug","薬剤名","例：◯◯錠10mg",true],
+["how","調節の仕方","例：症状のない日は半分にして",true],
+["reason","調節する理由","例：効きすぎている感じがする",true]],
+exampleReport:"「◯◯は～のように飲んで調節している。」と伺いました。",
+exampleProposal:"～ため、◯◯を自己調節して飲まれているようです。お伝えだけさせていただきたく、報告しました。次回受診の際に参考になれば幸いです。"},
+{id:"adherence-2", extraExclude:["再開支援として伝えたこと"], title:"過去の副作用が怖くて飲んでいない", keywords:"副作用 怖い 飲んでいない 中断 恐怖",
+report:"{speaker}より、過去に{past}ため、現在{drug}は服用していないと伺いました。",
+proposal:"過去の副作用経験により、自己判断で{drug}の服用を中断されていました。患者様へは{told}とお伝えしました。再開の方法や継続支援について、患者様へのご説明が必要かと存じます。",
+point:"算定のポイント：過去の副作用の内容・時期まで聞けると、再開可否の判断材料になります。伝えた内容は実際に行った指導だけを書いてください。",
+fields:[["past","過去の副作用（内容・時期）","例：薬で副作用が起きたことがある",true],
+["drug","薬剤名","例：◯◯錠5mg",true],
+["told","患者へ伝えたこと","例：自己判断で再開せず、次回診察で先生に相談するよう",true]],
+exampleReport:"過去に薬で副作用が起きたことがあるから、今◯◯は飲んでいない。",
+exampleProposal:"過去の副作用経験により自己判断で◯◯の服薬を中断されていました。過去の恐怖から開始をためらっておられるとのことで、まずは低用量からの再開をご提案し、医師にも説明と継続支援のご検討をお願いしました。次回受診の際に参考になれば幸いです。"},
+{id:"adherence-3", title:"食事を摂らないので食後薬を飲んでいない", keywords:"昼食後 食事 ニコランジル 飲んでいない 五苓散",
+report:"{speaker}より、{meal}ため、{timing}の{drug}は服用していないと伺いました。",
+proposal:"{drug}については、{foodEffect}ため、{other}を服用している{time}に合わせて服用するよう指導いたしました。",
+point:"算定のポイント：食事の影響は薬ごとに違うため、添付文書で確認した内容を入れてください。確認できていない薬ではこの文例を使わないでください。",
+fields:[["meal","食事の状況","例：昼ごはんをほとんど食べない",true],
+["timing","服用時点","例：昼食後",true],
+["drug","薬剤名","例：ニコランジル錠5mg",true],
+["foodEffect","食事の影響について確認した内容","例：食事の影響を受けにくく、食後でなくても服用可能であることを添付文書で確認した",true],
+["other","同時刻に飲む薬","例：五苓散",true],
+["time","服用時刻","例：11時",true]],
+exampleReport:"昼ごはんをほとんど食べないので、昼食後のニコランジルは飲んでいない。",
+exampleProposal:"ニコランジルについては、食事の影響を受けにくく、食後でなくても服用可能であることを患者様に説明しました。服用継続を優先し、忘れにくい時間帯での内服が重要と考え、五苓散を服用している11時と同時刻に内服しても問題ない旨を指導しました。次回受診の際に参考になれば幸いです。"}
+]},
+{name:"腎機能による用法用量変更", closing:"change", billable:true, pats:[
+{id:"jin-1", title:"Ccrに応じた用量の配慮", keywords:"腎機能 Ccr ファモチジン 用量 減量",
+report:"腎機能について、Ccrは{ccr}mL/minと確認しました。",
+proposal:"{drug}につきまして、{range}の方には、{dose}が推奨されております（添付文書）。",
+point:"算定のポイント：Ccrの値と添付文書の推奨量の両方が根拠になります。推奨量は必ず添付文書で確認して入れてください。",
+fields:[["ccr","Ccr値","例：41.2",true],
+["drug","薬剤名","例：ファモチジン錠20mg",true],
+["range","Ccrの範囲","例：30＜Ccr＜60",true],
+["dose","添付文書の推奨量","例：1回20mg 1日1回もしくは1回10mg 1日2回",true]],
+exampleReport:"Ccrは41.2mL/minです。",
+exampleProposal:"ファモチジンの適応用量につきまして、30＜Ccr＜60の方には、1回20mg 1日1回もしくは1回10mg 1日2回が推奨されております。次回、ご処方の際に、ご配慮いただけますと幸いです。"}
+]},
+{name:"ポリファーマシーの提案", closing:"change", billable:true, pats:[
+{id:"poly-1", title:"症状がなく減薬希望", keywords:"ポリファーマシー 減薬 エソメプラゾール 逆流性食道炎 薬が多い",
+report:"{speaker}より「以前{history}に罹患し、現在は{state}です。」と聴取いたしました。",
+proposal:"内服薬の数が多く、{speaker}より減薬の意向も伺われております。{drug}の処方継続の必要性についてお伝えいたします。",
+point:"算定のポイント：現在の症状の有無と減薬希望の両方があると、見直しのきっかけになります。服用薬剤数を追加項目で入れるとより具体的です。",
+fields:[["history","既往の疾患","例：逆流性食道炎",true],
+["state","現在の症状","例：自覚症状が無い",true],
+["drug","薬剤名","例：エソメプラゾールカプセル20mg",true]],
+exampleReport:"「以前逆流性食道炎に罹患し、現在は自覚症状が無いです。」と聴取いたしました。",
+exampleProposal:"内服薬の数が多く、患者本人より減薬の意向も伺われております。差し支えなければ、エソメプラゾールの処方継続の必要性につきまして、ご確認いただけましたら幸いです。"}
+]},
+{name:"副作用報告", closing:"side", billable:true, pats:[
+{id:"fukusayo-1", title:"服用開始後に気になる症状が出た", keywords:"副作用 しびれ エペリゾン 四肢 症状",
+report:"{speaker}より「{drug}を飲み始めて{onset}から、{symptom}が出てきました。それでも、このまま飲み続けた方が良いですか。」と訴えがありました。",
+proposal:"{drug}の副作用として{freq}が報告されています。患者様へは{told}ようお伝えいたしました。{main}の症状と{symptom}の経過によっては受診するようお伝えしました。",
+point:"算定のポイント：発現時期・症状・原因薬剤の推定根拠（添付文書の頻度）・患者へ伝えたこと、が揃うと2イとして強い報告になります。頻度は添付文書で確認して入れてください。",
+fields:[["drug","薬剤名","例：エペリゾン錠50mg",true],
+["onset","発現時期","例：3日目",true],
+["symptom","症状","例：手足のしびれ",true],
+["freq","副作用の頻度・症状（添付文書）","例：0.1～5%未満に四肢のしびれ",true],
+["told","中止・継続について伝えたこと","例：服用を中止して様子を見る",true],
+["main","本来の症状","例：頭痛・肩こり",true]],
+exampleReport:"「エペリゾンを飲み始めてから、手足のしびれが出てきました。それでも、このままエペリゾンを1日3回飲み続けた方が良いですか？」と訴えがありました。",
+exampleProposal:"エペリゾンの副作用として0.1～5%未満に四肢のしびれが報告されています。服用開始後3日目の朝に副作用疑いの症状で薬局にご相談がありました。エペリゾンの服用を中止して様子を見るようにお伝えいたしました。頭痛・肩こりの症状と手足のしびれの症状によっては受診するようにお伝えしましたので、受診の際はご確認をお願い申し上げます。"}
+]},
+{name:"フォローアップ", closing:"confirm", billable:true, pats:[
+{id:"follow-1", title:"調剤後フォローアップ電話→体調変化の報告", keywords:"フォローアップ 電話 新規開始 増量 体調変化 立ちくらみ 調剤後", closing:"confirm",
+reportPrefixOptional:{field:"period", suffix:"に、"},
+report:"{drug}の{change}後、電話で体調を確認したところ、{speaker}より「{condition}」と聴取しました。",
+proposal:"次回診察時に、体調の変化についてご確認いただけますと幸いです。",
+proposalClosings:{
+change:"次回ご処方の際に、体調の変化を踏まえた処方をご検討いただけますと幸いです。",
+confirm:"次回診察時に、体調の変化についてご確認いただけますと幸いです。",
+info:"体調の変化についてお伝えいたします。次回受診の際に、参考になれば幸いです。",
+side:"体調の変化についてお伝えいたします。受診の際は、ご確認をお願い申し上げます。",
+strong:"体調の変化についてお伝えいたします。ご高診のほど、よろしくお願い申し上げます。"},
+point:"算定のポイント：調剤後の服薬状況・体調の把握に基づく情報提供です。糖尿病・心不全で調剤後薬剤管理指導料を算定する報告は「調剤後」タブで作ります（その報告では服薬情報等提供料は算定しません）。新規開始・増量・変更した薬について電話で聞き取った変化を伝えます。症状が強い場合は、提案文の締めを「副作用・受診勧奨」型に切り替え、報告書だけで終わらせず受診勧奨・処方医への連絡を優先してください（2イ 20点）。",
+fields:[["drug","薬剤名","例：◯◯錠5mg",true],
+["change","開始・変更の内容","例：増量",true],
+["condition","聞き取った体調変化","例：立ちくらみが増えた",true],
+["period","電話した時期","例：開始から5日目",false]],
+exampleReport:"開始から5日目に、◯◯錠5mgの増量後、電話で体調を確認したところ、患者様本人より「立ちくらみが増えた」と聴取しました。",
+exampleProposal:"次回診察時に、体調の変化についてご確認いただけますと幸いです。"}
+]},
+{name:"その後の経過報告", closing:"info", billable:true, pats:[
+{id:"keika-1", title:"中止・変更後に症状が改善した", keywords:"経過 改善 リセドロン 浮腫 中止後",
+report:"{speaker}より、{drug}を{action}てから、{symptom}はいずれも改善したと伺いました。",
+proposal:"その後、経過良好と伺いました。念のため本件をお伝えいたします。",
+point:"算定のポイント：前に報告・相談した件のその後が分かると、医師の判断の裏付けになります。中止・変更した時期を追加項目で入れると経過が追えます。",
+fields:[["drug","薬剤名","例：リセドロン錠",true],
+["action","行った対応","例：中止し",true],
+["symptom","改善した症状","例：浮腫や腕のだるさ",true]],
+exampleReport:"リセドロンを飲むのをやめてから、浮腫や腕のだるさはいずれも改善しました。",
+exampleProposal:"その後、経過良好と伺いました。念のため本件をお伝えいたします。次回診察時にお役立ていただけますと幸いです。"}
+]},
+{name:"歯科への情報提供", closing:"confirm", billable:true, pats:[
+{id:"shika-1", title:"骨吸収抑制薬の服用情報（歯科へ）", keywords:"歯科 歯医者 抜歯 顎骨壊死 骨吸収抑制薬 抗血栓薬 ビスホスホネート アレンドロン酸 デノスマブ 骨粗鬆症", closing:"confirm", planPrefix:true,
+report:"現在、{drug}を{duration}服用中です。歯科受診にあたり、顎骨壊死等のリスク評価の参考として情報提供いたします。",
+proposal:"顎骨壊死のリスク評価と処置時期の調整の参考にしていただけますと幸いです。自己判断で中止しないよう説明しております。必要時は処方医へご相談ください。",
+point:"算定のポイント：歯科医療機関への情報提供も服薬情報等提供料2イに含まれます。抜歯時の休薬は原則推奨されず、情報提供はリスク評価・時期調整のためです。歯科は問診票・お薬手帳で把握していることが多いため、全員に出すものではありません。デノスマブで抜歯時期を調整したいとき、服用期間が長いとき、糖尿病・ステロイド併用などリスクが重なるとき、患者が歯科に伝えていないときに使ってください。",
+fields:[["drug","薬剤名","例：アレンドロン酸錠35mg",true],
+["duration","服用期間","例：約3年",true],
+["plan","歯科処置の予定","例：抜歯を予定しています",false]],
+exampleReport:"抜歯を予定しています。現在、アレンドロン酸錠35mgを約3年服用中です。歯科受診にあたり、顎骨壊死等のリスク評価の参考として情報提供いたします。",
+exampleProposal:"顎骨壊死のリスク評価と処置時期の調整の参考にしていただけますと幸いです。自己判断で中止しないよう説明しております。必要時は処方医へご相談ください。次回診察時に、ご確認いただけますと幸いです。"},
+{id:"shika-2", title:"抗血栓薬の服用情報（歯科へ）", keywords:"歯科 歯医者 抜歯 顎骨壊死 骨吸収抑制薬 抗血栓薬 抗凝固薬 抗血小板薬 アピキサバン ワルファリン 出血", closing:"confirm", planPrefix:true,
+report:"現在、{drug}を{duration}服用中です。歯科受診にあたり、出血リスクの評価の参考として情報提供いたします。",
+proposal:"出血リスクの評価と止血処置の参考にしていただけますと幸いです。自己判断で中止しないよう説明しております。必要時は処方医へご相談ください。",
+point:"算定のポイント：歯科医療機関への情報提供も服薬情報等提供料2イに含まれます。抜歯時の休薬は原則推奨されず、情報提供はリスク評価・時期調整のためです。歯科は問診票・お薬手帳で把握していることが多いため、全員に出すものではありません。2剤併用のとき、難抜歯など出血リスクが高い処置のとき、患者が歯科に伝えていないときに使ってください。",
+fields:[["drug","薬剤名","例：アピキサバン錠5mg",true],
+["duration","服用期間","例：約3年",true],
+["plan","歯科処置の予定","例：抜歯を予定しています",false]],
+exampleReport:"抜歯を予定しています。現在、アピキサバン錠5mgを約3年服用中です。歯科受診にあたり、出血リスクの評価の参考として情報提供いたします。",
+exampleProposal:"出血リスクの評価と止血処置の参考にしていただけますと幸いです。自己判断で中止しないよう説明しております。必要時は処方医へご相談ください。次回診察時にご確認いただけますと幸いです。"}
+]},
+{name:"販売中止", closing:"change", billable:false, pats:[
+{id:"hanbai-1", title:"販売終了の案内（代替薬あり）", keywords:"販売終了 販売中止 EPL ウルソデオキシコール 経過措置",
+report:"{drug}が{end}をもって販売終了予定となっております（経過措置期間：{grace}）。",
+proposal:"代替薬として、メーカー推奨では「{alt}」となっております。処方変更の要否についてお伝えいたします。",
+point:"算定×の理由：販売中止の案内は患者個別の服薬情報ではないため、服薬情報等提供料は算定しません（情報提供のみ）。",
+fields:[["drug","薬剤名","例：EPLカプセル250mg",true],
+["end","販売終了時期","例：2025年11月",true],
+["grace","経過措置期間","例：2026年3月末日",true],
+["alt","代替薬","例：ウルソデオキシコール酸錠50mg",true],
+["dest","宛先（薬歴用・任意）","例：内科",false],
+["subject","件名（薬歴用）","例：EPLカプセル販売中止",true]],
+exampleReport:"EPLカプセル250mgが2025年11月をもって販売終了予定となっております（経過措置期間：2026年3月末日）。",
+exampleProposal:"代替薬として、メーカー推奨では「ウルソデオキシコール酸錠50mg」となっております。今後、処方変更をご検討いただけましたら幸いです。"},
+{id:"hanbai-2", title:"販売中止の案内（代替品・用法の注意あり）", keywords:"販売中止 リステープ ニトロダーム 代替品 経過措置",
+report:"{drug} 販売中止のご案内です（経過措置期間：{grace}）。",
+proposal:"代替品として、メーカー推奨は「{alt}」です。代替品への切り替えが一案かと存じます。",
+point:"算定×の理由：販売中止の案内は患者個別の服薬情報ではないため、服薬情報等提供料は算定しません（情報提供のみ）。代替品の用法が変わる場合はその旨も書いてください。",
+fields:[["drug","薬剤名","例：リステープ5mg",true],
+["grace","経過措置期間","例：2026年3月末日",true],
+["alt","代替品（用法含む）","例：ニトロダームTTS25mg（1日1回貼付の製剤）",true],
+["dest","宛先（薬歴用・任意）","例：循環器内科",false],
+["subject","件名（薬歴用）","例：リステープ5mg販売中止",true]],
+exampleReport:"リステープ5mg 販売中止のご案内（経過措置期間：2026年3月末日）。",
+exampleProposal:"代替品として、メーカー推奨は「ニトロダームTTS25mg（1日1回貼付の製剤）」です。今後のご処方につきましては、代替品への切り替えをご検討いただけましたら幸いです。"}
+]},
+{name:"流通不安定による薬剤変更", closing:"change", billable:false, pats:[
+{id:"ryutsu-1", title:"供給停止・在庫なし（代替薬の案内）", keywords:"供給停止 流通 在庫 炭酸水素ナトリウム 代替",
+report:"以前より供給停止となっております{drug}について、当薬局の在庫がすべてなくなり、現在確保が困難な状況です。今後の供給再開時期は未定であり、卸業者からの入荷見込みも立っておりません。",
+proposal:"代替薬として、{alt}を用意しております。同用量は、{dose}となります。処方変更の要否についてお伝えいたします。",
+point:"算定×の理由：流通不安定による薬剤変更の案内は、服薬情報等提供料を算定しません（情報提供のみ）。代替薬と同用量を具体的に書くことが品質の要です。",
+fields:[["drug","薬剤名","例：炭酸水素ナトリウム錠500mg「VTRS」",true],
+["alt","代替薬","例：炭酸水素ナトリウム「ニッコー」",true],
+["dose","同用量","例：炭酸水素ナトリウム「ニッコー」1.5g/毎食後",true],
+["dest","宛先（薬歴用・任意）","例：内科",false],
+["subject","件名（薬歴用）","例：炭酸水素ナトリウム錠500mg「VTRS」供給停止",true]],
+exampleReport:"以前より供給停止となっております炭酸水素ナトリウム錠500mg「VTRS」について、当薬局の在庫がすべてなくなり、現在確保が困難な状況です。今後の供給再開時期は未定であり、卸業者からの入荷見込みも立っておりません。",
+exampleProposal:"代替薬として、炭酸水素ナトリウム「ニッコー」を用意しております。同用量は、炭酸水素ナトリウム「ニッコー」1.5g/毎食後となります。次回以降、処方変更をご検討いただけましたら幸いです。"}
+]}
+];
+/* カテゴリ別の追加項目。target: 足す先 / tpl: {value} が入力欄の内容。tplに{value}がなければ固定文 */
+var CAT_EXTRAS = {
+/* 「不要」は文例ごとに専用の追加項目を持つため、カテゴリ共通の追加項目は置かない */
+"フォローアップ":[
+{label:"症状の程度・経過", target:"report", tpl:"{value}", ph:"例：症状は軽く、日常生活に大きな支障はないとのことです。"},
+{label:"受診勧奨した", target:"proposal", tpl:"症状が続く場合は受診するよう勧奨いたしました。"},
+{label:"次回の確認予定", target:"report", tpl:"次回は{value}に再度確認予定です。", ph:"例：1週間後"}],
+"服用時点の変更":[
+{label:"患者の困りごとの詳細", target:"report", tpl:"{value}", ph:"例：夜勤の日は夕食の時間が不規則で、飲み忘れが週2回程度あるとのことです。"},
+{label:"変更で期待できること", target:"proposal", tpl:"{value}", ph:"例：朝は家族と一緒に朝食を摂るため、飲み忘れの減少が期待できます。"}],
+"薬剤変更の提案":[
+{label:"患者の希望・困りごと", target:"report", tpl:"{value}", ph:"例：薬の数が多く、飲み間違いが心配とのことです。"},
+{label:"変更で期待できること", target:"proposal", tpl:"{value}", ph:"例：服用回数が減ることで、飲み忘れの減少が期待できます。"}],
+"服薬アドヒアランス":[
+{label:"自己調節・中断の期間", target:"report", tpl:"この状態は{value}続いているとのことです。", ph:"例：2か月ほど"},
+{label:"理由の詳細", target:"report", tpl:"{value}", ph:"例：体調が良い日は薬が不要だと感じているとのことです。"},
+{label:"再開支援として伝えたこと", target:"report", tpl:"患者様へは、{value}とお伝えしました。", ph:"例：自己判断でやめず、気になる点は次回診察で相談するよう"}],
+"腎機能による用法用量変更":[
+{label:"Ccrの算出根拠", target:"report", tpl:"Ccrは{value}から算出しました。", ph:"例：年齢・体重・血清クレアチニン値"},
+{label:"現在の用量", target:"proposal", tpl:"現在の処方は{value}です。", ph:"例：1回20mg 1日2回"}],
+"ポリファーマシーの提案":[
+{label:"服用薬剤数", target:"report", tpl:"現在、内服薬は{value}服用されています。", ph:"例：9剤"},
+{label:"減薬を希望する理由", target:"report", tpl:"{value}", ph:"例：飲み間違いが増えてきたため、薬を減らしたいとのことです。"},
+{label:"症状が落ち着いている期間", target:"report", tpl:"症状が落ち着いている期間は{value}とのことです。", ph:"例：半年以上"}],
+"副作用報告":[
+{label:"症状の程度・経過", target:"report", tpl:"{value}", ph:"例：症状は徐々に強くなっており、日常生活に支障があるとのことです。"},
+{label:"受診勧奨した", target:"proposal", tpl:"症状が続く場合は受診するよう勧奨いたしました。"},
+{label:"原因薬剤の推定根拠", target:"proposal", tpl:"{value}", ph:"例：服用開始後に発現し、他に原因と考えられる薬剤の変更はありませんでした。"}],
+"その後の経過報告":[
+{label:"中止・変更した時期", target:"report", tpl:"中止・変更した時期は{value}です。", ph:"例：先月の受診時"},
+{label:"改善した時期", target:"report", tpl:"症状の改善は{value}頃からとのことです。", ph:"例：中止後1週間"},
+{label:"現在の服用状況", target:"report", tpl:"現在の服用状況は、{value}とのことです。", ph:"例：代替薬を継続服用中"}],
+"販売中止":[
+{label:"当薬局の在庫状況", target:"report", tpl:"当薬局の在庫は{value}です。", ph:"例：残りわずか"},
+{label:"代替薬の在庫確保", target:"proposal", tpl:"代替薬は当薬局で在庫を確保しております。"}],
+"流通不安定による薬剤変更":[
+{label:"卸への確認時期", target:"report", tpl:"{value}に卸業者へ確認いたしましたが、入荷見込みは立っておりません。", ph:"例：◯月◯日"},
+{label:"代替薬の在庫確保", target:"proposal", tpl:"代替薬は当薬局で在庫を確保しております。"}]
+};
+/* 気づきリスト: [見出し, 補足, 文例ID, 算定×か] */
+var NOTICES = [
+["残薬が多い／飲み忘れが多い","残薬量と理由を聞き取る","henko-2",false],
+["「あまり使っていない」「なくても大丈夫」","不要の申し出として報告","fuyo-1",false],
+["自己判断で減らしている・やめている","調節の仕方と理由を聞く","adherence-1",false],
+["薬を飲み始めてから気になる症状が出た","発現時期と症状を記録","fukusayo-1",false],
+["他院の薬と重なっている","同効薬の重複を報告","fuyo-4",false],
+["飲む時間帯が生活に合わず飲めていない","服用時点の変更を提案","jiten-1",false],
+["1日複数回で飲み忘れる／合剤にできそう","1日1回化を提案","henko-2",false],
+["腎機能に対して量が多そう","Ccrと推奨量を確認","jin-1",false],
+["薬が多くて減らしたいと言われた","減薬の意向を報告","poly-1",false],
+["新規開始・増量した薬の体調を電話で聞いた","体調変化を処方医へ報告","follow-1",false],
+["前に報告した症状のその後が聞けた","経過を報告","keika-1",false],
+["歯医者にかかる予定を聞いた（骨の薬・血をサラサラにする薬）","服用情報を歯科へ提供","shika-1",false],
+["販売中止・供給停止で代替が必要","情報提供のみ","hanbai-1",true]
+];
+/* 提案文の締め（目的別）。文例本文には含めず、末尾に1つだけ付ける */
+var CLOSINGS = [
+{key:"change", label:"処方変更・中止の検討依頼", text:"次回ご処方の際に、ご検討いただけますと幸いです。"},
+{key:"confirm", label:"確認依頼", text:"次回診察時に、ご確認いただけますと幸いです。"},
+{key:"info", label:"情報共有のみ", text:"次回受診の際に、参考になれば幸いです。"},
+{key:"side", label:"副作用・受診勧奨", text:"受診の際は、ご確認をお願い申し上げます。"},
+{key:"strong", label:"強めの依頼", text:"ご高診のほど、よろしくお願い申し上げます。"}
+];
+var closingB = "confirm";
+/* 申し出た人（患者様本人／ご家族）が必須の文例。薬剤師側の発見・事務連絡
+   （重複投与 fuyo-4、腎機能 jin-1、販売中止、流通不安定）は含めない */
+var SPEAKER_IDS = ["fuyo-1","fuyo-2","fuyo-3","follow-1","jiten-1","henko-1","henko-2","henko-3",
+"adherence-1","adherence-2","adherence-3","poly-1","fukusayo-1","keika-1"];
+var speakerB = "";
+function needsSpeaker(p){ return SPEAKER_IDS.indexOf(p.id) >= 0;}
+var closingA = "confirm";
+var closingAManual = false;
+var prevWarnA = false;
+function closingText(key){
+for(var i = 0; i < CLOSINGS.length; i++){
+if(CLOSINGS[i].key === key) return CLOSINGS[i].text;
+}
+return CLOSINGS[1].text;
+}
+function closingChipsHtml(name, selected){
+return CLOSINGS.map(function(c){
+return '<label><input type="radio" name="'+name+'" value="'+c.key+'"'
++ (c.key === selected? " checked": "")
++ '><span class="pill pill-stack"><span>'+escHtml(c.label)+'</span><small>'+escHtml(c.text)+'</small></span></label>';
+}).join("");
+}
+function renderClosingSelectB(){
+$("closingSelectB").innerHTML = '<select name="closingB" id="closingBSelect" aria-label="提案文の締め">'
++ CLOSINGS.map(function(c){
+return '<option value="'+c.key+'"'+(c.key === closingB? " selected": "")+'>'+escHtml(c.label)+'</option>';
+}).join("") + '</select>'
++ '<p class="note" id="closingBText">'+escHtml(closingText(closingB))+'</p>';
+}
+function renderClosingChipsA(selected){
+$("closingChipsA").innerHTML = closingChipsHtml("closingA", selected || closingA);
+}
+function syncClosingChipsA(selected){
+Array.prototype.forEach.call($("closingChipsA").querySelectorAll("input"), function(inp){
+inp.checked = inp.value === selected;
+});
+}
+function ensurePeriod(t){
+return /[。！？]$/.test(t)? t: t + "。";
+}
+var selCat = 0, selPat = 0;
+var searchQuery = "";
+var openCats = {};
+/* コピー済み状態（A→B→C）。入力が変わって生成文が変わったら全て外す */
+var COPY_ORDER = ["outReport","outProposal","outYakureki"];
+var COPY_LABELS = {outReport:"A（報告）", outProposal:"B（提案事項）", outYakureki:"C（薬歴OP）"};
+var copiedState = {};
+function resetCopyState(){
+COPY_ORDER.forEach(function(id){ copiedState[id] = false;});
+renderCopyState();
+}
+function renderCopyState(){
+var nextId = null;
+COPY_ORDER.forEach(function(id){ if(!nextId && !copiedState[id]) nextId = id;});
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+var id = btn.getAttribute("data-copy");
+btn.classList.toggle("copied", !!copiedState[id]);
+btn.classList.toggle("next", id === nextId);
+btn.textContent = copiedState[id]? "コピー済み ✓"
+: id === nextId? "次はこれをコピー": "コピー";
+});
+var status = $("copyStatus");
+if(!status) return;
+if(!nextId){
+status.textContent = "✓ A・B・C の3つともコピー済みです";
+status.classList.add("done");
+}else{
+var rest = COPY_ORDER.filter(function(id){ return !copiedState[id];})
+.map(function(id){ return COPY_LABELS[id];});
+status.textContent = "次は " + COPY_LABELS[nextId] + " をコピー（残り：" + rest.join(" → ") + "）";
+status.classList.remove("done");
+}
+}
+var PIN_KEY = "toresingurepoto-pinned-v1";
+var pinnedIds = [];
+try{
+var savedPins = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
+if(Array.isArray(savedPins)) pinnedIds = savedPins.filter(function(x){ return typeof x === "string";});
+}catch(e){ pinnedIds = [];}
+function savePins(){
+try{ localStorage.setItem(PIN_KEY, JSON.stringify(pinnedIds));}catch(e){}
+}
+function findPat(id){
+for(var i = 0; i < CATS.length; i++){
+for(var j = 0; j < CATS[i].pats.length; j++){
+if(CATS[i].pats[j].id === id) return {cat:i, pat:j};
+}
+}
+return null;
+}
+/* 削除済みの文例IDが固定リストに残っていても壊れないよう、読み込み時に除去して保存し直す */
+var validPinnedIds = pinnedIds.filter(function(id){ return !!findPat(id);});
+if(validPinnedIds.length !== pinnedIds.length){
+pinnedIds = validPinnedIds;
+savePins();
+}
+function currentPat(){ return CATS[selCat].pats[selPat];}
+function selectPat(catIdx, patIdx, scroll){
+selCat = catIdx; selPat = patIdx;
+openCats[catIdx] = true;
+resetCopyState();
+renderPats(); renderPinned(); renderPatDetail(); update();
+if(scroll){
+var el = $("patPoint");
+if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+}
+function escHtml(t){
+return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ============ モードB描画 ============ */
+
+/* 患者メモのキーワード照合（AI生成はしない。メモは保存・送信しない） */
+var MEMO_RULES = [
+{keys:["使っていない","なくても大丈夫","必要ない","不要"], id:"fuyo-1", why:"不要の申し出"},
+{keys:["次回からなくて","次回から不要"], id:"fuyo-2", why:"次回から不要"},
+{keys:["便通","整腸","ビオスリー"], id:"fuyo-3", why:"症状が落ち着き不要"},
+{keys:["重複","他院","同効薬","重なって"], id:"fuyo-4", why:"同効薬の重複"},
+{keys:["眠って","時間帯","生活に合わ","夕食後は飲め","飲む時間が"], id:"jiten-1", why:"服用時点が生活に合わない"},
+{keys:["睡眠薬","投与制限","通院が大変","通院は大変"], id:"henko-1", why:"投与日数制限・通院負担"},
+{keys:["合剤","1日1回","一回にまとめ","飲み忘れ","残薬"], id:"henko-2", why:"飲み忘れ・合剤化"},
+{keys:["週1","月1回","アレンドロン","ビスホスホネート"], id:"henko-3", why:"服用間隔の長い製剤"},
+{keys:["自己判断","調節","減らして","半分にして"], id:"adherence-1", why:"自己調節"},
+{keys:["怖くて","怖い","副作用が心配"], id:"adherence-2", why:"過去の副作用への不安"},
+{keys:["昼食","昼ごはん","食事を摂ら","食後薬","ニコランジル"], id:"adherence-3", why:"食事と服用時点のずれ"},
+{keys:["腎機能","ccr","クレアチニン","egfr"], id:"jin-1", why:"腎機能と用量"},
+{keys:["減薬","薬が多い","ポリファーマシー","薬を減らしたい"], id:"poly-1", why:"減薬希望"},
+{keys:["しびれ","副作用","症状が出","発疹","めまい","ふらつき"], id:"fukusayo-1", why:"副作用疑い症状"},
+{keys:["フォローアップ","電話で確認","電話で聞","増量後","新規開始"], id:"follow-1", why:"調剤後フォローアップ電話"},
+{keys:["改善した","その後","経過良好","良くなった"], id:"keika-1", why:"その後の経過"},
+{keys:["販売中止","販売終了"], id:"hanbai-1", why:"販売中止（算定×）"},
+{keys:["供給停止","流通","在庫がな","入荷しない","確保できない"], id:"ryutsu-1", why:"供給停止（算定×）"},
+{keys:["やめた","中止した","飲んでいない","服用していない"], id:"keika-1", why:"中止後の経過か確認"},
+{keys:["飲んでいない","服用していない"], id:"adherence-2", why:"服用していない理由を確認"}
+];
+function renderMemoCandidates(){
+var memo = $("memoInput").value.toLowerCase();
+var wrap = $("memoCandidates");
+if(!memo.trim()){ wrap.innerHTML = ""; return;}
+var scores = {};
+MEMO_RULES.forEach(function(rule){
+var hit = rule.keys.filter(function(k){ return memo.indexOf(k.toLowerCase()) >= 0;});
+if(hit.length){
+if(!scores[rule.id]) scores[rule.id] = {score:0, whys:[]};
+scores[rule.id].score += hit.length;
+if(scores[rule.id].whys.indexOf(rule.why) < 0) scores[rule.id].whys.push(rule.why);
+}
+});
+var ids = Object.keys(scores).sort(function(a,b){ return scores[b].score - scores[a].score;}).slice(0,5);
+if(!ids.length){
+wrap.innerHTML = '<p class="empty-note" style="margin-top:10px">キーワードに合う文例候補が見つかりませんでした。上の気づきリストか、下の検索から選んでください。</p>';
+return;
+}
+wrap.innerHTML = '<p class="subhead">メモに合いそうな文例候補</p><div class="pat-list">'
++ ids.map(function(id){
+var found = findPat(id);
+if(!found) return "";
+var c = CATS[found.cat], pat = c.pats[found.pat];
+return '<div class="pat-row"><button type="button" class="pat-main" data-memo-pat="'+id+'">'
++ escHtml(pat.title)
++ (c.billable? '<span class="badge-ok">2イ 20点</span>': '<span class="badge-x">算定×</span>')
++ '<small>' + escHtml(c.name) + '／' + escHtml(scores[id].whys.join("・")) + '</small></button></div>';
+}).join("") + '</div>';
+}
+function renderNotices(){
+$("noticeList").innerHTML = NOTICES.map(function(n){
+return '<button type="button" data-notice="'+n[2]+'" class="'+(n[3]?"xnotice":"")+'">'
++ escHtml(n[0]) + (n[3]? '<span class="badge-x">算定×</span>': "")
++ '<small>' + escHtml(n[1]) + '</small></button>';
+}).join("");
+}
+function patRowHtml(catIdx, patIdx, showCat){
+var c = CATS[catIdx], p = c.pats[patIdx];
+var pinned = pinnedIds.indexOf(p.id) >= 0;
+return '<div class="pat-row">'
++ '<button type="button" class="pat-main'+(catIdx===selCat && patIdx===selPat?" active":"")+'" data-pat-id="'+p.id+'">'
++ escHtml(p.title)
++ (c.billable? '<span class="badge-ok">2イ 20点</span>': '<span class="badge-x">算定×</span>')
++ (showCat? '<small>'+escHtml(c.name)+'</small>': "")
++ '</button>'
++ '<button type="button" class="star-btn'+(pinned?" pinned":"")+'" data-pin="'+p.id+'" aria-label="'
++ (pinned? "固定を外す":"よく使う文例として固定する") + '" aria-pressed="'+pinned+'">'
++ (pinned? "★": "☆") + '</button></div>';
+}
+function renderPinned(){
+var rows = [];
+pinnedIds.forEach(function(id){
+var found = findPat(id);
+if(found) rows.push(patRowHtml(found.cat, found.pat, true));
+});
+$("pinnedWrap").hidden = !rows.length;
+$("pinnedList").innerHTML = rows.join("");
+}
+function catAccHtml(ci, rows, open, countLabel){
+var c = CATS[ci];
+return '<details class="cat-acc'+(c.billable?"":" xcat")+'" data-cat-acc="'+ci+'"'+(open?" open":"")+'>'
++ '<summary><span>'+escHtml(c.name)+'</span>'
++ (c.billable? "": '<span class="badge-x">算定×</span>')
++ (ci === selCat? '<span class="badge-sel">選択中</span>': "")
++ '<span class="cat-count">'+countLabel+'</span></summary>'
++ '<div class="cat-acc-body"><div class="pat-list">'+rows.join("")+'</div></div></details>';
+}
+function patMatches(c, p, q){
+var hay = (c.name + " " + p.title + " " + (p.keywords||"")
++ (needsSpeaker(p)? " 申し出た人 患者様本人 ご家族": "")
++ " " + p.report + " " + p.proposal
++ " " + p.exampleReport + " " + p.exampleProposal).toLowerCase();
+return q.split(/\s+/).every(function(word){ return hay.indexOf(word) >= 0;});
+}
+function renderPats(){
+var q = searchQuery.trim().toLowerCase();
+if(q){
+var total = 0, blocks = [];
+CATS.forEach(function(c, ci){
+var rows = [];
+c.pats.forEach(function(p, pi){
+if(patMatches(c, p, q)) rows.push(patRowHtml(ci, pi, false));
+});
+if(rows.length){
+total += rows.length;
+blocks.push(catAccHtml(ci, rows, true, rows.length + "件"));
+}
+});
+$("patHead").textContent = "検索結果（" + total + "件・該当カテゴリを開いています）";
+$("patList").innerHTML = blocks.length? blocks.join("")
+: '<p class="empty-note">該当する文例がありません。検索語を変えるか、検索を消してカテゴリから選んでください。</p>';
+}else{
+$("patHead").textContent = "カテゴリ（タップで開く）";
+$("patList").innerHTML = CATS.map(function(c, ci){
+var rows = c.pats.map(function(p, pi){ return patRowHtml(ci, pi, false);});
+return catAccHtml(ci, rows, !!openCats[ci], c.pats.length + "件");
+}).join("");
+}
+}
+function currentExtras(){
+var p = currentPat();
+var extras = p.extras || CAT_EXTRAS[CATS[selCat].name] || [];
+/* 必須欄と内容が重なるカテゴリ共通の追加項目は、文例ごとに外す
+   （同じ内容が生成文に2回出るのを防ぐ） */
+if(p.extraExclude){
+extras = extras.filter(function(ex){ return p.extraExclude.indexOf(ex.label) < 0;});
+}
+return extras;
+}
+/* ============ 選択肢（ドロップダウン）定義 ============
+   列挙できるスロットはドロップダウン選択にし、自由入力は薬剤名・患者の言葉など
+   固有のものだけ残す。選択肢には必ず「その他（自由入力）」が付き、
+   選んだときだけ入力欄が開く。要素は文字列、又は [表示, 生成文に入る値] */
+var AMOUNT_OPTS = ["数日分","約1週間分","約2週間分","約3週間分","約1か月分","1か月分以上"];
+var DEPT_OPTS = ["内科","整形外科","循環器内科","脳神経内科","消化器内科","糖尿病内科","泌尿器科","眼科","歯科","精神科"];
+var TIMING_OPTS = ["起床時","朝食後","昼食後","夕食後","就寝前","食前","食間"];
+var DURATION_OPTS = ["半年未満","約1年","約2年","約3年","3年以上",["長期間（正確な期間は不明）","長期間"]];
+var FIELD_OPTIONS = {
+"fuyo-3":{
+symptom:["便秘","腹部の張り","下痢","胃の不快感","痛み","かゆみ"],
+current:[["良好","良好"],["問題なし","問題ない状態"],["落ち着いている","落ち着いている状態"],["症状なし","症状のない状態"]]},
+"fuyo-4":{
+date:["本日","昨日","先日","今週","今月"],
+dept1:DEPT_OPTS, dept2:DEPT_OPTS,
+drugClass:["NSAIDs","降圧薬","睡眠薬","鎮痛薬","胃酸分泌抑制薬","抗血栓薬","脂質異常症治療薬","糖尿病治療薬"],
+told:["重複して服用しない","どちらか一方のみを服用する","次回受診までは新しい薬のみを服用する","次回受診までは従来の薬のみを服用する"]},
+"jiten-1":{
+reason:["夕食後すぐに眠ってしまい、内服が困難です","朝は忙しく、飲み忘れてしまいます","昼食の時間が不規則で、飲めない日が多いです","夜勤があり、服用時間が安定しません","食事を摂らない日があり、食後薬を飲めていません"],
+from:TIMING_OPTS, to:TIMING_OPTS},
+"henko-1":{
+limit:["14日","30日","90日"],
+circumstance:["患者様は足が悪く、頻回の通院は困難な様子でした。","遠方から通院しており、頻回の通院は負担が大きい様子でした。","仕事の都合で、頻回の通院は難しい様子でした。","家族の送迎が必要で、通院回数を減らしたい様子でした。"],
+alt:["エスゾピクロン、ベルソムラ、ラメルテオン","ラメルテオン、ベルソムラ"],
+merit:["筋弛緩作用が弱い","転倒リスクが低い","依存性が低い"]},
+"henko-2":{
+quote:["薬を飲み忘れてしまう。1日1回だったら飲み忘れが少しは減ると思う","飲む回数が多くて大変です","朝と夜で薬が違うと間違えてしまいます"],
+missed:["残薬や飲み忘れが目立ちます","夕食後の薬の飲み忘れが目立ちます","朝食後の薬の飲み忘れが目立ちます","残薬が約2週間分あります"]},
+"henko-3":{
+freq:["週1","週2"],
+burden:["ビスホスホネート製剤は服薬時の注意点が多く、患者様にとって負担になっている可能性があります。","服用時の注意点が多く、飲み忘れにつながっている可能性があります。","服用間隔が空くため、飲む日を忘れてしまう様子でした。"],
+alt:["月1回製剤","毎日服用する製剤","貼付剤","注射剤"]},
+"adherence-1":{
+how:["症状のない日は半分にして","症状のある日だけ","1日おきに","量を減らして"],
+reason:["効きすぎている感じがする","副作用が気になる","症状が落ち着いている","薬の量が多いと感じている"]},
+"adherence-2":{
+past:["薬で副作用が起きたことがある","以前に同様の薬で体調を崩したことがある","副作用で入院したことがある"],
+told:["自己判断で再開せず、次回診察で先生に相談するよう","不安な点は薬局へ相談するよう","次回診察で先生に伝えるよう"]},
+"adherence-3":{
+meal:["昼ごはんをほとんど食べない","朝ごはんを食べない","夕食の時間が不規則である","食事量が少ない日が多い"],
+timing:["朝食後","昼食後","夕食後"],
+foodEffect:["食事の影響を受けにくく、食後でなくても服用可能であることを添付文書で確認した","食事の影響が小さいことを添付文書で確認した"],
+time:[["朝","朝の服用時"],["11時頃","11時頃"],["昼","昼の服用時"],["夜","夜の服用時"],["就寝前","就寝前"]]},
+"jin-1":{
+range:["30＜Ccr＜60","Ccr＜30","30≦Ccr＜50","50≦Ccr＜80"]},
+"poly-1":{
+history:["逆流性食道炎","胃潰瘍","高血圧","脂質異常症","不眠症","慢性疼痛"],
+state:[["自覚症状が無い","自覚症状が無い"],["症状が落ち着いている","症状が落ち着いた状態"],["検査値が安定している","検査値が安定した状態"]]},
+"fukusayo-1":{
+onset:["服用開始当日","2〜3日目","約1週間後","約2週間後","1か月以降"],
+symptom:["手足のしびれ","めまい","ふらつき","発疹","吐き気","眠気","むくみ","だるさ"],
+freq:["頻度不明で同様の症状","0.1%未満で同様の症状","0.1～5%未満で同様の症状","1～10%未満で同様の症状"],
+told:["服用を中止して様子を見る","服用を続けて様子を見る","次回受診まで服用を中止する"],
+main:["頭痛・肩こり","腰痛","膝の痛み","不眠","高血圧","しびれ・神経痛"]},
+"follow-1":{
+change:["新規開始","増量","減量","薬剤変更"],
+condition:["立ちくらみが増えた","めまいがある","眠気が強い","ふらつきがある","吐き気がある","症状は落ち着いている","特に体調の変化はない"],
+period:["開始から3日目","約1週間後","約2週間後","約1か月後"]},
+"keika-1":{
+action:[["中止した","中止し"],["減量した","減量し"],["別の薬に変更した","変更し"]],
+symptom:["浮腫や腕のだるさ","むくみ","めまい","しびれ","吐き気","眠気","痛み"]},
+"shika-1":{
+duration:DURATION_OPTS,
+plan:["抜歯を予定しています","インプラントを予定しています","歯石除去・クリーニングを予定しています","歯科治療中です","処置内容は未定です"]},
+"shika-2":{
+duration:DURATION_OPTS,
+plan:["抜歯を予定しています","インプラントを予定しています","歯石除去・クリーニングを予定しています","歯科治療中です","処置内容は未定です"]},
+"hanbai-1":{dest:DEPT_OPTS},
+"hanbai-2":{dest:DEPT_OPTS},
+"ryutsu-1":{dest:DEPT_OPTS}
+};
+/* 追加項目の選択肢（ラベルで引く。同じラベルは同じ選択肢でよい） */
+var EXTRA_OPTIONS = {
+"残薬量":AMOUNT_OPTS,
+"残薬量（任意・聞けたときだけ）":AMOUNT_OPTS,
+"最後に使用した時期":["数日前","約1週間前","約1か月前","数か月前","不明"],
+"服用しなくなった時期":["数日前","約1週間前","約1か月前","数か月前"],
+"重複に気づいた経緯":["お薬手帳を確認したところ、他院でも同効薬が処方されていることが分かりました。","患者様への聞き取りで、他院でも同効薬が処方されていることが分かりました。","残薬確認の際に、重複に気づきました。"],
+"現在の服用状況":["両方を服用していた","新しい薬のみ服用し、従来薬は服用していない","従来薬のみ服用し、新しい薬は服用していない","代替薬を継続服用中","中止したまま服用していない"],
+"服用継続の希望":["服用自体は継続を希望されています。","継続の要否は先生に相談したいとのことです。","できれば薬を減らしたいとのことです。"],
+"残薬を減らすために伝えたこと":["飲み忘れに気づいたときの対応を確認するよう","服薬カレンダーを活用するよう","置き場所を固定するよう"],
+"症状の程度・経過":["症状は軽く、日常生活に大きな支障はないとのことです。","症状は徐々に強くなっており、日常生活に支障があるとのことです。","症状は改善傾向とのことです。","症状に大きな変化はないとのことです。"],
+"次回の確認予定":["3日後","1週間後","2週間後","次回来局時"],
+"患者の困りごとの詳細":["夜勤の日は夕食の時間が不規則で、飲み忘れが週2回程度あるとのことです。","家族と食事時間が合わず、飲み忘れが多いとのことです。","仕事が忙しく、昼の薬を飲み忘れることが多いとのことです。"],
+"変更で期待できること":["朝は家族と一緒に朝食を摂るため、飲み忘れの減少が期待できます。","服用回数が減ることで、飲み忘れの減少が期待できます。","生活リズムに合うため、継続しやすくなると考えます。"],
+"患者の希望・困りごと":["薬の数が多く、飲み間違いが心配とのことです。","飲む回数を減らしたいとのことです。","通院回数を減らしたいとのことです。"],
+"自己調節・中断の期間":["数日","2週間ほど","1か月ほど","2か月ほど","半年以上"],
+"理由の詳細":["体調が良い日は薬が不要だと感じているとのことです。","副作用が心配で、量を減らしているとのことです。","薬が効きすぎている感じがするとのことです。"],
+"再開支援として伝えたこと":["自己判断でやめず、気になる点は次回診察で相談するよう","不安な点は薬局へ相談するよう"],
+"Ccrの算出根拠":["年齢・体重・血清クレアチニン値","検査結果票に記載の推算値"],
+"現在の用量":["通常量（減量なし）","すでに減量済み","添付文書の推奨量より多い"],
+"服用薬剤数":["5剤","6〜9剤","10剤以上"],
+"減薬を希望する理由":["飲み間違いが増えてきたため、薬を減らしたいとのことです。","薬の数が多く、管理が大変とのことです。","副作用が心配とのことです。"],
+"症状が落ち着いている期間":["1か月ほど","3か月ほど","半年以上","1年以上"],
+"原因薬剤の推定根拠":["服用開始後に発現し、他に原因と考えられる薬剤の変更はありませんでした。","中止後に症状が改善しました。","同様の症状が添付文書に記載されています。"],
+"中止・変更した時期":["先月の受診時","今月の受診時","約1か月前","約3か月前"],
+"改善した時期":["中止後数日","中止後1週間","中止後2週間","変更後1か月"],
+"当薬局の在庫状況":["残りわずか","すでに在庫なし","今月分までは確保できています"],
+"卸への確認時期":["本日","昨日","先日"]
+};
+function fieldOptions(p, key){ return (FIELD_OPTIONS[p.id] || {})[key] || null;}
+function dropdownHtml(name, options, otherPlaceholder, selected, otherText, ariaLabel){
+var html = '<select name="'+name+'" id="'+name+'_select" aria-label="'+escHtml(ariaLabel || "選択肢")+'">'
++ '<option value=""'+(!selected? " selected": "")+'>選択してください</option>'
++ options.map(function(o){
+var label = Array.isArray(o)? o[0]: o, value = Array.isArray(o)? o[1]: o;
+return '<option value="'+escHtml(value)+'"'+(value === selected? " selected": "")+'>'+escHtml(label)+'</option>';
+}).join("")
++ '<option value="__other__"'+(selected === "__other__"? " selected": "")+'>その他（自由入力）</option></select>'
++ '<div class="other-wrap" id="'+name+'_otherWrap"'+(selected === "__other__"? "": " hidden")+'>'
++ '<input type="text" id="'+name+'_other" placeholder="'+escHtml(otherPlaceholder || "自由入力")+'" value="'
++ escHtml(otherText || "") + '" aria-label="'+escHtml((ariaLabel || "選択肢") + "（その他）")+'"></div>';
+return html;
+}
+function dropdownValue(name){
+var sel = document.querySelector('select[name="'+name+'"]');
+if(!sel) return "";
+if(sel.value === "__other__"){
+var other = $(name + "_other");
+return other? other.value.trim(): "";
+}
+return sel.value;
+}
+function toggleOtherWrap(inp){
+if(!inp.name) return;
+var wrap = $(inp.name + "_otherWrap");
+if(wrap) wrap.hidden = inp.value!== "__other__";
+}
+function bindInputs(container){
+Array.prototype.forEach.call(container.querySelectorAll("input,select"), function(inp){
+inp.addEventListener("input", update);
+inp.addEventListener("change", function(){ toggleOtherWrap(inp); update();});
+});
+}
+function getFieldValue(key){
+var p = currentPat();
+if(fieldOptions(p, key)) return dropdownValue("pf_" + key);
+var inp = $("pf_" + key);
+return inp? inp.value.trim(): "";
+}
+function getExtraValue(i){
+var ex = currentExtras()[i];
+if(EXTRA_OPTIONS[ex.label]) return dropdownValue("ex_" + i);
+var inp = $("ex_" + i);
+return inp? inp.value.trim(): "";
+}
+function renderPatDetail(){
+var c = CATS[selCat], p = currentPat();
+closingB = p.closing || c.closing || "confirm";
+renderClosingSelectB();
+var point = $("patPoint");
+point.className = "point-box" + (c.billable? "": " xpoint");
+point.textContent = p.point;
+$("patExampleBody").innerHTML =
+"<p><strong>報告：</strong>" + escHtml(p.exampleReport) + "</p>"
++ "<p><strong>提案事項：</strong>" + escHtml(p.exampleProposal) + "</p>";
+speakerB = "";
+$("speakerWrap").innerHTML = needsSpeaker(p)
+? '<div class="field"><span class="flabel">申し出た人<span class="req">必須</span></span>'
++ '<div class="seg" role="radiogroup" aria-label="申し出た人（必須）">'
++ '<label><input type="radio" name="speakerB" value="患者様本人"><span class="pill">患者様本人</span></label>'
++ '<label><input type="radio" name="speakerB" value="ご家族"><span class="pill">ご家族</span></label>'
++ '</div><p class="note">生成文の主語になります。未選択だと◯◯が残り、警告が出ます。</p></div>'
+: "";
+$("patFields").innerHTML = p.fields.map(function(f){
+var options = fieldOptions(p, f[0]);
+var badge = f[3]? '<span class="req">必須</span>': '<span class="opt">任意</span>';
+if(options){
+return '<div class="field"><label class="flabel" for="pf_'+f[0]+'_select">'+escHtml(f[1])+badge+'</label>'
++ dropdownHtml("pf_" + f[0], options, f[2], "", "", f[1]) + '</div>';
+}
+return '<div class="field"><label class="flabel" for="pf_'+f[0]+'">'+escHtml(f[1])+badge+'</label>'
++ '<input type="text" id="pf_'+f[0]+'" data-key="'+f[0]+'" placeholder="'+escHtml(f[2])+'"></div>';
+}).join("");
+bindInputs($("patFields"));
+var extras = currentExtras();
+$("extraWrap").hidden = !extras.length;
+$("extraChips").innerHTML = extras.map(function(ex, i){
+return '<label><input type="checkbox" data-extra="'+i+'"><span class="pill">'+escHtml(ex.label)
++ (ex.hideSuffix? "": ex.target === "proposal"? "（提案へ）": ex.target === "yakureki"? "（薬歴へ）": "（報告へ）") + '</span></label>';
+}).join("");
+$("extraInputs").innerHTML = "";
+Array.prototype.forEach.call($("extraChips").querySelectorAll("input"), function(chk){
+chk.addEventListener("change", function(){ renderExtraInputs(); update();});
+});
+}
+function renderExtraInputs(){
+var extras = currentExtras();
+/* 再描画で既に入れた選択・入力が消えないよう控えておく */
+var saved = {};
+Array.prototype.forEach.call($("extraInputs").querySelectorAll("[data-extra-input]"), function(inp){
+saved[inp.getAttribute("data-extra-input")] = inp.value;
+});
+extras.forEach(function(ex, i){
+var sel = document.querySelector('select[name="ex_'+i+'"]');
+if(sel) saved["sel_"+i] = sel.value;
+var other = $("ex_"+i+"_other");
+if(other) saved["other_"+i] = other.value;
+});
+var html = "";
+Array.prototype.forEach.call($("extraChips").querySelectorAll("input:checked"), function(chk){
+var i = Number(chk.getAttribute("data-extra")), ex = extras[i];
+if(ex.tpl.indexOf("{value}") < 0) return;
+var options = EXTRA_OPTIONS[ex.label];
+html += '<div class="field"><label class="flabel" for="ex_'+i+(options? "_select": "")+'">'+escHtml(ex.label)
++ '<span class="req">必須</span></label>';
+if(options){
+html += dropdownHtml("ex_" + i, options, ex.ph, saved["sel_"+i], saved["other_"+i], ex.label);
+}else{
+html += '<input type="text" id="ex_'+i+'" data-extra-input="'+i+'" placeholder="'+escHtml(ex.ph||"")+'" value="'
++ escHtml(saved[i] || "") + '">';
+}
+html += '</div>';
+});
+$("extraInputs").innerHTML = html;
+bindInputs($("extraInputs"));
+}
+function extraSentences(target){
+var extras = currentExtras();
+var out = [];
+Array.prototype.forEach.call($("extraChips").querySelectorAll("input:checked"), function(chk){
+var i = Number(chk.getAttribute("data-extra")), ex = extras[i];
+if(ex.target!== target) return;
+if(ex.tpl.indexOf("{value}") >= 0){
+var v = getExtraValue(i);
+out.push(ex.tpl.split("{value}").join(v || "◯◯"));
+}else{
+out.push(ex.tpl);
+}
+});
+return out.join("");
+}
+function missingRequiredB(){
+var p = currentPat(), missing = [];
+if(needsSpeaker(p) && !speakerB) missing.push("申し出た人");
+p.fields.forEach(function(f){
+if(!f[3]) return;
+if(getFieldValue(f[0]) === "") missing.push(f[1]);
+});
+var extras = currentExtras();
+Array.prototype.forEach.call($("extraChips").querySelectorAll("input:checked"), function(chk){
+var i = Number(chk.getAttribute("data-extra")), ex = extras[i];
+if(ex.tpl.indexOf("{value}") < 0) return;
+if(getExtraValue(i) === "") missing.push(ex.label);
+});
+return missing;
+}
+function fillTemplate(tpl, p){
+var out = tpl;
+p.fields.forEach(function(f){
+var v = getFieldValue(f[0]);
+if(v === "" && f[3]) v = "◯◯";
+out = out.split("{"+f[0]+"}").join(v);
+});
+out = out.split("{speaker}").join(speakerB || "◯◯");
+return out;
+}
+function buildB(){
+var c = CATS[selCat], p = currentPat();
+var plan = p.planPrefix? getFieldValue("plan"): "";
+var reportPrefix = plan? ensurePeriod(plan): "";
+if(p.reportPrefixOptional){
+var prefixVal = getFieldValue(p.reportPrefixOptional.field);
+if(prefixVal){
+reportPrefix += /[。に、]$/.test(prefixVal)? prefixVal: prefixVal + (p.reportPrefixOptional.suffix || "");
+}
+}
+var reportSuffix = "";
+if(p.reportSuffixOptional){
+var suffixVal = getFieldValue(p.reportSuffixOptional.field).replace(/。$/, "");
+if(suffixVal) reportSuffix = p.reportSuffixOptional.tpl.split("{value}").join(suffixVal);
+}
+var report = (reportPrefix + fillTemplate(p.report, p) + reportSuffix + extraSentences("report")).replace(/\s*\n\s*/g, "");
+var proposal;
+if(p.proposalClosings && p.proposalClosings[closingB]){
+/* 定型文（不要の3件など）：提案文そのものが締めを含むので、締めを重ねて付けない */
+proposal = (extraSentences("proposal") + ensurePeriod(fillTemplate(p.proposalClosings[closingB], p))).replace(/\s*\n\s*/g, "");
+}else{
+var proposalBody = (fillTemplate(p.proposal, p) + extraSentences("proposal")).replace(/\s*\n\s*/g, "");
+proposal = ensurePeriod(proposalBody) + closingText(closingB);
+}
+var yakureki;
+if(c.billable){
+yakureki = YAKUREKI_BILLABLE_I;
+}else{
+var dest = getFieldValue("dest");
+var subject = getFieldValue("subject");
+yakureki = "📢 " + (dest? dest+"宛てに": "") + (subject || "◯◯")
++ "に関するトレーシングレポート提出済み　算定×";
+}
+return {report:report, proposal:proposal, yakureki:yakureki, billable:c.billable, catName:c.name};
+}
+
+/* ============ モードA ============ */
+var formA = $("formA");
+/* 症状・変化チップ。warn = 受診勧奨・処方医連絡の警告を出すもの（高Ca・血栓・転倒骨折） */
+var HYPER_CA_SYMPTOMS = "倦怠感・イライラ感・嘔気・口渇感・食欲減退・便秘・意識障害";
+var SYMPTOM_ITEMS = [
+{key:"selfStop", label:"自己中断"},
+{key:"fall", label:"転倒・骨折", warn:true},
+{key:"backPain", label:"腰背部痛の悪化"},
+{key:"hyperCa", label:"高カルシウム血症を疑う症状", warn:true},
+{key:"legPain", label:"下肢の疼痛・浮腫", warn:true, bazedOnly:true},
+{key:"dyspnea", label:"突然の呼吸困難・胸痛", warn:true, bazedOnly:true},
+{key:"vision", label:"急性視力障害", warn:true, bazedOnly:true},
+{key:"hotFlash", label:"ほてり・下肢痙攣", bazedOnly:true},
+{key:"surgery", label:"手術・入院・長期安静の予定", bazedOnly:true},
+{key:"other", label:"その他"}
+];
+function selectedItems(s){
+return SYMPTOM_ITEMS.filter(function(it){ return s.symptomChips.indexOf(it.key) >= 0;});
+}
+function hasChip(s, key){ return s.symptomChips.indexOf(key) >= 0;}
+function warnItems(s){
+return selectedItems(s).filter(function(it){ return it.warn;});
+}
+function effectiveClosingA(s){
+if(warnItems(s).length && !closingAManual) return "side";
+return closingA;
+}
+
+function radioVal(name){
+var el = formA.querySelector('input[name="'+name+'"]:checked');
+return el? el.value: "";
+}
+function val(id){ return $(id).value.trim();}
+function fmtMonth(v){
+if(!v) return "";
+var p = v.split("-");
+return Number(p[0])+"年"+Number(p[1])+"月";
+}
+function kufuList(){
+var list = Array.prototype.map.call(
+formA.querySelectorAll('input[name="kufu"]:checked'), function(c){ return c.value;});
+if($("kufuOtherCheck").checked){
+var other = val("kufuOther");
+list.push(other || "その他");
+}
+return list;
+}
+function chipValA(name, otherId){
+var checked = formA.querySelector('input[name="'+name+'"]:checked');
+if(!checked) return "";
+if(checked.value === "__other__") return val(otherId);
+return checked.value;
+}
+function collectA(){
+var drug = radioVal("drug");
+var chips = Array.prototype.map.call(
+formA.querySelectorAll('input[name="symptomChip"]:checked'), function(c){ return c.value;})
+.filter(function(key){
+var it = SYMPTOM_ITEMS.filter(function(x){ return x.key === key;})[0];
+return !(it && it.bazedOnly && drug!== "bazed");
+});
+return {
+drug: drug,
+zanyaku: radioVal("zanyaku"), zanyakuDays: chipValA("zanyakuDaysChip", "zanyakuDays"),
+zanyakuReason: $("zanyakuReason").value === "other"
+? (val("zanyakuReasonOther") || "その他"): $("zanyakuReason").value,
+forget: chipValA("forgetChip", "forget"),
+symptomChips: chips, symptomDetail: val("symptomDetail"),
+concom: radioVal("concom"), concomDetail: chipValA("concomChip", "concomDetail"),
+blood: $("blood").value, kufu: kufuList(), freeNote: val("freeNote")
+};
+}
+var BULLET = "\u25AA\uFE0F";
+function bullet(text){ return BULLET + text;}
+function splitSentences(text){
+var parts = [], start = 0, depth = 0;
+for(var i = 0; i < text.length; i++){
+var ch = text.charAt(i);
+if("「『（(".indexOf(ch) >= 0){ if(depth > 0) depth--;}
+else if(depth === 0 && (ch === "。" || ch === "？" || ch === "?" || ch === "！")){
+parts.push(text.slice(start, i + 1));
+start = i + 1;
+}
+}
+if(start < text.length) parts.push(text.slice(start));
+return parts.map(function(t){ return t.replace(/^\s+|\s+$/g, "");})
+.filter(function(t){ return t.length > 0;});
+}
+function bulletizeSentences(text, always){
+var parts = splitSentences(text);
+if(!always && parts.length <= 1) return text;
+return parts.map(bullet).join("\n");
+}
+function bulletizeParts(parts){
+if(parts.length <= 1) return parts.join("\n");
+return parts.map(bullet).join("\n");
+}
+function buildReportA(s){
+var lines = ["リフィル調剤後の報告です。"];
+lines.push(bullet(hasChip(s, "selfStop")
+|| (s.zanyaku === "ari" && s.zanyakuReason === "自己判断で休んだ")
+? "服薬状況：自己判断で中断・休薬あり"
+: "服薬状況：継続服用中、自己中断なし"));
+if(s.zanyaku === "ari"){
+lines.push(bullet("残薬：" + (s.zanyakuDays? s.zanyakuDays + "日分あり": "あり")
++ "（理由：" + s.zanyakuReason + "）"
++ (s.forget!== ""? "。飲み忘れは月" + s.forget + "回程度": "")));
+}else{
+lines.push(bullet("残薬：なし（飲み切り"
++ (s.forget!== ""? "、飲み忘れは月" + s.forget + "回程度": "") + "）"));
+}
+if(s.symptomChips.length){
+selectedItems(s).forEach(function(it){
+lines.push(bullet(it.label + "：あり"));
+});
+if(s.symptomDetail){
+lines.push(bullet("詳細：" + s.symptomDetail.replace(/\s*\n\s*/g, "、")));
+}
+/* タップしていない確認項目は「なし」として残す（自己中断は服薬状況の行で示す） */
+var negatives = SYMPTOM_ITEMS.filter(function(it){
+return it.key!== "selfStop" && it.key!== "other"
+&& !hasChip(s, it.key) && !(it.bazedOnly && s.drug!== "bazed");
+}).map(function(it){
+return it.key === "hyperCa"
+? "高カルシウム血症を疑う症状（" + HYPER_CA_SYMPTOMS + "）なし"
+: it.label + "なし";
+});
+if(negatives.length){
+lines.push(bullet("その他の確認項目：" + negatives.join("。")));
+}
+if(warnItems(s).length){
+lines.push(bullet("患者へ伝えたこと：症状については報告書のみで経過を見ず、受診又は処方医への連絡を優先するよう伝えています"));
+}
+}else{
+var symLine = "副作用疑い症状：" + HYPER_CA_SYMPTOMS + "など高カルシウム血症を疑う症状なし。転倒・骨折、腰背部痛の悪化なし";
+if(s.drug === "bazed"){
+symLine += "。下肢の疼痛・浮腫、突然の呼吸困難、胸痛、急性視力障害など血栓塞栓症を疑う症状、ほてり・下肢痙攣なし。手術・入院・長期安静の予定なし";
+}
+lines.push(bullet(symLine));
+}
+lines.push(bullet(s.concom === "ari"
+? "併用薬・サプリメント：変更あり" + (s.concomDetail? "（" + s.concomDetail + "）": "")
+: "併用薬・サプリメント：変更なし（カルシウム製剤・ビタミンDサプリの使用・変更なし）"));
+if(s.blood) lines.push(bullet("採血：最後の採血は" + fmtMonth(s.blood) + "頃と聞き取り"));
+if(s.kufu.length) lines.push(bullet("継続服用の工夫：" + s.kufu.join("、")));
+if(s.freeNote) lines.push(bullet("その他：" + s.freeNote.replace(/\s*\n\s*/g, "")));
+if(s.zanyaku === "ari"){
+lines.push(bullet("残薬への対応：残薬が生じないよう、飲み忘れ対策と飲み忘れ時の対応を指導しました。次回調剤時に残薬の再確認を行います"));
+}
+lines.push(bullet(s.drug === "bazed"
+? "服薬指導の要点：倦怠感・嘔気・口渇感などのほか、下肢の疼痛・浮腫、突然の呼吸困難、胸痛が出た場合は自己判断で続けず、受診又は薬局へ連絡するよう再確認しました"
+: "服薬指導の要点：倦怠感・嘔気・口渇感・食欲減退などが出た場合は自己判断で続けず、受診又は薬局へ連絡するよう再確認しました"));
+return lines.join("\n");
+}
+function buildProposalA(s){
+var parts = [];
+var warns = warnItems(s);
+if(warns.length){
+parts.push(warns.map(function(it){ return it.label;}).join("、")
++ "を認めたため、次回受診を待たずにご確認をお願いいたします。"
++ "患者へは受診又は連絡を優先するよう伝えております。継続・休薬の判断についてご指示をお願いいたします。");
+}
+if(hasChip(s, "surgery")){
+parts.push("手術・入院・長期安静の予定があるため、休薬の要否・時期についてご指示をお願いいたします。");
+}
+if(hasChip(s, "selfStop")){
+parts.push("自己中断があったため、再開・継続支援についての確認が必要かと存じます。");
+}
+var confirmItems = selectedItems(s).filter(function(it){
+return ["backPain","hotFlash","other"].indexOf(it.key) >= 0;
+});
+if(confirmItems.length){
+parts.push(confirmItems.map(function(it){ return it.label;}).join("、")
++ "についてお伝えいたします。");
+}
+if(s.zanyaku === "ari"){
+parts.push("残薬" + (s.zanyakuDays? s.zanyakuDays + "日分": "") + "があるため、次回処方時の日数調整の要否が論点かと存じます。"
++ "当薬局では残薬が生じないための指導を行い、次回調剤時に再確認いたします。");
+}
+if(!parts.length){
+parts.push("現時点で継続に支障となる所見は聞き取れていません。診察のない期間の経過共有としてご報告いたします。次回受診時の血清カルシウム値等の確認についてお伝えいたします。");
+}else if(!s.symptomChips.length){
+parts.push("診察のない期間の経過共有としてご報告いたします。");
+}
+parts.push(closingText(effectiveClosingA(s)));
+return bulletizeParts(parts);
+}
+function buildYakurekiA(){
+return YAKUREKI_BILLABLE_RO;
+}
+function syncVisibilityA(s){
+$("zanyakuWrap").hidden = s.zanyaku!== "ari";
+$("zanyakuReasonOtherWrap").hidden = $("zanyakuReason").value!== "other";
+$("symptomWrap").hidden = !s.symptomChips.length;
+Array.prototype.forEach.call(document.querySelectorAll(".bazed-chip"), function(label){
+var show = s.drug === "bazed";
+label.hidden = !show;
+if(!show) label.querySelector("input").checked = false;
+});
+$("concomWrap").hidden = s.concom!== "ari";
+[["zanyakuDaysChip","zanyakuDaysOtherWrap"],["forgetChip","forgetOtherWrap"],["concomChip","concomOtherWrap"]].forEach(function(pair){
+var checked = formA.querySelector('input[name="'+pair[0]+'"]:checked');
+$(pair[1]).hidden = !(checked && checked.value === "__other__");
+});
+$("kufuOtherWrap").hidden =!$("kufuOtherCheck").checked;
+}
+
+/* ============ 共通更新 ============ */
+function setOutputs(r, p, y){
+/* 生成文が変わったら、古い文を貼らないようコピー済みチェックを全て外す */
+if($("outReport").value !== r || $("outProposal").value !== p || $("outYakureki").value !== y){
+resetCopyState();
+}
+$("outReport").value = r; $("outProposal").value = p; $("outYakureki").value = y;
+$("countReport").textContent = r.length + "文字";
+$("countProposal").textContent = p.length + "文字";
+$("countYakureki").textContent = y.length + "文字";
+}
+function update(){
+var html = "";
+var note = $("calcNote");
+if(mode === "A"){
+var s = collectA();
+syncVisibilityA(s);
+var warnNow = warnItems(s).length > 0;
+if(warnNow && !prevWarnA) closingAManual = false;
+prevWarnA = warnNow;
+syncClosingChipsA(effectiveClosingA(s));
+setOutputs(buildReportA(s), buildProposalA(s), buildYakurekiA());
+note.className = "calc-note";
+note.innerHTML = CALC_NOTE_A;
+if(warnItems(s).length){
+html += '<div class="warn danger">⚠ ' + warnItems(s).map(function(it){ return it.label;}).join("、")
++ '：報告書だけで終わらせず、受診勧奨・処方医への連絡を優先してください。調剤を続けてよいか疑わしい場合は疑義照会が先です。</div>';
+}
+if(!s.symptomDetail && (hasChip(s, "other") || hasChip(s, "hyperCa"))){
+html += '<div class="warn">詳細欄に具体的な内容を入力してください'
++ (hasChip(s, "hyperCa")? '（高カルシウム血症を疑う症状は、' + HYPER_CA_SYMPTOMS + 'のどれか）': '')
++ '。</div>';
+}
+}else{
+var b = buildB();
+setOutputs(b.report, b.proposal, b.yakureki);
+var missing = missingRequiredB();
+if(missing.length){
+html += '<div class="warn danger">⚠ 未入力の項目があります：' + missing.join("、")
++ '。生成文に◯◯が残っています。入力してからコピーしてください。</div>';
+}
+if(b.billable){
+note.className = "calc-note";
+note.innerHTML = CALC_NOTE_B;
+}else{
+note.className = "calc-note danger";
+note.innerHTML = "🚫 <strong>算定×（情報提供のみ）</strong><br>・「" + b.catName + "」は服薬情報等提供料を算定しません<br>・薬歴OPも算定×版になっています";
+}
+}
+$("warnings").innerHTML = html;
+}
+function setMode(m){
+mode = m;
+$("panelA").hidden = m!== "A";
+$("panelB").hidden = m!== "B";
+$("modeBtnA").classList.toggle("active", m === "A");
+$("modeBtnB").classList.toggle("active", m === "B");
+resetCopyState();
+update();
+}
+$("modeBtnA").addEventListener("click", function(){ setMode("A");});
+$("modeBtnB").addEventListener("click", function(){ setMode("B");});
+/* カテゴリ折りたたみの開閉を覚えておく（再描画・★固定で閉じないように）。
+   検索中は該当カテゴリを常に開くので、その開閉は覚えない */
+$("patList").addEventListener("toggle", function(e){
+var d = e.target;
+if(!d.getAttribute || d.getAttribute("data-cat-acc") === null) return;
+if(searchQuery.trim()) return;
+openCats[Number(d.getAttribute("data-cat-acc"))] = d.open;
+}, true);
+function patListClick(e){
+var pin = e.target.closest("[data-pin]");
+if(pin){
+var id = pin.getAttribute("data-pin");
+var idx = pinnedIds.indexOf(id);
+if(idx >= 0) pinnedIds.splice(idx, 1); else pinnedIds.push(id);
+savePins(); renderPinned(); renderPats();
+return;
+}
+var btn = e.target.closest("[data-pat-id]");
+if(!btn) return;
+var found = findPat(btn.getAttribute("data-pat-id"));
+if(found) selectPat(found.cat, found.pat, false);
+}
+$("patList").addEventListener("click", patListClick);
+$("pinnedList").addEventListener("click", patListClick);
+$("noticeList").addEventListener("click", function(e){
+var btn = e.target.closest("[data-notice]");
+if(!btn) return;
+var found = findPat(btn.getAttribute("data-notice"));
+if(found){
+searchQuery = ""; $("patSearch").value = "";
+selectPat(found.cat, found.pat, true);
+}
+});
+$("memoInput").addEventListener("input", renderMemoCandidates);
+$("memoCandidates").addEventListener("click", function(e){
+var btn = e.target.closest("[data-memo-pat]");
+if(!btn) return;
+var found = findPat(btn.getAttribute("data-memo-pat"));
+if(found) selectPat(found.cat, found.pat, true);
+});
+$("patSearch").addEventListener("input", function(){
+searchQuery = $("patSearch").value;
+renderPats();
+});
+$("speakerWrap").addEventListener("change", function(e){
+if(e.target.name === "speakerB"){ speakerB = e.target.value; update();}
+});
+$("closingSelectB").addEventListener("change", function(e){
+closingB = e.target.value;
+var t = $("closingBText");
+if(t) t.textContent = closingText(closingB);
+update();
+});
+["input","change"].forEach(function(ev){
+$("closingChipsA").addEventListener(ev, function(e){
+closingA = e.target.value;
+closingAManual = true;
+}, true);
+});
+formA.addEventListener("input", update);
+formA.addEventListener("change", update);
+[["outReport","countReport"],["outProposal","countProposal"],["outYakureki","countYakureki"]].forEach(function(pair){
+$(pair[0]).addEventListener("input", function(){
+$(pair[1]).textContent = $(pair[0]).value.length + "文字";
+/* 生成文を手で直したら、その欄のコピー済みチェックを外す */
+if(copiedState[pair[0]]){ copiedState[pair[0]] = false; renderCopyState();}
+});
+});
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var id = btn.getAttribute("data-copy");
+var ta = $(id);
+var missingCopy = (mode === "B")? missingRequiredB(): [];
+var done = function(){
+copiedState[id] = true;
+renderCopyState();
+if(missingCopy.length){
+btn.textContent = "コピー済み ✓（⚠未入力あり）";
+update();
+}
+};
+var fallback = function(){
+ta.focus(); ta.select();
+var ok = false;
+try{ ok = document.execCommand("copy");}catch(e){ ok = false;}
+if(ok){ done();}
+else{
+var status = $("copyStatus");
+status.textContent = COPY_LABELS[id] + "を選択しました。長押し／Ctrl+Cでコピーしてください";
+status.classList.remove("done");
+}
+};
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(ta.value).then(done, fallback);
+}else{ fallback();}
+});
+});
+$("resetBtn").addEventListener("click", function(){
+formA.reset();
+closingA = "confirm"; closingAManual = false; prevWarnA = false;
+renderClosingChipsA("confirm");
+selCat = 0; selPat = 0; searchQuery = ""; openCats = {}; $("patSearch").value = ""; $("memoInput").value = ""; renderMemoCandidates();
+resetCopyState();
+renderPats(); renderPinned(); renderPatDetail();
+update();
+window.scrollTo({top:0, behavior:"smooth"});
+});
+renderNotices(); renderPats(); renderPinned(); renderPatDetail(); renderClosingChipsA("confirm");
+update();
+renderCopyState();
+})();
+</script>
+</body>
+</html>
