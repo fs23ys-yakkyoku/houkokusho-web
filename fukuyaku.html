@@ -322,6 +322,17 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 /* 電話の聞き方の説明は、見出しの下の行に */
 .flabel>.opt.br{display:block;margin:5px 0 0;line-height:1.6}
 .opt .nb{display:inline-block}
+/* ===== 前に作った文 ===== */
+.hist>summary .tic{width:18px;height:18px;margin-right:6px;vertical-align:-4px}
+.hist .hr{padding:12px 14px;margin-top:10px;border:1px solid var(--edge);border-radius:18px;background:#fff}
+.hist .hr p{margin:0;font-size:14px;line-height:1.65}.hist .hr .ht{font-weight:700;color:var(--mink);margin-bottom:4px}.hist .hr .hp{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.hist .hb{display:flex;gap:8px;margin-top:10px}
+.hist .hb button{min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--edge);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.hist .hb .use{background:var(--main);border-color:#7cc0b3;color:var(--mink);font-weight:700}
+#histClear{margin-top:12px}
+.blank.old{background:var(--pop);border-color:var(--popl);color:var(--popi)}
+.saved{margin:8px 0 0;font-size:13.5px;color:var(--sub)}.saved button{min-height:36px;padding:0 10px;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+#histCard{padding-top:8px;padding-bottom:8px}#histAll{border-top:0;margin-top:0}#histAll>summary{font-size:16px}
 </style>
 </head>
 <body>
@@ -487,6 +498,9 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 <!-- ===== モードB ===== -->
 <div id="panelB" hidden>
 <div id="pickB">
+<section class="card" id="histCard" hidden>
+<details class="fold hist" id="histAll"><summary><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>前に作った文から選ぶ<span id="histN"></span></summary><div><div id="histList"></div><button type="button" class="reset-btn" id="histClear">前に作った文を全部消す</button></div></details>
+</section>
 <section class="card">
 <h2><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.7 1.300 1.500 1.500 2.500"/><path d="M9 18h6M10 22h4"/></svg>どんなことに気づきましたか？</h2>
 <div id="pinnedWrap" hidden>
@@ -518,6 +532,8 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 <div class="wh"><h2 id="patTitle"></h2><button type="button" id="btnRepick">文例を選び直す</button></div>
 <p class="tip" id="patTip" hidden></p>
 <p class="left" id="leftB" aria-live="polite"></p>
+<p class="tip" id="oldTip" hidden></p>
+<details class="fold hist" id="histPat" hidden><summary><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>この文例で前に作った文<span id="histPatN"></span></summary><div id="histPatList"></div></details>
 </section>
 </div>
 </div>
@@ -527,6 +543,7 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 <section class="card">
 <h2 id="outTitle"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>Musubiに貼る文</h2>
 <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+<p class="saved" id="savedMsg" aria-live="polite" hidden></p>
 <div class="field outf" data-box="outReport">
 <div class="out-head"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>報告<small>Musubiの「報告」欄へ</small></h3></div>
 <div class="sent"></div>
@@ -578,7 +595,7 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 </div>
 
 <div class="privacy" role="note">
-<p>🔒 <strong>患者名などの個人情報は入力しないでください。</strong>入力内容は保存・送信されず、リロードで消えます。★をつけた文例だけがこのブラウザに保存されます。</p>
+<p>🔒 <strong>患者名などの個人情報は入力しないでください。</strong>入力内容は送信されません。2イで作った文（報告・提案事項）だけ、テンプレ用にこのブラウザに残ります（日付は残しません・消せます）。ほかは、★をつけた文例のほか保存されず、リロードで消えます。</p>
 <button type="button" class="reset-btn" id="resetBtn">入力をリセット</button>
 </div>
 </div>
@@ -1038,9 +1055,63 @@ if(validPinnedIds.length !== pinnedIds.length){
 pinnedIds = validPinnedIds;
 savePins();
 }
+/* ===== 前に作った文（2イだけ）=====
+   テンプレとして使い回すため、報告・提案事項の文と、入れた値をこのブラウザにだけ残す。日付・患者名・薬歴の文は残さない */
+var HIST_KEY = "toresingurepoto-history-v1", HIST_MAX = 200, hist = [], curRec = null, OLD = {}, oldHand = false, histTimer = 0;
+try{ var h0 = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); if(Array.isArray(h0)) hist = h0.filter(function(x){ return x && typeof x.r === "string" && typeof x.p === "string" && x.st && findPat(x.id);});}catch(e){ hist = [];}
+function saveHist(){ try{ localStorage.setItem(HIST_KEY, JSON.stringify(hist)); return true;}catch(e){ return false;} }
+/* 「山田様」のような、名前らしいことばがあれば残さない */
+var NOT_NAME = /(患者|奥|旦那|主人|嫁|娘|息子|家族|母|父|妻|夫|兄|姉|弟|妹|孫|親|子|本人|先生|医師|薬剤師|職員|施設|親族|皆|客|同|仕|多|一|異|模|神|王|各|看護師|介護士|ヘルパー|ケアマネ|ケアマネジャー)$/;
+function maybeName(s){
+var m, re = /([一-龥々ァ-ヶー]{1,8})(様(?![子々式態相])|さん|氏)/g;
+while((m = re.exec(s))) if(!NOT_NAME.test(m[1])) return m[1] + m[2];
+return "";
+}
+function savedMsg(html){ $("savedMsg").hidden = !html; $("savedMsg").innerHTML = html;}
+function keepHist(){
+if(mode !== "B" || missingRequiredB().length || oldLeft()) return;
+var r = $("outReport").value, q = $("outProposal").value, nm = maybeName(r + "\n" + q);
+if(nm){ savedMsg("「" + escHtml(nm) + "」が名前かもしれないので、前に作った文には残していません。"); return;}
+var id = currentPat().id, same = hist.filter(function(x){ return x !== curRec && x.id === id && x.r === r && x.p === q;})[0];
+if(curRec) hist = hist.filter(function(x){ return x !== curRec;});
+if(same) hist = hist.filter(function(x){ return x !== same;});
+curRec = {id:id, r:r, p:q, hr:!!handOn.outReport, hp:!!handOn.outProposal, st:JSON.parse(JSON.stringify({s:speakerB, f:FV, x:XV, o:OPTON, c:closingB}))};
+hist.unshift(curRec); hist = hist.slice(0, HIST_MAX);
+savedMsg(saveHist()? '✓ この文を「前に作った文」に残しました <button type="button" id="undoHist">残さない</button>': "このブラウザには保存できませんでした。");
+}
+function oldLeft(){ return Object.keys(OLD).filter(function(k){ return OLD[k] && document.querySelector('#outCol [data-blank="'+k+'"]');}).length;}
+function histHtml(x, showPat){
+var f = findPat(x.id), i = hist.indexOf(x);
+return '<div class="hr">' + (showPat? '<p class="ht">'+escHtml(CATS[f.cat].pats[f.pat].title)+'</p>': "")
++ '<p>'+escHtml(x.r)+'</p><p class="hp">'+escHtml(x.p)+'</p><div class="hb"><button type="button" class="use" data-use="'+i+'">この文を使う</button><button type="button" data-del="'+i+'">消す</button></div></div>';
+}
+function renderHist(){
+var q = kata(searchQuery.trim().toLowerCase()), l = hist.filter(function(x){ return !q || q.split(/\s+/).every(function(w){ var f = findPat(x.id); return kata((x.r + x.p + CATS[f.cat].pats[f.pat].title).toLowerCase()).indexOf(w) >= 0;});});
+$("histCard").hidden = !hist.length; $("histN").textContent = "（" + l.length + "件）";
+$("histList").innerHTML = l.slice(0, 30).map(function(x){ return histHtml(x, true);}).join("") + (l.length > 30? '<p class="note">新しい30件を出しています。ほかは「ことばで探す」で絞ってください。</p>': !l.length? '<p class="empty-note">このことばが入った文はありません。</p>': "");
+var id = currentPat().id, m = hist.filter(function(x){ return x.id === id && x !== curRec;});
+$("histPat").hidden = !m.length; $("histPatN").textContent = "（" + m.length + "件）";
+$("histPatList").innerHTML = m.slice(0, 10).map(function(x){ return histHtml(x, false);}).join("");
+}
+function useHist(x){
+var f = findPat(x.id), st = JSON.parse(JSON.stringify(x.st));
+selCat = f.cat; selPat = f.pat; phaseB = "write"; curRec = null; savedMsg(""); resetCopyState(); renderPatDetail();
+speakerB = st.s || ""; FV = st.f || {}; XV = st.x || {}; OPTON = st.o || {}; closingB = st.c || closingB; renderClosingSelectB(); renderAdds();
+OLD = {}; Object.keys(FV).forEach(function(k){ if(FV[k]) OLD["f:"+k] = true;}); Object.keys(XV).forEach(function(k){ if(XV[k] && XV[k].on && XV[k].v) OLD["x"+k] = true;}); if(speakerB) OLD.speaker = true;
+oldHand = !!(x.hr || x.hp);
+$("histPat").open = false; showPhase(); update();
+if(x.hr){ handOn.outReport = true; $("outReport").value = x.r;} if(x.hp){ handOn.outProposal = true; $("outProposal").value = x.p;}
+renderHand(); update(); window.scrollTo(0, 0);
+}
+function histClick(e){
+var u = e.target.closest("[data-use]"), d = e.target.closest("[data-del]");
+if(u) useHist(hist[+u.getAttribute("data-use")]);
+if(d){ if(!d.dataset.sure){ d.dataset.sure = "1"; d.textContent = "もう一度で消えます"; setTimeout(function(){ if(d.isConnected){ d.textContent = "消す"; delete d.dataset.sure;}}, 4000); return;}
+var x = hist[+d.getAttribute("data-del")]; hist = hist.filter(function(y){ return y !== x;}); if(curRec === x) curRec = null; saveHist(); renderHist();}
+}
 function currentPat(){ return CATS[selCat].pats[selPat];}
 function selectPat(catIdx, patIdx, scroll){
-selCat = catIdx; selPat = patIdx;
+selCat = catIdx; selPat = patIdx; curRec = null; savedMsg("");
 phaseB = "write";
 resetCopyState();
 renderPatDetail(); showPhase(); update();
@@ -1311,6 +1382,7 @@ var f = p.fields.filter(function(x){ return x[0] === key.slice(2);})[0];
 return {label:f[1], ph:f[2], v:getFieldValue(f[0]), opts:fieldOptions(p, f[0]), req:f[3], caution:(CAUTION[p.id] || []).indexOf(f[0]) >= 0};
 }
 function setBlank(key, v){
+OLD[key] = false;
 if(key === "speaker") speakerB = v;
 else if(key.charAt(0) === "x") XV[+key.slice(1)].v = v;
 else{
@@ -1321,7 +1393,7 @@ FV[key.slice(2)] = v;
 function renderPatDetail(){
 var c = CATS[selCat], p = currentPat();
 closingB = p.closing || c.closing || "confirm";
-speakerB = ""; FV = {}; XV = {}; OPTON = {}; edKey = null; edBox = null; handOn = {}; lastGen = {};
+speakerB = ""; FV = {}; XV = {}; OPTON = {}; edKey = null; edBox = null; handOn = {}; lastGen = {}; OLD = {}; oldHand = false;
 renderClosingSelectB();
 $("patTitle").innerHTML = escHtml(p.title) + (c.billable? '<span class="badge-ok">2イ 20点</span>': '<span class="badge-x">算定×</span>');
 $("patTip").hidden = !TIPS[p.id]; $("patTip").textContent = TIPS[p.id] || "";
@@ -1342,7 +1414,7 @@ function boxOf(id){ return document.querySelector('[data-box="'+id+'"]');}
 function renderSent(id, s){
 var html = escHtml(s).replace(/\u0001([^\u0003]*)\u0003([^\u0002]*)\u0002/g, function(_, key, v){
 var info = blankInfo(key), empty = info.v === "";
-return '<button type="button" class="blank'+(empty?" empty":"")+(key===edKey?" now":"")+'" data-blank="'+key+'">'+(empty? escHtml(shortLabel(info.label)): v)+'</button>';
+return '<button type="button" class="blank'+(empty?" empty":"")+(key===edKey?" now":"")+(OLD[key] && !empty?" old":"")+'" data-blank="'+key+'">'+(empty? escHtml(shortLabel(info.label)): v)+'</button>';
 });
 boxOf(id).querySelector(".sent").innerHTML = html;
 }
@@ -1362,7 +1434,7 @@ if(edBox){ var el = boxOf(edBox).querySelector(".edit"); el.hidden = true; el.in
 edKey = null; edBox = null;
 }
 function nextBlank(focus){
-var b = document.querySelector("#outCol .outf:not(.hand) .blank.empty");
+var b = document.querySelector("#outCol .outf:not(.hand) .blank.empty") || document.querySelector("#outCol .outf:not(.hand) .blank.old");
 if(b){ openBlank(b.getAttribute("data-blank"), b.closest("[data-box]").getAttribute("data-box"), focus);
 if(focus){ var e = boxOf(edBox); e.querySelector(".edit").scrollIntoView({block:"nearest"});}
 }else{ closeEdit(); update();}
@@ -1371,7 +1443,7 @@ $("outCol").addEventListener("click", function(e){
 var b = e.target.closest("button"); if(!b || mode!== "B") return;
 if(b.hasAttribute("data-blank")){ openBlank(b.getAttribute("data-blank"), b.closest("[data-box]").getAttribute("data-box"), true); return;}
 if(b.hasAttribute("data-opt")){ setBlank(edKey, b.getAttribute("data-opt")); update(); nextBlank(true); return;}
-if(b.hasAttribute("data-next")){ nextBlank(true); return;}
+if(b.hasAttribute("data-next")){ OLD[edKey] = false; update(); nextBlank(true); return;}
 var k = b.getAttribute("data-drop") || b.getAttribute("data-add"); if(!k) return;
 var on;
 if(k.charAt(0) === "x"){ var i = +k.slice(1), x = XV[i] || (XV[i] = {on:false, v:""}); on = x.on = !x.on; if(!on) x.v = ""; }
@@ -1387,7 +1459,7 @@ Array.prototype.forEach.call(boxOf(edBox).querySelectorAll("[data-opt]"), functi
 update();
 });
 $("outCol").addEventListener("keydown", function(e){
-if(e.target.id === "edInput" && e.key === "Enter" && !e.isComposing && e.keyCode!== 229){ e.preventDefault(); nextBlank(true);}
+if(e.target.id === "edInput" && e.key === "Enter" && !e.isComposing && e.keyCode!== 229){ e.preventDefault(); OLD[edKey] = false; update(); nextBlank(true);}
 });
 function extraSentences(target){
 var out = [];
@@ -1741,6 +1813,7 @@ $("outCol").hidden = A? phaseA!== "finish": !write;
 $("moreA").hidden = !A; $("moreB").hidden = A; $("helpB").hidden = A;
 $("calcNote").hidden = !A && !write && !CATS[selCat].billable;
 if(!A && !write){ renderTrigs(); renderPinned(); renderPats();}
+if(!A) renderHist();
 }
 /* 中身が変わるときだけ書きかえる（入力のたびに閉じてしまわないように） */
 var noteNow = "";
@@ -1780,7 +1853,10 @@ var byo = /別の病院|他院|他の病院/.test(getFieldValue("reason"));
 $("patTip").hidden = !byo; $("patTip").textContent = byo? "残っている薬が同じ薬・同じ規格か、使用期限が切れていないかを確認してください。": "";
 }
 $("leftB").textContent = missing.length? "あと" + missing.length + "つ：" + missing.map(shortLabel).join("、"): "✓ 必要なところは全部入りました";
-$("leftB").classList.toggle("ok", !missing.length);
+var ol = oldLeft();
+if(!missing.length && ol) $("leftB").textContent = "前の内容のまま：あと" + ol + "か所を確かめる";
+$("leftB").classList.toggle("ok", !missing.length && !ol);
+$("oldTip").hidden = !(ol || oldHand); $("oldTip").textContent = oldHand? "前に直した文がそのまま入っています。薬の名前・数・症状を、今の患者さんに合わせて直してください。": "色のついたところは、前の患者さんの内容です。押して、今の患者さんに合わせてください（同じなら、そのまま選ぶか「次へ」）。";
 renderCopyState();
 if(b.billable || phaseB === "pick"){
 note.className = "calc-note";
@@ -1843,7 +1919,7 @@ if(found) selectPat(found.cat, found.pat, true);
 });
 $("patSearch").addEventListener("input", function(){
 searchQuery = $("patSearch").value;
-renderPats();
+renderPats(); renderHist();
 });
 $("closingSelectB").addEventListener("change", function(e){
 closingB = e.target.value;
@@ -1875,6 +1951,7 @@ var missingCopy = (mode === "B")? missingRequiredB(): [];
 var done = function(){
 copiedState[id] = true;
 renderCopyState();
+if(id !== "outYakureki" || copiedState.outReport) keepHist();
 if(missingCopy.length){
 btn.textContent = "✓ コピー（⚠ 空欄があります）";
 }
@@ -1895,13 +1972,17 @@ navigator.clipboard.writeText(ta.value).then(done, fallback);
 }else{ fallback();}
 });
 });
+["histList","histPatList"].forEach(function(id){ $(id).addEventListener("click", histClick);});
+$("savedMsg").addEventListener("click", function(e){ if(e.target.id !== "undoHist" || !curRec) return; hist = hist.filter(function(x){ return x !== curRec;}); curRec = null; saveHist(); savedMsg("残しませんでした。");});
+$("histClear").addEventListener("click", function(){ var b = $("histClear"); if(!histTimer){ b.textContent = "もう一度で全部消えます"; histTimer = setTimeout(function(){ histTimer = 0; b.textContent = "前に作った文を全部消す";}, 4000); return;}
+clearTimeout(histTimer); histTimer = 0; b.textContent = "前に作った文を全部消す"; hist = []; curRec = null; saveHist(); renderHist();});
 /* 上の「次の患者さんへ」から呼ばれたとき */
 window.addEventListener("message", function(e){ if(e.source === window.parent && e.data === "houkokusho-reset") $("resetBtn").click();});
 $("resetBtn").addEventListener("click", function(){
 formA.reset(); renderZanTold();
 closingA = "confirm"; closingAManual = false; prevWarnA = false;
 renderClosingChipsA("confirm");
-selCat = 0; selPat = 0; phaseA = "talk"; phaseB = "pick"; trigNow = -1; closeEdit(); searchQuery = ""; $("patSearch").value = ""; $("memoInput").value = ""; renderMemoCandidates();
+selCat = 0; selPat = 0; phaseA = "talk"; phaseB = "pick"; trigNow = -1; closeEdit(); curRec = null; savedMsg(""); searchQuery = ""; $("patSearch").value = ""; $("memoInput").value = ""; renderMemoCandidates();
 resetCopyState();
 renderPatDetail(); showPhase();
 update();
