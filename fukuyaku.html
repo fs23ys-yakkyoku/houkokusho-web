@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>服薬情報等提供書（トレーシングレポート）作成</title>
 <meta name="robots" content="noindex, nofollow">
@@ -12,23 +12,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#f8fafc; --panel:#ffffff; --panel2:#ffffff; --ink:#1a1a1a; --sub:#5f6366;
---line:#d9d9d6; --accent:#0E5E63; --accent-d:#0b4c50; --accent-soft:#e6f0f0;
---warn-bg:#fff4d6; --warn-line:#d9a400; --warn-ink:#5c3d00;
---danger-bg:#fdecea; --danger-line:#c0392b; --danger-ink:#8c1d18;
---ok-bg:#eaf6ee; --ok-line:#1d6b3a; --ok-ink:#1d5c3d;
---out-bg:#ffffff; --radius:8px;
---shadow:0 1px 2px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06);
-}
-@media (prefers-color-scheme: dark){
-:root{
---bg:#101a1d; --panel:#1a272b; --panel2:#1f2f34; --ink:#e3edef; --sub:#9db4bb;
---line:#33474e; --accent:#2fb3bf; --accent-d:#7fd3db; --accent-soft:#173a3f;
---warn-bg:#3a2f14; --warn-line:#c99a35; --warn-ink:#f2d492;
---danger-bg:#3d1a18; --danger-line:#e07a74; --danger-ink:#f6c0bb;
---ok-bg:#173328; --ok-line:#4cb183; --ok-ink:#a9dfc4;
---out-bg:#162226; --shadow:0 1px 3px rgba(0,0,0,0.35);
-}
+  /* パステルのミント：main=塗り、mink=その上の字・線、soft=うすい塗り */
+  --main:#a6ddd2; --mink:#17494a; --soft:#eef9f7; --edge:#a3b7b7;
+  --pop:#ffd0c0; --popi:#7a2f16; --popl:#e8957a;
+  --bg:#f6fbfa; --panel:#fff; --panel2:#fff; --ink:#23393a; --sub:#566869;
+  --line:#cddada; --accent:var(--mink); --accent-d:var(--mink); --accent-soft:var(--soft);
+  --warn-bg:#fff5d6; --warn-line:#e0c06a; --warn-ink:#5c3d00;
+  --danger-bg:#fff2ed; --danger-line:#c4512b; --danger-ink:#8a2c0e;
+  --ok-bg:#effaf2; --ok-line:#17522f; --ok-ink:#17522f;
+  --out-bg:#fff; --radius:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -70,7 +62,6 @@ border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:13.5px;line-hei
 .calc-note details[open]{padding-bottom:4px}
 .calc-note .how{display:block;font-size:12.5px;opacity:.9}
 .phone-ico{width:1.05em;height:1.05em;vertical-align:-0.16em;margin-right:4px;color:#1f6fd6}
-@media (prefers-color-scheme: dark){.phone-ico{color:#6db3f2}}
 .calc-note.danger{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink);font-weight:700}
 .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:16px;align-items:start}
 @media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -285,6 +276,49 @@ h2>.tic{width:22px;height:22px;margin-right:-2px}
 .addc button{min-height:40px;padding:5px 14px;border:1.5px solid var(--ink);border-radius:20px;background:var(--panel);font-size:14px;text-align:left}
 .addc button.on{background:var(--ink);color:var(--panel)}
 @media (max-width:420px){.er{flex-wrap:wrap}.er input{flex-basis:100%}.er button{flex:1}}
+/* ===== 色（形はそのままで、塗りをパステルのミントに。塗りの上の字は濃い色） ===== */
+.mode-tabs>button.active,.steps2 button.on,.goto,.er button,.trig button.on,.addc button.on,.opts button.on,.copy-btn.next,h2>.num,
+.seg>label>input:checked+.pill,.chipgrid>label>input:checked+.pill{background:var(--main);color:var(--mink);font-weight:700}
+.mode-tabs>button.active,.steps2 button.on,.trig button.on,.opts button.on{border-color:#7cc0b3}
+.goto,.er button{border:1.5px solid #7cc0b3}
+.seg>label>input:checked+.pill,.chipgrid>label>input:checked+.pill,.addc button.on{border-color:var(--mink)}
+.pill,.addc button,.trig button,.trig button.other,.opts button,.wh button,.copy-btn,.reset-btn,input[type="text"],input[type="search"],input[type="number"],select,textarea{border-color:var(--edge)}
+.trig button.on small,.mode-tabs>button.active small,.trig button.on .tic{color:var(--mink)}
+.chipgrid.danger-chips>label>input:checked+.pill{background:#ffc2ad;border-color:#e59376;color:#7a270b}
+.copy-btn.next{box-shadow:none;border-color:#7cc0b3}
+.copy-btn.copied{background:#bfe8cc;border-color:#7fbf95;color:#17522f}
+.badge-ok{background:#bfe8cc;color:#17522f}.badge-x{background:#ffc2ad;color:#7a270b}
+.privacy,.copy-status{border:1px solid var(--line)}
+.blank.empty{background:#ffe9a8}
+#kufuChips .tic{width:18px;height:18px;margin-right:6px;flex:none}
+/* 差し色のサーモン */
+h2>.num{background:var(--pop);color:var(--popi)}
+.req{background:var(--pop);color:var(--popi);padding:3px 6px;border-radius:4px;display:inline-block;font-size:11px;line-height:1}
+.goto,.copy-btn.next{background:var(--pop);border-color:var(--popl);color:var(--popi)}
+#symptomChips .tic{width:20px;height:20px;margin-right:6px;vertical-align:-4px}
+#symptomChips .pill-stack>small{padding-left:26px}
+/* ===== 丸い形（報告書作成ページとそろえる） ===== */
+section.card,details.steps{border-radius:24px}
+.mode-tabs>button,.mode-tabs>button.active,.trig button,.trig button.other{border-radius:22px}
+.trig button,.trig button.other{padding:12px 16px}
+.goto,.er button{border-radius:25px}
+.calc-note,.askdoc,.tip,.warn,.warn.danger,.privacy,.point-box,.pat-row>.pat-main,.star-btn,details.example{border-radius:18px}
+.warn{padding:10px 16px}
+.badge-ok,.badge-x{border-radius:10px}.req{border-radius:9px;padding:3px 7px}
+.pill-stack{border-radius:20px}
+input[type="text"],input[type="search"],input[type="number"],select,textarea{border-radius:14px}
+.copy-btn,.wh button,.reset-btn{border-radius:22px;min-height:44px}
+.copy-status{border-radius:16px}.edit,.opts button{border-radius:20px}
+/* 1 話しながら聞く／2 仕上げてコピー：1本の丸い枠の中で切り替わる */
+.steps2{border:1px solid var(--edge);background:#fff;border-radius:27px;padding:4px}
+.steps2 button,.steps2 button.on{border:0;border-radius:22px;min-height:44px}
+.steps2 button{background:none}.steps2 button.on{background:var(--main)}
+/* 残薬・飲み忘れ・気になる症状…の間に区切りの線 */
+#formA .field+.field{border-top:1px solid var(--line);padding-top:14px}
+#formA .grid2 .field+.field{border-top:0;padding-top:0}
+@media (max-width:560px){#formA .grid2 .field+.field{border-top:1px solid var(--line);padding-top:14px}}
+#formA .grid2{margin-bottom:14px}
+#formA .grid2+.field{border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
@@ -375,16 +409,16 @@ h2>.tic{width:22px;height:22px;margin-right:-2px}
 <div class="field">
 <span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>気になる症状・変化<span class="opt"><svg class="phone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>電話ではこの順に聞く・あるものだけタップ（なければ触らない＝「なし」で生成）</span></span>
 <div class="chipgrid danger-chips" id="symptomChips">
-<label><input type="checkbox" name="symptomChip" value="selfStop"><span class="pill pill-stack"><span>自己中断</span><small>「自己判断でやめたり減らしたりしていませんか」</small></span></label>
-<label><input type="checkbox" name="symptomChip" value="fall"><span class="pill pill-stack"><span>転倒・骨折</span><small>「転んだり、骨折したりしていませんか」</small></span></label>
-<label><input type="checkbox" name="symptomChip" value="backPain"><span class="pill pill-stack"><span>腰背部痛の悪化</span><small>「腰や背中の痛みは悪くなっていませんか」</small></span></label>
-<label><input type="checkbox" name="symptomChip" value="hyperCa"><span class="pill pill-stack"><span>高カルシウム血症を疑う症状</span><small>「だるさ・吐き気・のどの渇きなどはありませんか」<br>倦怠感・イライラ感・嘔気・口渇感・食欲減退・便秘・意識障害</small></span></label>
-<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="legPain"><span class="pill pill-stack"><span>下肢の疼痛・浮腫</span><small>「足の痛みや腫れはありませんか」</small></span></label>
-<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="dyspnea"><span class="pill pill-stack"><span>突然の呼吸困難・胸痛</span><small>「急な息苦しさや胸の痛みはありませんか」</small></span></label>
-<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="vision"><span class="pill pill-stack"><span>急性視力障害</span><small>「見え方の異常はありませんか」</small></span></label>
-<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="hotFlash"><span class="pill pill-stack"><span>ほてり・下肢痙攣</span><small>「ほてりや足のつりはありませんか」</small></span></label>
-<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="surgery"><span class="pill pill-stack"><span>手術・入院・長期安静の予定</span><small>「手術や入院、長く安静にする予定はありませんか」</small></span></label>
-<label><input type="checkbox" name="symptomChip" value="other"><span class="pill pill-stack"><span>その他</span><small>「その他、体調の変化はありませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="selfStop"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>自己中断</span><small>「自己判断でやめたり減らしたりしていませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="fall"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.500" cy="4.500" r="2"/><path d="M13 8.500l-4 4 4.500 2.500-1 5M13 8.500l3.500 3 3.500-.5M9 12.500l-5 1.500M3 21h18"/></svg>転倒・骨折</span><small>「転んだり、骨折したりしていませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="backPain"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="4" r="2"/><path d="M10 7.500c-2.500 2.500-2.500 5 0 7.500v6.500M10 15l4 2.500v4M9.500 9l5 3.500M4 10l-1.500-1M3.800 13H2M4.500 16l-1.500 1"/></svg>腰背部痛の悪化</span><small>「腰や背中の痛みは悪くなっていませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="hyperCa"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M12 17v-5M9.800 14l2.200-2.200 2.200 2.200"/></svg>高カルシウム血症を疑う症状</span><small>「だるさ・吐き気・のどの渇きなどはありませんか」<br>倦怠感・イライラ感・嘔気・口渇感・食欲減退・便秘・意識障害</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="legPain"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v11.500L5.500 18a2 2 0 0 0 1.700 3H18a2.500 2.500 0 0 0 0-5h-2.500L15 13V2"/></svg>下肢の疼痛・浮腫</span><small>「足の痛みや腫れはありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="dyspnea"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8M12 11l-3 2.500M12 11l3 2.500M9 6.500C5.500 7.500 3 12.500 3 17.500 3 20 4 21 5.500 21 8 21 9 19.500 9 17zM15 6.500c3.500 1 6 6 6 11 0 2.500-1 3.500-2.500 3.500-2.500 0-3.500-1.500-3.500-4z"/></svg>突然の呼吸困難・胸痛</span><small>「急な息苦しさや胸の痛みはありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="vision"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>急性視力障害</span><small>「見え方の異常はありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="hotFlash"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.500V5a2.500 2.500 0 0 0-5 0v9.500a4.500 4.500 0 1 0 5 0zM11.500 9v8M18 5h3M18 9h2"/></svg>ほてり・下肢痙攣</span><small>「ほてりや足のつりはありませんか」</small></span></label>
+<label class="bazed-chip" hidden><input type="checkbox" name="symptomChip" value="surgery"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15M2 17h20M22 20v-7a3 3 0 0 0-3-3h-8v7"/><circle cx="6.500" cy="12.500" r="2"/></svg>手術・入院・長期安静の予定</span><small>「手術や入院、長く安静にする予定はありませんか」</small></span></label>
+<label><input type="checkbox" name="symptomChip" value="other"><span class="pill pill-stack"><span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>その他</span><small>「その他、体調の変化はありませんか」</small></span></label>
 </div>
 <div class="subfields" id="symptomWrap" hidden>
 <textarea id="symptomDetail" rows="2" placeholder="詳細：内容と時期（例：1週間前から倦怠感と口渇感あり／先月、自宅で転倒し打撲／2週間前から自己判断で中断）" aria-label="症状・変化の詳細"></textarea>
@@ -423,14 +457,14 @@ h2>.tic{width:22px;height:22px;margin-right:-2px}
 <div class="field">
 <span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.7 1.300 1.500 1.500 2.500"/><path d="M9 18h6M10 22h4"/></svg>継続服用の工夫<span class="opt">任意・複数選択可</span></span>
 <div class="chipgrid" id="kufuChips">
-<label><input type="checkbox" name="kufu" value="服薬カレンダーを使用"><span class="pill">服薬カレンダーを使用</span></label>
-<label><input type="checkbox" name="kufu" value="一包化"><span class="pill">一包化</span></label>
-<label><input type="checkbox" name="kufu" value="お薬ケース（ピルケース）を使用"><span class="pill">お薬ケース（ピルケース）を使用</span></label>
-<label><input type="checkbox" name="kufu" value="家族の見守り"><span class="pill">家族の見守り</span></label>
-<label><input type="checkbox" name="kufu" value="食事とセットで服用"><span class="pill">食事とセットで服用</span></label>
-<label><input type="checkbox" name="kufu" value="スマホのアラーム・リマインダー"><span class="pill">スマホのアラーム・リマインダー</span></label>
-<label><input type="checkbox" name="kufu" value="飲み忘れ防止のため置き場所を固定"><span class="pill">置き場所を固定</span></label>
-<label><input type="checkbox" id="kufuOtherCheck" value="その他"><span class="pill">その他</span></label>
+<label><input type="checkbox" name="kufu" value="服薬カレンダーを使用"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01"/></svg>服薬カレンダーを使用</span></label>
+<label><input type="checkbox" name="kufu" value="一包化"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM5 7h14"/><circle cx="9.500" cy="12" r="1.500"/><rect x="12" y="14" width="5" height="3" rx="1.500"/></svg>一包化</span></label>
+<label><input type="checkbox" name="kufu" value="お薬ケース（ピルケース）を使用"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M8.700 6v12M15.300 6v12M2 12h20"/></svg>お薬ケース（ピルケース）を使用</span></label>
+<label><input type="checkbox" name="kufu" value="家族の見守り"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg>家族の見守り</span></label>
+<label><input type="checkbox" name="kufu" value="食事とセットで服用"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v6a3 3 0 0 0 6 0V2M7 2v20M19 15V2c-2.800 1-4.500 4-4.500 8v5zM19 15v7"/></svg>食事とセットで服用</span></label>
+<label><input type="checkbox" name="kufu" value="スマホのアラーム・リマインダー"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v4.500l2.500 1.500M11 18.500h2"/></svg>スマホのアラーム・リマインダー</span></label>
+<label><input type="checkbox" name="kufu" value="飲み忘れ防止のため置き場所を固定"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>置き場所を固定</span></label>
+<label><input type="checkbox" id="kufuOtherCheck" value="その他"><span class="pill"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>その他</span></label>
 </div>
 <div class="subfields" id="kufuOtherWrap" hidden>
 <input type="text" id="kufuOther" placeholder="工夫の内容" aria-label="継続服用の工夫（その他）">

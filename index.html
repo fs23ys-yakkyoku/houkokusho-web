@@ -6,10 +6,18 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
 <title>報告書作成</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1a1a1a; --sub:#5f6366; --line:#d9d9d6; --bg:#f8fafc; --card:#fff; --zeb:#f6f6f4; --head:#0E5E63; --sel:#e9f0fb;
-  --accent:#1f4e9e; --accent-weak:#e9f0fb; --ok:#1d6b3a; --ok-weak:#eaf6ee; --ng:#c0392b; --ng-weak:#fdecea; --sky:#4F8FCB;
+  /* パステルのミント：main=塗り、mink=その上の字・線、soft=うすい塗り */
+  --main:#a6ddd2; --mink:#17494a; --soft:#eef9f7; --edge:#a3b7b7;
+  /* 差し色のサーモン：番号・今いる種類の線・必須・次へ進むボタンだけ */
+  --pop:#ffd0c0; --popi:#7a2f16; --popl:#e8957a;
+  --okf:#bfe8cc; --ngf:#ffc2ad;
+  --ink:#23393a; --sub:#566869; --line:#cddada; --bg:#f6fbfa; --card:#fff; --zeb:var(--soft); --head:var(--mink); --sel:#e0f3ef;
+  --accent:var(--mink); --accent-weak:var(--main); --ok:#17522f; --ok-weak:#effaf2; --ng:#93300f; --ng-weak:#fff2ed; --sky:#4F8FCB;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06); --toph:116px;
   --font:"Noto Sans JP","BIZ UDゴシック","BIZ UDGothic","Yu Gothic","Meiryo",sans-serif;
 }
@@ -223,6 +231,72 @@ h3 .req{margin-left:-3px}
 .switch input{width:24px;height:24px;accent-color:var(--head)}
 #fukuPanel iframe{display:block;width:100%;height:calc(100vh - var(--toph));border:0}
 
+/* ===== 色（形はそのままで、塗りをパステルのミントに。塗りの上の字は濃い色） ===== */
+.top{background:var(--main);color:var(--mink)}
+.mode{background:rgba(255,255,255,.45)}
+.mode button{color:#2f5b5c}
+.mode button:hover{color:var(--mink);background:rgba(255,255,255,.5)}
+.top .mic,.mode .mic{color:#2f78b5}
+.top h1 svg{stroke:#2f78b5}
+.tbtn{border-color:#5f9d95;background:rgba(255,255,255,.35);color:var(--mink)}
+.tbtn:hover{background:rgba(255,255,255,.6)}
+.tbtn.f{border-color:#5f9d95;background:#fff}
+.sb:focus-within{box-shadow:0 0 0 3px #5f9d95}
+.top :focus-visible{outline-color:var(--mink)}
+.gc h3,.btn.primary,.steps button.on,.tei,.settings h2,.chip.on,.seg button.on,.sec>h3::before{background:var(--main);color:var(--mink)}
+.btn.primary,.steps button.on,.tei{border-color:#7cc0b3}
+.btn.primary:hover,.tei:hover{background:#93d2c5}
+.chip,.seg button,.btn{border-color:var(--edge)}
+.chip.on,.seg button.on{border-color:var(--mink);font-weight:700}
+.dh{border-bottom-color:var(--mink)}
+.sec.done>h3::before{background:var(--okf);color:var(--ok)}
+.sec>h3 .btn{border-color:#7fbf95}
+.item.ok{border-bottom-color:#a9d8b8}.item.ng{border-bottom-color:#f2b9a5}
+.tog button.okb.on{background:var(--okf);border-color:#7fbf95;color:var(--ok)}
+.tog button.ngb.on{background:var(--ngf);border-color:#e59376;color:#7a270b}
+.tog button.on::before{content:"✓ "}
+.teib.on .tei{background:var(--okf);border-color:#7fbf95;color:var(--ok)}.teib.on .tei u{color:var(--ok)}
+.ask{color:var(--ink)}
+.setup,.rule{background:#fff5d6;border-color:#e0c06a}
+@media (hover:none){.tab:not(.on):hover{color:var(--sub)}.mode button:not(.on):hover{background:none;color:#2f5b5c}}
+
+/* 差し色のサーモン */
+.sec>h3::before{background:var(--pop);color:var(--popi)}
+.sec.done>h3::before{background:var(--okf);color:var(--ok)}
+.tab.on{border-bottom-color:var(--popl)}
+.req{background:var(--pop);color:var(--popi);padding:3px 6px;border-radius:4px;display:inline-block;font-size:11px}
+#btnFinish,#btnPrint,#btnPrintM,.tbtn.f{background:var(--pop);border-color:var(--popl);color:var(--popi)}
+#btnFinish:hover,#btnPrint:hover,#btnPrintM:hover,.tbtn.f:hover{background:#ffc3b0}
+
+/* ===== 丸い形（ボタン・検索・入力欄は両はしを丸く、枠は角を大きく。線と並びは前のまま） ===== */
+.sb{border-radius:24px;padding-left:16px}
+.sug{border-radius:20px}
+.mode{border-radius:26px;padding:4px}.mode button{border-radius:22px;padding:0 16px}
+.tbtn{border-radius:22px;min-height:44px;padding:0 16px}
+.btn{border-radius:22px;min-height:44px}
+.chip,.seg button{border-radius:21px;min-height:42px;padding:5px 16px}
+input[type=text],input[type=date],select,textarea{border-radius:14px;padding:8px 13px}
+#drugSearch{padding:6px 10px}
+.dob select{padding:7px 2px 7px 10px}
+.setup,.rule{border-radius:20px}.rule{padding:2px 6px}
+.gc{border-radius:24px}.gc h3{padding:10px 20px}.gc button{padding-left:20px;padding-right:20px}
+.det{border-radius:28px;overflow:hidden}
+.qs,.cands{border-radius:22px}
+.tog button{border-radius:24px;min-height:46px;padding:4px 16px}
+.teib{border-radius:18px;padding:14px}.tei{border-radius:24px}
+.cands .chip,.mo .chip{border-radius:16px}
+.nowt,.preview,.settings .card{border-radius:22px}
+.warn{border-radius:18px}
+.tg{border-radius:11px;padding:2px 9px}.req{border-radius:9px;padding:3px 7px}
+.mbar{border-radius:24px 24px 0 0}
+/* 問題ありと候補文の間の点線 */
+.pop{border-top:1px dashed #e6a78f;padding-top:12px;margin-top:4px}
+/* 1 話しながら聞く／2 仕上げて印刷：1本の丸い枠の中で切り替わる */
+.steps{border:1px solid var(--edge);background:var(--soft);margin:14px 20px;padding:4px;border-radius:27px;gap:4px}
+.steps button,.steps button.on{border:0;border-radius:22px;min-height:44px}
+.steps button{background:none}.steps button.on{background:var(--main)}
+@media (max-width:560px){.steps{margin:12px 14px}}
+
 /* ===== 印刷用の用紙 ===== */
 .sheet{width:210mm;min-height:297mm;background:#fff;padding:12.7mm;font-family:var(--font);color:#000;font-size:10.5pt;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .sheet table{border-collapse:collapse;width:100%}
@@ -319,7 +393,7 @@ h3 .req{margin-left:-3px}
 <header class="top" id="top">
 <div class="tw">
   <h1><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="#5BA8D9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>報告書作成</h1>
-  <div class="sb" id="searchBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="text" id="drugSearch" placeholder="薬の名前（ひらがな可）" autocomplete="off" spellcheck="false" aria-label="薬の名前で探す"><div class="sug hidden" id="sug"></div></div>
+  <div class="sb" id="searchBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="text" id="drugSearch" placeholder="薬の名前で検索（ひらがな可）" autocomplete="off" spellcheck="false" aria-label="薬の名前で探す"><div class="sug hidden" id="sug"></div></div>
   <div class="mode" role="group" aria-label="報告書の切り替え">
     <button data-tab="chozai"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>調剤後</button>
     <button data-tab="inhale"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.400A2 2 0 1 1 11 8H2"/></svg>吸入指導</button>
@@ -614,11 +688,11 @@ function search() {
   if (!q) { box.classList.add("hidden"); return; }
   const hits = [];
   [MODE, MODE === "chozai" ? "inhale" : "chozai"].forEach((md) => Object.keys(drugIndex[md]).forEach((d) => {
-    const i = norm(d).indexOf(q); if (i >= 0) hits.push({ md, d, i: (md === MODE ? 0 : 1000) + (i ? 1 : 0) }); }));
-  if ("心不全".includes(q)) hits.push({ md: "chozai", d: "心不全の報告書", hf: true, i: 500 });
+    if (norm(d).startsWith(q)) hits.push({ md, d, i: md === MODE ? 0 : 1000 }); }));
+  if ("心不全".startsWith(q) || "シンフゼン".startsWith(q)) hits.push({ md: "chozai", d: "心不全の報告書", hf: true, i: 500 });
   hits.sort((a, b) => a.i - b.i); sugAt = 0;
   box.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="${i ? "" : "on"}" data-md="${h.md}" data-n="${esc(h.d)}" ${h.hf ? "data-hf" : ""}><b>${esc(h.d)}</b><small>${h.md === "inhale" ? "吸入指導" : "調剤後"}</small></button>`).join("")
-    : "<p>見つかりません。報告書の対象の薬だけが出ます。</p>";
+    : "<p>この字から始まる薬はありません。報告書の対象の薬だけが出ます。</p>";
   box.classList.remove("hidden");
   box.querySelectorAll("button").forEach((b) => (b.onclick = () => {
     $("drugSearch").value = ""; box.classList.add("hidden"); $("drugSearch").blur();
