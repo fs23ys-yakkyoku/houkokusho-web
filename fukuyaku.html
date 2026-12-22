@@ -333,10 +333,6 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 .blank.old{background:var(--pop);border-color:var(--popl);color:var(--popi)}
 .saved{margin:8px 0 0;font-size:13.5px;color:var(--sub)}.saved button{min-height:36px;padding:0 10px;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
 #histCard{padding-top:8px;padding-bottom:8px}#histAll{border-top:0;margin-top:0}#histAll>summary{font-size:16px}
-.hist .share{margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
-.hist .share p{margin:0;font-size:13.5px;line-height:1.7}.hist .share .ht{font-weight:700;color:var(--mink);font-size:14px}.hist .share #shareMsg:not(:empty){margin-top:10px;font-weight:700}
-.hist .share .hb button{display:inline-flex;align-items:center}.hist .share .hb button:disabled{opacity:.45;cursor:default}.hist .share .tic{width:18px;height:18px;margin-right:6px}
-#histClear[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -502,10 +498,8 @@ input[type="text"],input[type="search"],input[type="number"],select,textarea{bor
 <!-- ===== モードB ===== -->
 <div id="panelB" hidden>
 <div id="pickB">
-<section class="card" id="histCard">
-<details class="fold hist" id="histAll"><summary><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>前に作った文から選ぶ<span id="histN"></span></summary><div><div id="histList"></div>
-<div class="share"><p class="ht">ほかのパソコンでも使う</p><p>1. 作ったパソコンで「書き出す」を押し、できたファイルを共有フォルダに入れる<br>2. 使いたいパソコンで「読み込む」を押し、そのファイルを選ぶ</p><p>書き出す前に、共有フォルダのファイルを読み込んでおくと、みんなの文が1つにまとまります。</p><div class="hb"><button type="button" id="histOut"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>書き出す</button><button type="button" id="histIn"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>読み込む</button></div><input type="file" id="histFile" accept=".json,application/json" hidden><p id="shareMsg" aria-live="polite"></p></div>
-<button type="button" class="reset-btn" id="histClear">前に作った文を全部消す</button></div></details>
+<section class="card" id="histCard" hidden>
+<details class="fold hist" id="histAll"><summary><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>前に作った文から選ぶ<span id="histN"></span></summary><div><div id="histList"></div><button type="button" class="reset-btn" id="histClear">前に作った文を全部消す</button></div></details>
 </section>
 <section class="card">
 <h2><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.7 1.300 1.500 1.500 2.500"/><path d="M9 18h6M10 22h4"/></svg>どんなことに気づきましたか？</h2>
@@ -1085,29 +1079,6 @@ curRec = {id:id, r:r, p:q, hr:!!handOn.outReport, hp:!!handOn.outProposal, st:JS
 hist.unshift(curRec); hist = hist.slice(0, HIST_MAX);
 savedMsg(saveHist()? '✓ この文を「前に作った文」に残しました <button type="button" id="undoHist">残さない</button>': "このブラウザには保存できませんでした。");
 }
-/* ほかのパソコンと分け合うファイル。読み込みは足すだけ（今ある文は消えない・同じ文は増えない） */
-function cleanHist(x){
-if(!x || typeof x.r !== "string" || typeof x.p !== "string" || !x.r || x.r.length > 3000 || x.p.length > 3000 || !findPat(x.id) || maybeName(x.r + "\n" + x.p)) return null;
-var f = findPat(x.id), pat = CATS[f.cat].pats[f.pat], s = x.st || {}, st = {s:typeof s.s === "string"? s.s: "", f:{}, x:{}, o:{}, c:CLOSINGS.some(function(c){ return c.key === s.c;})? s.c: ""};
-pat.fields.forEach(function(d){ var v = (s.f || {})[d[0]]; if(typeof v === "string") st.f[d[0]] = v; if((s.o || {})[d[0]]) st.o[d[0]] = true;});
-Object.keys(s.x || {}).forEach(function(k){ var v = s.x[k]; if(/^\d{1,2}$/.test(k) && v && typeof v.v === "string") st.x[k] = {on:!!v.on, v:v.v};});
-return {id:x.id, r:x.r, p:x.p, hr:!!x.hr, hp:!!x.hp, st:st};
-}
-function exportHist(){
-var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({kind:"houkokusho-2i-bun", v:1, list:hist.map(cleanHist).filter(Boolean)})], {type:"application/json"}));
-a.download = "2イ_前に作った文.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href);}, 5000);
-$("shareMsg").textContent = hist.length + "件を書き出しました。「ダウンロード」の中の「2イ_前に作った文」を、共有フォルダに入れてください。";
-}
-function importHist(text){
-var d = null; try{ d = JSON.parse(text);}catch(e){}
-if(!d || d.kind !== "houkokusho-2i-bun" || !Array.isArray(d.list)){ $("shareMsg").textContent = "このファイルは読み込めません。「書き出す」で作ったファイルを選んでください。"; return;}
-var add = 0, same = 0, full = 0, bad = 0;
-d.list.forEach(function(y){ var x = cleanHist(y); if(!x){ bad++; return;}
-if(hist.some(function(h){ return h.id === x.id && h.r === x.r && h.p === x.p;})){ same++; return;}
-if(hist.length >= HIST_MAX){ full++; return;} hist.push(x); add++;});
-var ok = saveHist(); renderHist();
-$("shareMsg").textContent = !ok? "このブラウザには保存できませんでした。": add + "件を足しました" + (same? "（同じ文 " + same + "件は、そのまま）": "") + "。" + (full? "200件をこえるので、" + full + "件は入れていません。": "") + (bad? "使えない文 " + bad + "件は入れていません。": "");
-}
 function oldLeft(){ return Object.keys(OLD).filter(function(k){ return OLD[k] && document.querySelector('#outCol [data-blank="'+k+'"]');}).length;}
 function histHtml(x, showPat){
 var f = findPat(x.id), i = hist.indexOf(x);
@@ -1116,8 +1087,8 @@ return '<div class="hr">' + (showPat? '<p class="ht">'+escHtml(CATS[f.cat].pats[
 }
 function renderHist(){
 var q = kata(searchQuery.trim().toLowerCase()), l = hist.filter(function(x){ return !q || q.split(/\s+/).every(function(w){ var f = findPat(x.id); return kata((x.r + x.p + CATS[f.cat].pats[f.pat].title).toLowerCase()).indexOf(w) >= 0;});});
-$("histClear").hidden = $("histOut").disabled = !hist.length; $("histN").textContent = "（" + l.length + "件）";
-$("histList").innerHTML = l.slice(0, 30).map(function(x){ return histHtml(x, true);}).join("") + (l.length > 30? '<p class="note">新しい30件を出しています。ほかは「ことばで探す」で絞ってください。</p>': !hist.length? '<p class="note">まだありません。2イの文を作ってコピーすると、ここに残ります。</p>': !l.length? '<p class="empty-note">このことばが入った文はありません。</p>': "");
+$("histCard").hidden = !hist.length; $("histN").textContent = "（" + l.length + "件）";
+$("histList").innerHTML = l.slice(0, 30).map(function(x){ return histHtml(x, true);}).join("") + (l.length > 30? '<p class="note">新しい30件を出しています。ほかは「ことばで探す」で絞ってください。</p>': !l.length? '<p class="empty-note">このことばが入った文はありません。</p>': "");
 var id = currentPat().id, m = hist.filter(function(x){ return x.id === id && x !== curRec;});
 $("histPat").hidden = !m.length; $("histPatN").textContent = "（" + m.length + "件）";
 $("histPatList").innerHTML = m.slice(0, 10).map(function(x){ return histHtml(x, false);}).join("");
@@ -2003,9 +1974,6 @@ navigator.clipboard.writeText(ta.value).then(done, fallback);
 });
 ["histList","histPatList"].forEach(function(id){ $(id).addEventListener("click", histClick);});
 $("savedMsg").addEventListener("click", function(e){ if(e.target.id !== "undoHist" || !curRec) return; hist = hist.filter(function(x){ return x !== curRec;}); curRec = null; saveHist(); savedMsg("残しませんでした。");});
-$("histOut").addEventListener("click", exportHist);
-$("histIn").addEventListener("click", function(){ $("histFile").value = ""; $("histFile").click();});
-$("histFile").addEventListener("change", function(){ var f = $("histFile").files[0]; if(f) f.text().then(importHist, function(){ $("shareMsg").textContent = "ファイルを開けませんでした。";});});
 $("histClear").addEventListener("click", function(){ var b = $("histClear"); if(!histTimer){ b.textContent = "もう一度で全部消えます"; histTimer = setTimeout(function(){ histTimer = 0; b.textContent = "前に作った文を全部消す";}, 4000); return;}
 clearTimeout(histTimer); histTimer = 0; b.textContent = "前に作った文を全部消す"; hist = []; curRec = null; saveHist(); renderHist();});
 /* 上の「次の患者さんへ」から呼ばれたとき */
