@@ -12,13 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#eef3f4; --panel:#ffffff; --panel2:#f4f8f8; --ink:#18323a; --sub:#5b737c;
---line:#cfdde1; --accent:#0e7c86; --accent-d:#0a5f67; --accent-soft:#e0f0f1;
---warn-bg:#fff4e0; --warn-line:#e0a83c; --warn-ink:#7a5200;
---danger-bg:#fdecec; --danger-line:#d9534f; --danger-ink:#8c1d18;
---ok-bg:#e7f4ec; --ok-line:#3d9970; --ok-ink:#1d5c3d;
---out-bg:#fbfdfd; --radius:14px;
---shadow:0 1px 3px rgba(24,50,58,0.08),0 6px 18px rgba(24,50,58,0.05);
+--bg:#f8fafc; --panel:#ffffff; --panel2:#ffffff; --ink:#1a1a1a; --sub:#5f6366;
+--line:#d9d9d6; --accent:#0E5E63; --accent-d:#0b4c50; --accent-soft:#e6f0f0;
+--warn-bg:#fff4d6; --warn-line:#d9a400; --warn-ink:#5c3d00;
+--danger-bg:#fdecea; --danger-line:#c0392b; --danger-ink:#8c1d18;
+--ok-bg:#eaf6ee; --ok-line:#1d6b3a; --ok-ink:#1d5c3d;
+--out-bg:#ffffff; --radius:8px;
+--shadow:0 1px 2px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06);
 }
 @media (prefers-color-scheme: dark){
 :root{
@@ -66,6 +66,8 @@ border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-i
 border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.55;
 }
 .calc-note strong{font-weight:900}
+.calc-note summary{cursor:pointer;font-weight:900;min-height:30px;line-height:30px}
+.calc-note details[open]{padding-bottom:4px}
 .calc-note .how{display:block;font-size:12.5px;opacity:.9}
 .phone-ico{width:1.05em;height:1.05em;vertical-align:-0.16em;margin-right:4px;color:#1f6fd6}
 @media (prefers-color-scheme: dark){.phone-ico{color:#6db3f2}}
@@ -118,7 +120,7 @@ border:1.5px solid var(--line);background:var(--panel2);font-weight:500;font-siz
 .chipgrid>label>input:checked+.pill-stack>span::before{content:"✓ ";font-weight:900}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
-input[type="text"],input[type="number"],input[type="month"],select,textarea{
+input[type="text"],input[type="search"],input[type="number"],input[type="month"],select,textarea{
 width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;
 background:var(--panel);font-size:15px;
 }
@@ -222,6 +224,67 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 .badge-sel{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;flex:none}
 .cat-acc-body{padding:2px 10px 10px}
 .cat-acc-body .pat-list{margin-bottom:0}
+
+/* ===== 手順（話す／仕上げ） ===== */
+.tic{width:19px;height:19px;flex:none;color:#4F8FCB;vertical-align:-4px;margin-right:6px}
+h2>.tic{width:22px;height:22px;margin-right:-2px}
+.trig button.on .tic{color:#fff}
+.ym{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;max-width:420px}
+.steps2{display:flex;gap:4px;margin:0 0 12px}
+.steps2 button{flex:1;min-height:46px;border:1.5px solid #b9bcbd;border-radius:8px;background:var(--panel);font-weight:700;color:var(--sub)}
+@media (max-width:560px){.steps2 button{padding:0 2px;font-size:14px;white-space:nowrap;letter-spacing:-.02em}}
+.steps2 button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.layout{grid-template-columns:minmax(0,860px);justify-content:center}
+.out-col{position:static}
+.goto{width:100%;min-height:50px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;margin-bottom:14px}
+/* ===== 2イ：きっかけ ===== */
+.trig{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+.trig button{min-height:72px;padding:10px 12px;border:1.5px solid var(--accent);border-radius:8px;background:var(--panel);color:var(--accent-d);font-weight:900;font-size:16px;line-height:1.4;text-align:left}
+.trig button small{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.trig button.other{grid-column:1/-1;min-height:48px;border-color:var(--line);color:var(--ink);font-size:15px;font-weight:700}
+.trig button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.trig button.on small{color:#dcebec}
+.askdoc{border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.6;margin:0 0 10px}
+.pick-list{display:grid;gap:8px;margin:0 0 14px}
+.fold{border-top:1px solid var(--line);margin-top:12px}
+.fold>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;font-size:14.5px;color:var(--accent-d);list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"＋";margin-right:7px}
+.fold[open]>summary::before{content:"−"}
+.fold.q>summary::before,.fold.q[open]>summary::before{content:"？";display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;line-height:1}
+.fold>div{padding:0 0 12px;font-size:14px;line-height:1.7}
+.fold p{margin:0 0 8px}
+/* ===== 2イ：文に書きこむ ===== */
+.wh{display:flex;align-items:flex-start;gap:8px 12px;flex-wrap:wrap}
+.wh h2{flex:1 1 220px;margin:0;font-size:19px;line-height:1.4;display:block}
+.wh button{min-height:42px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--panel);font-weight:700;font-size:14px}
+.tip{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--warn-ink);background:var(--warn-bg);border-radius:6px;padding:7px 11px}
+.left{margin:10px 0 0;font-weight:700;font-size:15px;color:var(--danger-ink)}
+.left.ok{color:var(--ok-ink)}
+.outf{border-top:1px solid var(--line);padding:14px 0 16px;margin:0}
+.outf:first-of-type{border-top:0;padding-top:4px}
+.sent{font-size:16.5px;line-height:2.15;overflow-wrap:anywhere}
+.blank{display:inline;border:0;border-bottom:2px solid var(--accent);border-radius:4px 4px 0 0;background:var(--accent-soft);color:var(--accent-d);font-weight:700;padding:3px 7px;line-height:1.5;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.blank.empty{background:var(--warn-bg);border-bottom-color:var(--warn-line);color:var(--warn-ink)}
+.blank.empty::before{content:"＿ "}
+.blank.now{outline:3px solid var(--warn-line);outline-offset:1px}
+.edit{border:2px solid var(--warn-line);border-radius:8px;background:var(--panel);padding:12px;margin-top:10px}
+.edit .el{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;margin:0 0 8px}
+.edit .el button{margin-left:auto;border:0;background:none;color:var(--sub);font-size:13.5px;text-decoration:underline;min-height:36px}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.opts button{min-height:42px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);text-align:left;font-size:14.5px;line-height:1.45}
+.opts button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.er{display:flex;gap:8px}
+.er input{flex:1;min-width:0;font-size:16px}
+.er button{min-height:46px;padding:0 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;white-space:nowrap}
+.cau{margin:8px 0 0;font-size:13.5px;font-weight:700;color:var(--danger-ink)}
+.handb{border:0;background:none;color:var(--sub);font-size:13.5px;text-decoration:underline;min-height:40px;padding:0}
+.out-head>h3{font-size:16px}.out-head>h3 small{font-weight:500;font-size:13px;color:var(--sub);margin-left:8px}
+.cprow{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:12px}
+.addc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.addc button{min-height:40px;padding:5px 14px;border:1.5px solid var(--ink);border-radius:20px;background:var(--panel);font-size:14px;text-align:left}
+.addc button.on{background:var(--ink);color:var(--panel)}
+@media (max-width:420px){.er{flex-wrap:wrap}.er input{flex-basis:100%}.er button{flex:1}}
 </style>
 </head>
 <body>
@@ -232,7 +295,10 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 <button type="button" id="modeBtnB">2イ パターン集<small>通常処方の文例から選ぶ（20点／一部算定×）</small></button>
 </div>
 
-<p class="calc-note" id="calcNote" role="note"></p>
+<div class="calc-note" id="calcNote" role="note"></div>
+
+<div class="steps2" id="stepsA"><button type="button" data-pa="talk">1 話しながら聞く</button><button type="button" data-pa="finish">2 仕上げてコピー</button></div>
+<div class="warnings" id="warnings" aria-live="polite"></div>
 
 <div class="layout">
 <div class="in-col">
@@ -241,7 +307,7 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 <div id="panelA">
 <form id="formA" autocomplete="off">
 <section class="card">
-<h2><span class="num">1</span>薬</h2>
+<h2><span class="num">1</span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.950 4.950 0 1 0-7-7l-10 10a4.950 4.950 0 1 0 7 7"/><path d="m8.500 8.500 7 7"/></svg>薬</h2>
 <div class="field">
 <span class="flabel">薬<span class="opt">症状の例を切り替えるためだけ・報告書には出ません</span></span>
 <div class="seg" role="radiogroup" aria-label="薬（症状の例を切り替えるためだけ・報告書には出ません）">
@@ -253,12 +319,12 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 </section>
 
 <section class="card">
-<h2><span class="num">2</span>聞き取り</h2>
-<p class="lead">初期値は「問題なし」側です。症状・変化はあるものだけタップしてください。問題がなければ、そのまま右（下）の生成文をコピーできます。</p>
+<h2><span class="num">2</span><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></svg>聞き取り</h2>
+<p class="lead">「あり」のものだけ押してください。触らなければ「なし」になります。</p>
 
 <div class="grid2">
 <div class="field">
-<span class="flabel">残薬</span>
+<span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.730a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.730l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.730z"/><path d="M12 22V12M3.300 7l8.700 5 8.700-5"/></svg>残薬</span>
 <div class="seg" role="radiogroup" aria-label="残薬">
 <label><input type="radio" name="zanyaku" value="none" checked><span class="pill">なし（飲み切り）</span></label>
 <label><input type="radio" name="zanyaku" value="ari"><span class="pill">あり</span></label>
@@ -279,15 +345,21 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 <option value="飲み忘れ">理由：飲み忘れ</option>
 <option value="自己判断で休んだ">理由：自己判断で休んだ</option>
 <option value="体調不良">理由：体調不良</option>
+<option value="以前、別の病院でもらった分が残っている">理由：別の病院でもらった分が残っている</option>
 <option value="other">理由：その他</option>
 </select>
 <div id="zanyakuReasonOtherWrap" hidden style="margin-top:8px">
 <input type="text" id="zanyakuReasonOther" placeholder="理由を入力" aria-label="残薬の理由（その他）">
 </div>
+<span class="flabel" style="font-size:13px;margin-top:12px"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>残薬について伝えたこと<span class="opt">伝えたものを選ぶ</span></span>
+<div class="chipgrid" id="zanToldChips" role="radiogroup" aria-label="残薬について伝えたこと"></div>
+<div id="zanToldOtherWrap" hidden style="margin-top:8px">
+<input type="text" id="zanToldOther" placeholder="例：残りの数を数えて、次回お持ちいただくよう説明しました" aria-label="残薬について伝えたこと（自分で書く）">
+</div>
 </div>
 </div>
 <div class="field">
-<span class="flabel">飲み忘れ<span class="opt">任意</span></span>
+<span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>飲み忘れ<span class="opt">任意</span></span>
 <div class="seg" role="radiogroup" aria-label="飲み忘れ">
 <label><input type="radio" name="forgetChip" value="1〜2"><span class="pill">月1〜2回</span></label>
 <label><input type="radio" name="forgetChip" value="3〜5"><span class="pill">月3〜5回</span></label>
@@ -301,7 +373,7 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 </div>
 
 <div class="field">
-<span class="flabel">気になる症状・変化<span class="opt"><svg class="phone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>電話ではこの順に聞く・あるものだけタップ（なければ触らない＝「なし」で生成）</span></span>
+<span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>気になる症状・変化<span class="opt"><svg class="phone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>電話ではこの順に聞く・あるものだけタップ（なければ触らない＝「なし」で生成）</span></span>
 <div class="chipgrid danger-chips" id="symptomChips">
 <label><input type="checkbox" name="symptomChip" value="selfStop"><span class="pill pill-stack"><span>自己中断</span><small>「自己判断でやめたり減らしたりしていませんか」</small></span></label>
 <label><input type="checkbox" name="symptomChip" value="fall"><span class="pill pill-stack"><span>転倒・骨折</span><small>「転んだり、骨折したりしていませんか」</small></span></label>
@@ -320,7 +392,7 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 </div>
 
 <div class="field">
-<span class="flabel">併用薬・サプリメントの変更</span>
+<span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8M12 8v8"/></svg>併用薬・サプリメントの変更</span>
 <p class="hint">カルシウム製剤・ビタミンDサプリの使用開始・中止もここに含みます。</p>
 <div class="seg" role="radiogroup" aria-label="併用薬・サプリメントの変更">
 <label><input type="radio" name="concom" value="none" checked><span class="pill">なし</span></label>
@@ -342,13 +414,14 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 </div>
 
 <div class="field">
-<label class="flabel" for="blood">最後の採血<span class="opt">任意・分かる範囲で</span></label>
-<input type="month" id="blood">
+<label class="flabel" for="bloodY"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.900-3-5.500s-3.500-4-4-6.500c-.5 2.500-2 4.900-4 6.500S5 13 5 15a7 7 0 0 0 7 7"/></svg>最後の採血<span class="opt">任意・分かる範囲で</span></label>
+<div class="ym"><select id="bloodY" aria-label="最後の採血の年"></select><select id="bloodM" aria-label="最後の採血の月"></select></div>
+<p class="note" id="bloodHalf" style="color:var(--danger-ink);font-weight:700" hidden>年と月の両方を選ぶと、報告に入ります。</p>
 <p class="note">活性型ビタミンD製剤は血清カルシウム値の定期測定（3〜6か月に1回程度）が添付文書にあります。</p>
 </div>
 
 <div class="field">
-<span class="flabel">継続服用の工夫<span class="opt">任意・複数選択可</span></span>
+<span class="flabel"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.7 1.300 1.500 1.500 2.500"/><path d="M9 18h6M10 22h4"/></svg>継続服用の工夫<span class="opt">任意・複数選択可</span></span>
 <div class="chipgrid" id="kufuChips">
 <label><input type="checkbox" name="kufu" value="服薬カレンダーを使用"><span class="pill">服薬カレンダーを使用</span></label>
 <label><input type="checkbox" name="kufu" value="一包化"><span class="pill">一包化</span></label>
@@ -365,83 +438,90 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 </div>
 
 <div class="field">
-<label class="flabel" for="freeNote">自由所見<span class="opt">任意</span></label>
+<label class="flabel" for="freeNote"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>自由所見<span class="opt">任意</span></label>
 <textarea id="freeNote" rows="2" placeholder="その他、処方医へ伝えたいことがあれば"></textarea>
 </div>
 
-<div class="field">
-<span class="flabel">提案文の締め</span>
-<p class="hint">初期値は確認依頼型です。受診勧奨が必要な症状を選ぶと受診勧奨型になります。目的に合わせて手動でも切り替えられ、提案文の末尾だけが差し替わります。</p>
-<div class="chipgrid closing-chips" id="closingChipsA"></div>
-</div>
 </section>
 </form>
+<button type="button" class="goto" id="goFinish">仕上げへ進む</button>
 </div>
 
 <!-- ===== モードB ===== -->
 <div id="panelB" hidden>
+<div id="pickB">
 <section class="card">
-<h2><span class="num">1</span>こんなときは2イかも</h2>
-<p class="lead">鑑査・投薬の合間に当てはまるものがあればタップしてください。対応する文例が開いて、すぐ入力できます。</p>
-<div class="notice-grid" id="noticeList"></div>
+<h2><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.7 1.300 1.500 1.500 2.500"/><path d="M9 18h6M10 22h4"/></svg>どんなことに気づきましたか？</h2>
+<div id="pinnedWrap" hidden>
+<p class="subhead">★ よく使う文例</p>
+<div class="pick-list" id="pinnedList"></div>
+</div>
+<div class="trig" id="trigList"></div>
+<div id="trigBody"></div>
+<label class="flabel" for="patSearch" style="margin-top:14px"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/></svg>ことばで探す</label>
+<input type="search" id="patSearch" placeholder="例：飲み忘れ、しびれ、合剤" autocomplete="off">
+<div id="patList" class="pick-list" style="margin-top:10px"></div>
+<details class="fold"><summary>聞き取りメモから探す</summary><div>
+<textarea id="memoInput" rows="3" placeholder="例：残薬が2週間分ある。昼の薬をよく飲み忘れるとのこと" aria-label="聞き取りメモ"></textarea>
+<p class="note">メモの中のことばで文例を探すだけです。患者名は入れないでください。保存も送信もされません。</p>
+<div id="memoCandidates"></div></div></details>
 </section>
 <details class="steps">
-<summary>残薬の拾い上げ手順</summary>
+<summary><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8M13 12h8M13 19h8"/><path d="m3 17 2 2 4-4M3 7l2 2 4-4"/></svg>残薬の拾い上げ手順</summary>
 <ol>
 <li><strong>声かけは全員に1文だけ</strong>：投薬時に「お薬、余ってませんか」と聞く（定期薬・多剤の人は特に）</li>
 <li><strong>余ってたら3つだけ聞く</strong>：量・理由・次回も要るかどうか。量はだいたいでよく、正確に数えさせない</li>
-<li><strong>要るかどうかで分ける</strong>：要らない場合は同意を取り（「先生に文書でお伝えしてもいいですか」）、「不要」の3件から文例を選ぶ。薬は必要だけど余っている場合は、疑義照会で日数調整（報告書は出さない）</li>
+<li><strong>要るかどうかで分ける</strong>：要らない場合は同意を取り（「先生に文書でお伝えしてもいいですか」）、「要らない・余っている」から文例を選ぶ。薬は必要だけど余っている場合は、疑義照会で日数調整（報告書は出さない）</li>
 <li><strong>不要の場合</strong>：紙を直接渡し、薬歴OPに📣の1文を残す。算定は次回来局時</li>
 <li><strong>次回確認する</strong>：処方が調整されたか、残薬が減ったかを確認する（経過報告になることもある）</li>
 </ol>
 </details>
-<section class="card">
-<h2><span class="num">2</span>患者メモを貼る<span style="font-size:13px;color:var(--sub);font-weight:500">任意</span></h2>
-<p class="lead">聞き取りメモを貼ると、キーワードから合う文例候補を出します。AI生成はせず、キーワード照合のみです。メモは保存・送信されず、リロードで消えます。患者名などの個人情報は貼らないでください。</p>
-<div class="field">
-<label class="flabel" for="memoInput">患者メモ</label>
-<textarea id="memoInput" rows="3" placeholder="例：残薬が2週間分ある。昼の薬をよく飲み忘れるとのこと"></textarea>
 </div>
-<div id="memoCandidates"></div>
-
-<h2 style="margin-top:16px"><span class="num">3</span>文例を探す・選ぶ</h2>
-<p class="lead">カテゴリをタップすると開きます。検索すると、該当するカテゴリが開いた状態で出ます。★でよく使う文例を固定すると上に出ます（固定した文例だけがこのブラウザに保存されます）。「不要」の3件は、申し出た人と薬剤名（症状が落ち着いた場合は症状・現在の状態も）だけで完成する定型文です。その他の文例は別の薬に置き換える前提の空欄版で、元の実例は「記入例」としてだけ表示します。</p>
-<div class="search-row">
-<label class="flabel" for="patSearch">キーワード検索<span class="opt">薬剤名・症状・カテゴリ・本文（例：飲み忘れ、不要、しびれ、合剤）</span></label>
-<input type="search" id="patSearch" placeholder="検索語を入力" autocomplete="off">
-</div>
-<div id="pinnedWrap" hidden>
-<p class="subhead">★ 固定した文例</p>
-<div class="pat-list" id="pinnedList"></div>
-</div>
-<p class="subhead" id="patHead">カテゴリ（タップで開く）</p>
-<div id="patList"></div>
-<div class="point-box" id="patPoint"></div>
-<details class="example" id="patExample">
-<summary>記入例（元の実例・生成には使いません）</summary>
-<div id="patExampleBody"></div>
-</details>
-
-<h2 style="font-size:15.5px"><span class="num">4</span>置き換え入力</h2>
-<p class="lead">選択肢がある項目はドロップダウンから選べます。「その他（自由入力）」を選んだときだけ入力欄が開きます。自由入力は薬剤名・患者の言葉など固有のものだけです。申し出・相談が起点の文例では「申し出た人」（患者様本人／ご家族）の選択が必須です。必須項目が空欄・未選択だと生成文に◯◯が残り、警告が出ます。頻度・推奨量など根拠が要る数値は、添付文書等で確認した内容を入れてください。</p>
-<div id="speakerWrap"></div>
-<div id="patFields"></div>
-
-<div id="extraWrap">
-<p class="subhead">追加で入れるとよい項目</p>
-<p class="hint">当てはまるものだけチェックしてください。選んだ項目の値はドロップダウンで選べ、対応する一文が報告文・提案文に足されます。</p>
-<div class="chipgrid" id="extraChips"></div>
-<div class="extra-inputs" id="extraInputs"></div>
-</div>
-
-<p class="subhead">提案文の締め</p>
-<p class="hint">文例の目的に合わせて初期値を選んでいます。ドロップダウンで切り替えると提案文の末尾だけが差し替わります（追加項目は締めの前に足されます）。</p>
-<div id="closingSelectB"></div>
+<section class="card" id="writeHead">
+<div class="wh"><h2 id="patTitle"></h2><button type="button" id="btnRepick">文例を選び直す</button></div>
+<p class="tip" id="patTip" hidden></p>
+<p class="left" id="leftB" aria-live="polite"></p>
 </section>
 </div>
+</div>
 
+<!-- ===== 出力 ===== -->
+<div class="out-col" id="outCol">
+<section class="card">
+<h2 id="outTitle"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>Musubiに貼る文</h2>
+<p class="copy-status" id="copyStatus" aria-live="polite"></p>
+<div class="field outf" data-box="outReport">
+<div class="out-head"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>報告<small>Musubiの「報告」欄へ</small></h3></div>
+<div class="sent"></div>
+<div class="edit" hidden></div>
+<textarea class="out-text" id="outReport" rows="11" aria-label="報告の文"></textarea>
+<div class="charcount" id="countReport"></div>
+<div class="cprow"><button type="button" class="copy-btn" data-copy="outReport"></button><button type="button" class="handb" data-hand="outReport">文を直接直す</button></div>
+</div>
+<div class="field outf" data-box="outProposal">
+<div class="out-head"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>提案事項<small>Musubiの「提案事項」欄へ</small></h3></div>
+<div class="sent"></div>
+<div class="edit" hidden></div>
+<textarea class="out-text" id="outProposal" rows="5" aria-label="提案事項の文"></textarea>
+<div class="charcount" id="countProposal"></div>
+<div class="cprow"><button type="button" class="copy-btn" data-copy="outProposal"></button><button type="button" class="handb" data-hand="outProposal">文を直接直す</button></div>
+</div>
+<div class="field outf" data-box="outYakureki">
+<div class="out-head"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h6"/></svg>薬歴の申し送り<small>薬歴のOP（次回への申し送り）へ</small></h3></div>
+<div class="sent"></div>
+<div class="edit" hidden></div>
+<textarea class="out-text" id="outYakureki" rows="4" aria-label="薬歴の申し送りの文"></textarea>
+<div class="charcount" id="countYakureki"></div>
+<div class="cprow"><button type="button" class="copy-btn" data-copy="outYakureki"></button><button type="button" class="handb" data-hand="outYakureki">文を直接直す</button></div>
+</div>
+<details class="fold" id="moreA"><summary>提案事項の最後の文を変える</summary><div><div class="chipgrid closing-chips" id="closingChipsA"></div></div></details>
+<details class="fold" id="moreB"><summary>文を足す・変える</summary><div>
+<div id="addWrap"><p class="flabel">足せる文</p><div class="addc" id="addList"></div></div>
+<label class="flabel" for="closingBSelect">提案事項の最後の文</label><div id="closingSelectB"></div></div></details>
+<details class="fold q" id="helpB"><summary>この文例のポイント・記入例</summary><div><p id="patPoint"></p><div id="patExampleBody"></div></div></details>
+</section>
 <details class="steps">
-<summary>Musubiでの作成手順</summary>
+<summary><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8M13 12h8M13 19h8"/><path d="m3 17 2 2 4-4M3 7l2 2 4-4"/></svg>Musubiでの作成手順</summary>
 <ol>
 <li>画面右上の<strong>電話マーク</strong> →「服薬情報提供書・残薬調整」→［新規追加］</li>
 <li>「過去処方リスト」から、紐づける処方（リフィル2・3回目の調剤など）を選択する</li>
@@ -452,50 +532,16 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 <li>回答欄の「未記入時も表示」のチェックを<strong>外す</strong>（回答欄を印刷する紙に表示せず、相手に返信の負担をかけない）</li>
 <li>［内容確定］する（<span class="trap">一時保存のままでは印刷できない</span>。離れる前に［一時保存］）</li>
 <li>一覧からプレビューで内容を確認し、<strong>印刷して紙を直接渡す</strong>（FAXはしない）</li>
-<li>薬歴OP（次回への申し送り）には生成文C（次回来局時の算定コメント）を貼る</li>
+<li>薬歴OP（次回への申し送り）には「薬歴の申し送り」の文（次回来局時の算定コメント）を貼る</li>
 <li>レセコンに服薬情報等提供料2ロ／2イを入力する。返信があったら「回答」に追記する</li>
 </ol>
 </details>
-</div>
-
-<!-- ===== 出力 ===== -->
-<div class="out-col">
-<div class="warnings" id="warnings" aria-live="polite"></div>
-<section class="card">
-<h2><span class="num">3</span>生成文（編集できます）</h2>
-<p class="lead">2ロは▪️箇条書き、2イは文例の文章のまま生成されます。A→B→Cの順にコピーして Musubi へ貼り付けてください。入力を変えると再生成され、コピー済みのチェックは外れます。</p>
-<p class="copy-status" id="copyStatus" aria-live="polite"></p>
-<div class="field">
-<div class="out-head">
-<h3><span class="tag">A</span> Musubi「報告」欄用<span style="color:var(--sub);font-weight:500;font-size:13px">　①聞き取り・現状</span></h3>
-<button type="button" class="copy-btn" data-copy="outReport">コピー</button>
-</div>
-<textarea class="out-text" id="outReport" rows="11"></textarea>
-<div class="charcount" id="countReport"></div>
-</div>
-<div class="field">
-<div class="out-head">
-<h3><span class="tag">B</span> Musubi「提案事項」欄用<span style="color:var(--sub);font-weight:500;font-size:13px">　②薬剤師の評価・提案</span></h3>
-<button type="button" class="copy-btn" data-copy="outProposal">コピー</button>
-</div>
-<textarea class="out-text" id="outProposal" rows="5"></textarea>
-<div class="charcount" id="countProposal"></div>
-</div>
-<div class="field">
-<div class="out-head">
-<h3><span class="tag">C</span> 薬歴OP（次回への申し送り）</h3>
-<button type="button" class="copy-btn" data-copy="outYakureki">コピー</button>
-</div>
-<textarea class="out-text" id="outYakureki" rows="4"></textarea>
-<div class="charcount" id="countYakureki"></div>
-</div>
-</section>
 <p class="foot-note">症状が強い場合は報告書を渡して終わりにせず、その場で受診勧奨・処方医への連絡を優先してください。調剤を続けてよいか疑わしい場合は疑義照会が先です。</p>
 </div>
 </div>
 
 <div class="privacy" role="note">
-<p>🔒 <strong>患者名などの個人情報は入力しないでください。</strong>入力内容は保存・送信されず、リロードで消えます。固定した文例だけがこのブラウザに保存されます。生成文は Musubi「報告」「提案事項」欄へ貼り付けます。</p>
+<p>🔒 <strong>患者名などの個人情報は入力しないでください。</strong>入力内容は保存・送信されず、リロードで消えます。★をつけた文例だけがこのブラウザに保存されます。</p>
 <button type="button" class="reset-btn" id="resetBtn">入力をリセット</button>
 </div>
 </div>
@@ -506,12 +552,12 @@ details.cat-acc.xcat>summary{color:var(--danger-ink)}
 var $ = function(id){ return document.getElementById(id);};
 var mode = "A";
 function calcNoteHTML(consentText){
-return "<strong>算定の確認</strong><br>"
+return "<details><summary>算定の確認</summary>"
 + "・患者又は家族等の同意<br>"
 + "・同じ医師へ今月「服薬情報等提供料2」を算定していない（医師ごとに月1回まで）<br>"
 + "・在宅・居宅との重複なし<br>"
 + "・調剤後薬剤管理指導料・吸入薬指導加算で出す報告書では算定しない（それぞれのタブで作る）"
-+ "<span class=\"how\"><svg class=\"phone-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>同意の聞き方：「" + consentText + "」</span>";
++ "<span class=\"how\"><svg class=\"phone-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>同意の聞き方：「" + consentText + "」</span></details>";
 }
 var CALC_NOTE_A = calcNoteHTML("先生の診察がない期間の飲み具合や体調を、文書で先生にお知らせしてもいいですか");
 var CALC_NOTE_B = calcNoteHTML("先生に、飲み具合や体調のことを文書でお知らせしてもいいですか");
@@ -587,7 +633,25 @@ extras:[
 {label:"重複に気づいた経緯", target:"report", tpl:"{value}", ph:"例：お薬手帳を確認したところ、他院でも同効薬が処方されていることが分かりました。"},
 {label:"現在の服用状況", target:"report", tpl:"現在の服用状況は、{value}とのことです。", ph:"例：両方を服用していた／新しい薬のみ服用し、従来薬は服用していない"}],
 exampleReport:"◯月◯日より整形外科◯◯先生よりセレコキシブ2錠（朝夕食後）が新たに処方されました。",
-exampleProposal:"現在、貴科（脳神経内科）◯先生よりロキソプロフェンが処方されており、NSAIDsの重複投与となっております。患者様へは重複して服用しないよう注意喚起いたしました。つきましては、次回診察時にロキソプロフェンの処方継続の要否につきご検討くださいますようお願いいたします。"}
+exampleProposal:"現在、貴科（脳神経内科）◯先生よりロキソプロフェンが処方されており、NSAIDsの重複投与となっております。患者様へは重複して服用しないよう注意喚起いたしました。つきましては、次回診察時にロキソプロフェンの処方継続の要否につきご検討くださいますようお願いいたします。"},
+{id:"fuyo-5", title:"家にたくさんあるので次回は一つも要らない", keywords:"残薬 余っている 余り たくさん 家にある 次回診察 不要 要らない いらない 日数調整 申し出", closing:"change",
+report:"{speaker}より、{drug}について「家にたくさん残っているので、次回の診察のときは一つも要らないです」と申し出がありました。残薬は{amount}で、{reason}とのことです。患者様へは、{told}お伝えしました。",
+proposal:"次回ご処方の際に、残薬を踏まえて{drug}の処方の要否をご検討いただけますと幸いです。",
+proposalClosings:{
+change:"次回ご処方の際に、残薬を踏まえて{drug}の処方の要否をご検討いただけますと幸いです。",
+confirm:"次回診察時に、残薬を踏まえて{drug}の処方の要否をご確認いただけますと幸いです。",
+info:"{drug}の残薬についてお伝えいたします。次回受診の際に、参考になれば幸いです。",
+side:"{drug}の残薬についてお伝えいたします。受診の際は、ご確認をお願い申し上げます。",
+strong:"{drug}の残薬についてお伝えいたします。ご高診のほど、よろしくお願い申し上げます。"},
+point:"薬は必要でも、家に多く残っていて「次回は一つも要らない」と強く希望されたときに使います。服用を続けることを確認できたら「文を足す」から足すと、医師に中止の希望と受け取られにくくなります。残薬を報告するときは、残薬を減らすために伝えたことも一緒に書きます。今日の処方を減らす・なくすときは、報告書ではなく疑義照会です。",
+fields:[["drug","薬剤名","例：◯◯錠5mg",true],
+["amount","残薬量","例：約2週間分",true],
+["reason","余っている理由","例：以前、別の病院でもらった分が残っている",true],
+["told","患者さんへ伝えたこと","例：手元に残っている薬から先に使うよう",true]],
+extras:[
+{label:"服用は続ける", target:"report", tpl:"服用自体は続けるとのことです。"}],
+exampleReport:"患者様本人より、◯◯錠5mgについて「家にたくさん残っているので、次回の診察のときは一つも要らないです」と申し出がありました。残薬は約1か月分で、以前、別の病院でもらった分が残っているとのことです。患者様へは、手元に残っている薬から先に使い、必要になった際や家の在庫がなくなった際は、医師へ申し出ていただくようお伝えしました。",
+exampleProposal:"次回ご処方の際に、残薬を踏まえて◯◯錠5mgの処方の要否をご検討いただけますと幸いです。"}
 ]},
 {name:"服用時点の変更", closing:"change", billable:true, pats:[
 {id:"jiten-1", title:"生活に合わず飲めていない→服用時点の変更", keywords:"夕食後 眠る 飲めない 朝食後 クロピドグレル 生活",
@@ -833,22 +897,6 @@ var CAT_EXTRAS = {
 {label:"卸への確認時期", target:"report", tpl:"{value}に卸業者へ確認いたしましたが、入荷見込みは立っておりません。", ph:"例：◯月◯日"},
 {label:"代替薬の在庫確保", target:"proposal", tpl:"代替薬は当薬局で在庫を確保しております。"}]
 };
-/* 気づきリスト: [見出し, 補足, 文例ID, 算定×か] */
-var NOTICES = [
-["残薬が多い／飲み忘れが多い","残薬量と理由を聞き取る","henko-2",false],
-["「あまり使っていない」「なくても大丈夫」","不要の申し出として報告","fuyo-1",false],
-["自己判断で減らしている・やめている","調節の仕方と理由を聞く","adherence-1",false],
-["薬を飲み始めてから気になる症状が出た","発現時期と症状を記録","fukusayo-1",false],
-["他院の薬と重なっている","同効薬の重複を報告","fuyo-4",false],
-["飲む時間帯が生活に合わず飲めていない","服用時点の変更を提案","jiten-1",false],
-["1日複数回で飲み忘れる／合剤にできそう","1日1回化を提案","henko-2",false],
-["腎機能に対して量が多そう","Ccrと推奨量を確認","jin-1",false],
-["薬が多くて減らしたいと言われた","減薬の意向を報告","poly-1",false],
-["新規開始・増量した薬の体調を電話で聞いた","体調変化を処方医へ報告","follow-1",false],
-["前に報告した症状のその後が聞けた","経過を報告","keika-1",false],
-["歯医者にかかる予定を聞いた（骨の薬・血をサラサラにする薬）","服用情報を歯科へ提供","shika-1",false],
-["販売中止・供給停止で代替が必要","情報提供のみ","hanbai-1",true]
-];
 /* 提案文の締め（目的別）。文例本文には含めず、末尾に1つだけ付ける */
 var CLOSINGS = [
 {key:"change", label:"処方変更・中止の検討依頼", text:"次回ご処方の際に、ご検討いただけますと幸いです。"},
@@ -860,7 +908,7 @@ var CLOSINGS = [
 var closingB = "confirm";
 /* 申し出た人（患者様本人／ご家族）が必須の文例。薬剤師側の発見・事務連絡
    （重複投与 fuyo-4、腎機能 jin-1、販売中止、流通不安定）は含めない */
-var SPEAKER_IDS = ["fuyo-1","fuyo-2","fuyo-3","follow-1","jiten-1","henko-1","henko-2","henko-3",
+var SPEAKER_IDS = ["fuyo-5","fuyo-1","fuyo-2","fuyo-3","follow-1","jiten-1","henko-1","henko-2","henko-3",
 "adherence-1","adherence-2","adherence-3","poly-1","fukusayo-1","keika-1"];
 var speakerB = "";
 function needsSpeaker(p){ return SPEAKER_IDS.indexOf(p.id) >= 0;}
@@ -896,14 +944,13 @@ inp.checked = inp.value === selected;
 });
 }
 function ensurePeriod(t){
-return /[。！？]$/.test(t)? t: t + "。";
+return /[。！？]\u0002?$/.test(t)? t: t + "。";
 }
 var selCat = 0, selPat = 0;
 var searchQuery = "";
-var openCats = {};
 /* コピー済み状態（A→B→C）。入力が変わって生成文が変わったら全て外す */
 var COPY_ORDER = ["outReport","outProposal","outYakureki"];
-var COPY_LABELS = {outReport:"A（報告）", outProposal:"B（提案事項）", outYakureki:"C（薬歴OP）"};
+var COPY_LABELS = {outReport:"報告", outProposal:"提案事項", outYakureki:"薬歴の申し送り"};
 var copiedState = {};
 function resetCopyState(){
 COPY_ORDER.forEach(function(id){ copiedState[id] = false;});
@@ -915,19 +962,19 @@ COPY_ORDER.forEach(function(id){ if(!nextId && !copiedState[id]) nextId = id;});
 document.querySelectorAll("[data-copy]").forEach(function(btn){
 var id = btn.getAttribute("data-copy");
 btn.classList.toggle("copied", !!copiedState[id]);
-btn.classList.toggle("next", id === nextId);
-btn.textContent = copiedState[id]? "コピー済み ✓"
-: id === nextId? "次はこれをコピー": "コピー";
+btn.classList.toggle("next", id === nextId && !(mode === "B" && missingRequiredB().length));
+btn.textContent = copiedState[id]? "✓ コピーしました": COPY_LABELS[id] + "をコピー";
 });
 var status = $("copyStatus");
 if(!status) return;
+status.hidden = mode === "B" && missingRequiredB().length > 0;
 if(!nextId){
-status.textContent = "✓ A・B・C の3つともコピー済みです";
+status.textContent = "✓ 3つともコピーしました";
 status.classList.add("done");
 }else{
 var rest = COPY_ORDER.filter(function(id){ return !copiedState[id];})
 .map(function(id){ return COPY_LABELS[id];});
-status.textContent = "次は " + COPY_LABELS[nextId] + " をコピー（残り：" + rest.join(" → ") + "）";
+status.textContent = "まだコピーしていないもの：" + rest.join("・");
 status.classList.remove("done");
 }
 }
@@ -957,13 +1004,11 @@ savePins();
 function currentPat(){ return CATS[selCat].pats[selPat];}
 function selectPat(catIdx, patIdx, scroll){
 selCat = catIdx; selPat = patIdx;
-openCats[catIdx] = true;
+phaseB = "write";
 resetCopyState();
-renderPats(); renderPinned(); renderPatDetail(); update();
-if(scroll){
-var el = $("patPoint");
-if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"start"});
-}
+renderPatDetail(); showPhase(); update();
+nextBlank(false);
+window.scrollTo(0, 0);
 }
 function escHtml(t){
 return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -974,6 +1019,7 @@ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
 /* 患者メモのキーワード照合（AI生成はしない。メモは保存・送信しない） */
 var MEMO_RULES = [
 {keys:["使っていない","なくても大丈夫","必要ない","不要"], id:"fuyo-1", why:"不要の申し出"},
+{keys:["たくさん残","たくさんある","たくさん余","家に残","家にある"], id:"fuyo-5", why:"家に残薬が多い"},
 {keys:["次回からなくて","次回から不要"], id:"fuyo-2", why:"次回から不要"},
 {keys:["便通","整腸","ビオスリー"], id:"fuyo-3", why:"症状が落ち着き不要"},
 {keys:["重複","他院","同効薬","重なって"], id:"fuyo-4", why:"同効薬の重複"},
@@ -1009,7 +1055,7 @@ if(scores[rule.id].whys.indexOf(rule.why) < 0) scores[rule.id].whys.push(rule.wh
 });
 var ids = Object.keys(scores).sort(function(a,b){ return scores[b].score - scores[a].score;}).slice(0,5);
 if(!ids.length){
-wrap.innerHTML = '<p class="empty-note" style="margin-top:10px">キーワードに合う文例候補が見つかりませんでした。上の気づきリストか、下の検索から選んでください。</p>';
+wrap.innerHTML = '<p class="empty-note" style="margin-top:10px">キーワードに合う文例候補が見つかりませんでした。上のボタンから選んでください。</p>';
 return;
 }
 wrap.innerHTML = '<p class="subhead">メモに合いそうな文例候補</p><div class="pat-list">'
@@ -1023,18 +1069,29 @@ return '<div class="pat-row"><button type="button" class="pat-main" data-memo-pa
 + '<small>' + escHtml(c.name) + '／' + escHtml(scores[id].whys.join("・")) + '</small></button></div>';
 }).join("") + '</div>';
 }
-function renderNotices(){
-$("noticeList").innerHTML = NOTICES.map(function(n){
-return '<button type="button" data-notice="'+n[2]+'" class="'+(n[3]?"xnotice":"")+'">'
-+ escHtml(n[0]) + (n[3]? '<span class="badge-x">算定×</span>': "")
-+ '<small>' + escHtml(n[1]) + '</small></button>';
+/* きっかけ → 文例ID（全22件をどこか1か所に入れる） */
+var TRIGS = [
+{icon:'<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.730a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.730l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.730z"/><path d="M12 22V12M3.300 7l8.700 5 8.700-5"/></svg>', name:"要らない・余っている", sub:"もう使っていない、症状が落ち着いた", ids:["fuyo-1","fuyo-2","fuyo-3","fuyo-5"],
+note:"薬は必要だけど余っているときは、報告書ではなく<strong>疑義照会で日数調整</strong>です。<strong>「次回は一つも要らない」</strong>と希望されたときは、一番下の文例を使います。"},
+{icon:'<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>', name:"飲めていない", sub:"飲み忘れ、自己判断、時間が合わない", ids:["henko-2","jiten-1","adherence-1","adherence-2","adherence-3","henko-3"]},
+{icon:'<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>', name:"副作用・体調の変化", sub:"気になる症状、電話で聞いた変化", ids:["fukusayo-1","follow-1","keika-1"]},
+{icon:'<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg>', name:"重複・腎機能", sub:"他院の薬と重なる、量が多そう", ids:["fuyo-4","jin-1"]},
+{name:"そのほか（通院の負担・減薬・歯科・販売中止・在庫不足）", other:true, ids:["henko-1","poly-1","shika-1","shika-2","hanbai-1","hanbai-2","ryutsu-1"]}
+];
+var trigNow = -1;
+function rowById(id){ var f = findPat(id); return f? patRowHtml(f.cat, f.pat, false): "";}
+function renderTrigs(){
+$("trigList").innerHTML = TRIGS.map(function(g, i){
+return '<button type="button" data-trig="'+i+'" class="'+(g.other?"other":"")+(i===trigNow?" on":"")+'" aria-pressed="'+(i===trigNow)+'">'+(g.icon || "")+escHtml(g.name)+(g.sub?'<small>'+escHtml(g.sub)+'</small>':"")+'</button>';
 }).join("");
+var g = TRIGS[trigNow];
+$("trigBody").innerHTML = g? '<p class="subhead">当てはまるものを選んでください</p>'+(g.note?'<p class="askdoc">'+g.note+'</p>':"")+'<div class="pick-list">'+g.ids.map(rowById).join("")+'</div>': "";
 }
 function patRowHtml(catIdx, patIdx, showCat){
 var c = CATS[catIdx], p = c.pats[patIdx];
 var pinned = pinnedIds.indexOf(p.id) >= 0;
 return '<div class="pat-row">'
-+ '<button type="button" class="pat-main'+(catIdx===selCat && patIdx===selPat?" active":"")+'" data-pat-id="'+p.id+'">'
++ '<button type="button" class="pat-main'+""+'" data-pat-id="'+p.id+'">'
 + escHtml(p.title)
 + (c.billable? '<span class="badge-ok">2イ 20点</span>': '<span class="badge-x">算定×</span>')
 + (showCat? '<small>'+escHtml(c.name)+'</small>': "")
@@ -1052,46 +1109,20 @@ if(found) rows.push(patRowHtml(found.cat, found.pat, true));
 $("pinnedWrap").hidden = !rows.length;
 $("pinnedList").innerHTML = rows.join("");
 }
-function catAccHtml(ci, rows, open, countLabel){
-var c = CATS[ci];
-return '<details class="cat-acc'+(c.billable?"":" xcat")+'" data-cat-acc="'+ci+'"'+(open?" open":"")+'>'
-+ '<summary><span>'+escHtml(c.name)+'</span>'
-+ (c.billable? "": '<span class="badge-x">算定×</span>')
-+ (ci === selCat? '<span class="badge-sel">選択中</span>': "")
-+ '<span class="cat-count">'+countLabel+'</span></summary>'
-+ '<div class="cat-acc-body"><div class="pat-list">'+rows.join("")+'</div></div></details>';
-}
+/* ひらがなでもカタカナでも探せるように */
+function kata(s){ return s.replace(/[\u3041-\u3096]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) + 0x60);});}
 function patMatches(c, p, q){
 var hay = (c.name + " " + p.title + " " + (p.keywords||"")
 + (needsSpeaker(p)? " 申し出た人 患者様本人 ご家族": "")
 + " " + p.report + " " + p.proposal
 + " " + p.exampleReport + " " + p.exampleProposal).toLowerCase();
-return q.split(/\s+/).every(function(word){ return hay.indexOf(word) >= 0;});
+hay = kata(hay);
+return kata(q).split(/\s+/).every(function(word){ return hay.indexOf(word) >= 0;});
 }
 function renderPats(){
-var q = searchQuery.trim().toLowerCase();
-if(q){
-var total = 0, blocks = [];
-CATS.forEach(function(c, ci){
-var rows = [];
-c.pats.forEach(function(p, pi){
-if(patMatches(c, p, q)) rows.push(patRowHtml(ci, pi, false));
-});
-if(rows.length){
-total += rows.length;
-blocks.push(catAccHtml(ci, rows, true, rows.length + "件"));
-}
-});
-$("patHead").textContent = "検索結果（" + total + "件・該当カテゴリを開いています）";
-$("patList").innerHTML = blocks.length? blocks.join("")
-: '<p class="empty-note">該当する文例がありません。検索語を変えるか、検索を消してカテゴリから選んでください。</p>';
-}else{
-$("patHead").textContent = "カテゴリ（タップで開く）";
-$("patList").innerHTML = CATS.map(function(c, ci){
-var rows = c.pats.map(function(p, pi){ return patRowHtml(ci, pi, false);});
-return catAccHtml(ci, rows, !!openCats[ci], c.pats.length + "件");
-}).join("");
-}
+var q = searchQuery.trim().toLowerCase(), rows = [];
+if(q) CATS.forEach(function(c, ci){ c.pats.forEach(function(p, pi){ if(patMatches(c, p, q)) rows.push(patRowHtml(ci, pi, true));});});
+$("patList").innerHTML = !q? "": rows.length? rows.join(""): '<p class="empty-note">合う文例がありません。ことばを変えて探してください。</p>';
 }
 function currentExtras(){
 var p = currentPat();
@@ -1111,7 +1142,14 @@ var AMOUNT_OPTS = ["数日分","約1週間分","約2週間分","約3週間分","
 var DEPT_OPTS = ["内科","整形外科","循環器内科","脳神経内科","消化器内科","糖尿病内科","泌尿器科","眼科","歯科","精神科"];
 var TIMING_OPTS = ["起床時","朝食後","昼食後","夕食後","就寝前","食前","食間"];
 var DURATION_OPTS = ["半年未満","約1年","約2年","約3年","3年以上",["長期間（正確な期間は不明）","長期間"]];
+/* 残薬を減らすために伝えたこと：飲み忘れのときと、それ以外（別の病院の分が残っている等）で選択肢を変える */
+var TOLD_FORGET = ["服薬カレンダーを活用し、必要になった際や家の在庫がなくなった際は、医師へ申し出ていただくよう","服薬カレンダーを活用するよう","飲み忘れに気づいたときの対応を確認するよう","置き場所を固定するよう","必要になった際や家の在庫がなくなった際は、医師へ申し出ていただくよう"];
+var TOLD_REST = ["手元に残っている薬から先に使い、必要になった際や家の在庫がなくなった際は、医師へ申し出ていただくよう","手元に残っている薬から先に使うよう","必要になった際や家の在庫がなくなった際は、医師へ申し出ていただくよう"];
 var FIELD_OPTIONS = {
+"fuyo-5":{
+amount:AMOUNT_OPTS,
+reason:["以前、別の病院でもらった分が残っている","飲み忘れ・使い忘れで残っている","症状が落ち着き、使わない日があった","早めに受診したため、前の分が残っている"],
+told:TOLD_REST},
 "fuyo-3":{
 symptom:["便秘","腹部の張り","下痢","胃の不快感","痛み","かゆみ"],
 current:[["良好","良好"],["問題なし","問題ない状態"],["落ち着いている","落ち着いている状態"],["症状なし","症状のない状態"]]},
@@ -1203,176 +1241,164 @@ var EXTRA_OPTIONS = {
 "当薬局の在庫状況":["残りわずか","すでに在庫なし","今月分までは確保できています"],
 "卸への確認時期":["本日","昨日","先日"]
 };
-function fieldOptions(p, key){ return (FIELD_OPTIONS[p.id] || {})[key] || null;}
-function dropdownHtml(name, options, otherPlaceholder, selected, otherText, ariaLabel){
-var html = '<select name="'+name+'" id="'+name+'_select" aria-label="'+escHtml(ariaLabel || "選択肢")+'">'
-+ '<option value=""'+(!selected? " selected": "")+'>選択してください</option>'
-+ options.map(function(o){
-var label = Array.isArray(o)? o[0]: o, value = Array.isArray(o)? o[1]: o;
-return '<option value="'+escHtml(value)+'"'+(value === selected? " selected": "")+'>'+escHtml(label)+'</option>';
-}).join("")
-+ '<option value="__other__"'+(selected === "__other__"? " selected": "")+'>その他（自由入力）</option></select>'
-+ '<div class="other-wrap" id="'+name+'_otherWrap"'+(selected === "__other__"? "": " hidden")+'>'
-+ '<input type="text" id="'+name+'_other" placeholder="'+escHtml(otherPlaceholder || "自由入力")+'" value="'
-+ escHtml(otherText || "") + '" aria-label="'+escHtml((ariaLabel || "選択肢") + "（その他）")+'"></div>';
-return html;
-}
-function dropdownValue(name){
-var sel = document.querySelector('select[name="'+name+'"]');
-if(!sel) return "";
-if(sel.value === "__other__"){
-var other = $(name + "_other");
-return other? other.value.trim(): "";
-}
-return sel.value;
-}
-function toggleOtherWrap(inp){
-if(!inp.name) return;
-var wrap = $(inp.name + "_otherWrap");
-if(wrap) wrap.hidden = inp.value!== "__other__";
-}
-function bindInputs(container){
-Array.prototype.forEach.call(container.querySelectorAll("input,select"), function(inp){
-inp.addEventListener("input", update);
-inp.addEventListener("change", function(){ toggleOtherWrap(inp); update();});
-});
-}
-function getFieldValue(key){
+function fieldOptions(p, key){
+if(p.id === "fuyo-5" && key === "told") return /忘れ/.test(getFieldValue("reason"))? TOLD_FORGET: TOLD_REST;
+return (FIELD_OPTIONS[p.id] || {})[key] || null;}
+/* 入れた値。FV=文例の空欄、XV=足した文（on と値）、speakerB=申し出た人 */
+var FV = {}, XV = {}, OPTON = {}, edKey = null, edBox = null;
+/* 数値や根拠を入れる欄：添付文書で確認した内容だけにする */
+var CAUTION = {"fukusayo-1":["freq"], "jin-1":["range","dose"], "henko-1":["alt","merit"], "adherence-3":["foodEffect"]};
+/* いつも見せておく短い注意（くわしい説明は「ポイント」の中） */
+var TIPS = {
+"follow-1":"糖尿病・心不全で調剤後薬剤管理指導料を算定する報告は「調剤後」タブで作ります。症状が強いときは、受診勧奨・処方医への連絡を先にしてください。",
+"henko-2":"残薬を書くときは、残薬を減らすために伝えたことも一緒に書きます（「文を足す」から）。",
+"adherence-3":"食事の影響を添付文書で確認できていない薬では、この文例を使わないでください。",
+"adherence-2":"伝えた内容は、実際に行った指導だけを書いてください。",
+"shika-1":"全員に出すものではありません。リスクが重なるときや、患者さんが歯科に伝えていないときに使います。",
+"shika-2":"全員に出すものではありません。出血リスクが高いときや、患者さんが歯科に伝えていないときに使います。"
+};
+function getFieldValue(key){ return (FV[key] || "").trim();}
+function getExtraValue(i){ return ((XV[i] || {}).v || "").trim();}
+function shortLabel(s){ return s.replace(/（[^（）]*）/g, "");}
+/* 文の中の「書きこむ場所」の目印。\u0001キー\u0003値\u0002 の形で文に入れ、画面ではボタンに、コピーする文では値だけにする */
+function tok(key, v){ return "\u0001" + key + "\u0003" + v + "\u0002";}
+function plain(s){ return s.replace(/\u0001[^\u0003]*\u0003/g, "").replace(/\u0002/g, "");}
+function blankInfo(key){
 var p = currentPat();
-if(fieldOptions(p, key)) return dropdownValue("pf_" + key);
-var inp = $("pf_" + key);
-return inp? inp.value.trim(): "";
+if(key === "speaker") return {label:"申し出た人", ph:"例：患者様の奥様", v:speakerB, opts:["患者様本人","ご家族"], fixed:true, req:true};
+if(key.charAt(0) === "x"){
+var ex = currentExtras()[+key.slice(1)];
+return {label:ex.label, ph:ex.ph, v:getExtraValue(+key.slice(1)), opts:EXTRA_OPTIONS[ex.label], req:true, extra:true};
 }
-function getExtraValue(i){
-var ex = currentExtras()[i];
-if(EXTRA_OPTIONS[ex.label]) return dropdownValue("ex_" + i);
-var inp = $("ex_" + i);
-return inp? inp.value.trim(): "";
+var f = p.fields.filter(function(x){ return x[0] === key.slice(2);})[0];
+return {label:f[1], ph:f[2], v:getFieldValue(f[0]), opts:fieldOptions(p, f[0]), req:f[3], caution:(CAUTION[p.id] || []).indexOf(f[0]) >= 0};
+}
+function setBlank(key, v){
+if(key === "speaker") speakerB = v;
+else if(key.charAt(0) === "x") XV[+key.slice(1)].v = v;
+else{
+if(key === "f:reason" && currentPat().id === "fuyo-5"){ var bef = fieldOptions(currentPat(), "told"); FV.reason = v; if(bef!== fieldOptions(currentPat(), "told") && bef.indexOf(FV.told) >= 0) FV.told = "";}
+FV[key.slice(2)] = v;
+}
 }
 function renderPatDetail(){
 var c = CATS[selCat], p = currentPat();
 closingB = p.closing || c.closing || "confirm";
+speakerB = ""; FV = {}; XV = {}; OPTON = {}; edKey = null; edBox = null; handOn = {}; lastGen = {};
 renderClosingSelectB();
-var point = $("patPoint");
-point.className = "point-box" + (c.billable? "": " xpoint");
-point.textContent = p.point;
-$("patExampleBody").innerHTML =
-"<p><strong>報告：</strong>" + escHtml(p.exampleReport) + "</p>"
-+ "<p><strong>提案事項：</strong>" + escHtml(p.exampleProposal) + "</p>";
-speakerB = "";
-$("speakerWrap").innerHTML = needsSpeaker(p)
-? '<div class="field"><span class="flabel">申し出た人<span class="req">必須</span></span>'
-+ '<div class="seg" role="radiogroup" aria-label="申し出た人（必須）">'
-+ '<label><input type="radio" name="speakerB" value="患者様本人"><span class="pill">患者様本人</span></label>'
-+ '<label><input type="radio" name="speakerB" value="ご家族"><span class="pill">ご家族</span></label>'
-+ '</div><p class="note">生成文の主語になります。未選択だと◯◯が残り、警告が出ます。</p></div>'
-: "";
-$("patFields").innerHTML = p.fields.map(function(f){
-var options = fieldOptions(p, f[0]);
-var badge = f[3]? '<span class="req">必須</span>': '<span class="opt">任意</span>';
-if(options){
-return '<div class="field"><label class="flabel" for="pf_'+f[0]+'_select">'+escHtml(f[1])+badge+'</label>'
-+ dropdownHtml("pf_" + f[0], options, f[2], "", "", f[1]) + '</div>';
+$("patTitle").innerHTML = escHtml(p.title) + (c.billable? '<span class="badge-ok">2イ 20点</span>': '<span class="badge-x">算定×</span>');
+$("patTip").hidden = !TIPS[p.id]; $("patTip").textContent = TIPS[p.id] || "";
+$("patPoint").textContent = p.point;
+$("patExampleBody").innerHTML = "<p><strong>記入例（報告）：</strong>" + escHtml(p.exampleReport) + "</p><p><strong>記入例（提案事項）：</strong>" + escHtml(p.exampleProposal) + "</p>";
+$("moreB").open = false; $("helpB").open = false;
+renderAdds();
 }
-return '<div class="field"><label class="flabel" for="pf_'+f[0]+'">'+escHtml(f[1])+badge+'</label>'
-+ '<input type="text" id="pf_'+f[0]+'" data-key="'+f[0]+'" placeholder="'+escHtml(f[2])+'"></div>';
-}).join("");
-bindInputs($("patFields"));
-var extras = currentExtras();
-$("extraWrap").hidden = !extras.length;
-$("extraChips").innerHTML = extras.map(function(ex, i){
-return '<label><input type="checkbox" data-extra="'+i+'"><span class="pill">'+escHtml(ex.label)
-+ (ex.hideSuffix? "": ex.target === "proposal"? "（提案へ）": ex.target === "yakureki"? "（薬歴へ）": "（報告へ）") + '</span></label>';
-}).join("");
-$("extraInputs").innerHTML = "";
-Array.prototype.forEach.call($("extraChips").querySelectorAll("input"), function(chk){
-chk.addEventListener("change", function(){ renderExtraInputs(); update();});
-});
+/* 任意の空欄と、足せる文 */
+function renderAdds(){
+var p = currentPat(), html = "";
+p.fields.forEach(function(f){ if(!f[3]) html += '<button type="button" data-add="f:'+f[0]+'" class="'+(OPTON[f[0]]?"on":"")+'" aria-pressed="'+!!OPTON[f[0]]+'">'+(OPTON[f[0]]?"✓ ":"＋ ")+escHtml(shortLabel(f[1]))+'</button>';});
+currentExtras().forEach(function(ex, i){ var on = !!(XV[i] || {}).on;
+html += '<button type="button" data-add="x'+i+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+(on?"✓ ":"＋ ")+escHtml(ex.label)+'</button>';});
+$("addWrap").hidden = !html; $("addList").innerHTML = html;
 }
-function renderExtraInputs(){
-var extras = currentExtras();
-/* 再描画で既に入れた選択・入力が消えないよう控えておく */
-var saved = {};
-Array.prototype.forEach.call($("extraInputs").querySelectorAll("[data-extra-input]"), function(inp){
-saved[inp.getAttribute("data-extra-input")] = inp.value;
+function boxOf(id){ return document.querySelector('[data-box="'+id+'"]');}
+function renderSent(id, s){
+var html = escHtml(s).replace(/\u0001([^\u0003]*)\u0003([^\u0002]*)\u0002/g, function(_, key, v){
+var info = blankInfo(key), empty = info.v === "";
+return '<button type="button" class="blank'+(empty?" empty":"")+(key===edKey?" now":"")+'" data-blank="'+key+'">'+(empty? escHtml(shortLabel(info.label)): v)+'</button>';
 });
-extras.forEach(function(ex, i){
-var sel = document.querySelector('select[name="ex_'+i+'"]');
-if(sel) saved["sel_"+i] = sel.value;
-var other = $("ex_"+i+"_other");
-if(other) saved["other_"+i] = other.value;
-});
-var html = "";
-Array.prototype.forEach.call($("extraChips").querySelectorAll("input:checked"), function(chk){
-var i = Number(chk.getAttribute("data-extra")), ex = extras[i];
-if(ex.tpl.indexOf("{value}") < 0) return;
-var options = EXTRA_OPTIONS[ex.label];
-html += '<div class="field"><label class="flabel" for="ex_'+i+(options? "_select": "")+'">'+escHtml(ex.label)
-+ '<span class="req">必須</span></label>';
-if(options){
-html += dropdownHtml("ex_" + i, options, ex.ph, saved["sel_"+i], saved["other_"+i], ex.label);
-}else{
-html += '<input type="text" id="ex_'+i+'" data-extra-input="'+i+'" placeholder="'+escHtml(ex.ph||"")+'" value="'
-+ escHtml(saved[i] || "") + '">';
+boxOf(id).querySelector(".sent").innerHTML = html;
 }
-html += '</div>';
-});
-$("extraInputs").innerHTML = html;
-bindInputs($("extraInputs"));
+function openBlank(key, id, focus){
+closeEdit(); edKey = key; edBox = id;
+var info = blankInfo(key), el = boxOf(id).querySelector(".edit"), isOpt = (info.opts || []).some(function(o){ return (Array.isArray(o)? o[1]: o) === info.v;});
+el.innerHTML = '<p class="el">'+escHtml(info.label)+(!info.req || info.extra? '<button type="button" data-drop="'+key+'">この文をやめる</button>': "")+'</p>'
++ (info.opts? '<div class="opts">'+info.opts.map(function(o){ var l = Array.isArray(o)? o[0]: o, v = Array.isArray(o)? o[1]: o;
+return '<button type="button" data-opt="'+escHtml(v)+'" class="'+(v===info.v?"on":"")+'">'+escHtml(l)+'</button>';}).join("")+'</div>': "")
++ (info.fixed? "": '<div class="er"><input type="text" id="edInput" autocomplete="off" enterkeyhint="next" placeholder="'+escHtml(info.opts? "ほかの内容を書く": info.ph || "")+'" value="'+escHtml(isOpt? "": info.v)+'" aria-label="'+escHtml(info.label)+'"><button type="button" data-next>次へ</button></div>')
++ (info.caution? '<p class="cau">添付文書で確認した内容だけを入れてください。</p>': "");
+el.hidden = false; update();
+if(focus && !info.opts && $("edInput")) $("edInput").focus();
 }
+function closeEdit(){
+if(edBox){ var el = boxOf(edBox).querySelector(".edit"); el.hidden = true; el.innerHTML = "";}
+edKey = null; edBox = null;
+}
+function nextBlank(focus){
+var b = document.querySelector("#outCol .outf:not(.hand) .blank.empty");
+if(b){ openBlank(b.getAttribute("data-blank"), b.closest("[data-box]").getAttribute("data-box"), focus);
+if(focus){ var e = boxOf(edBox); e.querySelector(".edit").scrollIntoView({block:"nearest"});}
+}else{ closeEdit(); update();}
+}
+$("outCol").addEventListener("click", function(e){
+var b = e.target.closest("button"); if(!b || mode!== "B") return;
+if(b.hasAttribute("data-blank")){ openBlank(b.getAttribute("data-blank"), b.closest("[data-box]").getAttribute("data-box"), true); return;}
+if(b.hasAttribute("data-opt")){ setBlank(edKey, b.getAttribute("data-opt")); update(); nextBlank(true); return;}
+if(b.hasAttribute("data-next")){ nextBlank(true); return;}
+var k = b.getAttribute("data-drop") || b.getAttribute("data-add"); if(!k) return;
+var on;
+if(k.charAt(0) === "x"){ var i = +k.slice(1), x = XV[i] || (XV[i] = {on:false, v:""}); on = x.on = !x.on; if(!on) x.v = ""; }
+else{ var f = k.slice(2); on = OPTON[f] = !OPTON[f]; if(!on) FV[f] = ""; }
+if(edKey === k) closeEdit();
+renderAdds(); update();
+if(on){ var nb = document.querySelector('#outCol [data-blank="'+k+'"]'); if(nb){ openBlank(k, nb.closest("[data-box]").getAttribute("data-box"), true); boxOf(edBox).scrollIntoView({block:"nearest"});}}
+});
+$("outCol").addEventListener("input", function(e){
+if(e.target.id!== "edInput") return;
+setBlank(edKey, e.target.value);
+Array.prototype.forEach.call(boxOf(edBox).querySelectorAll("[data-opt]"), function(o){ o.classList.remove("on");});
+update();
+});
+$("outCol").addEventListener("keydown", function(e){
+if(e.target.id === "edInput" && e.key === "Enter" && !e.isComposing && e.keyCode!== 229){ e.preventDefault(); nextBlank(true);}
+});
 function extraSentences(target){
-var extras = currentExtras();
 var out = [];
-Array.prototype.forEach.call($("extraChips").querySelectorAll("input:checked"), function(chk){
-var i = Number(chk.getAttribute("data-extra")), ex = extras[i];
-if(ex.target!== target) return;
-if(ex.tpl.indexOf("{value}") >= 0){
-var v = getExtraValue(i);
-out.push(ex.tpl.split("{value}").join(v || "◯◯"));
-}else{
-out.push(ex.tpl);
-}
+currentExtras().forEach(function(ex, i){
+if(!(XV[i] || {}).on || ex.target!== target) return;
+out.push(ex.tpl.indexOf("{value}") >= 0? ex.tpl.split("{value}").join(tok("x"+i, getExtraValue(i) || "◯◯")): ex.tpl);
 });
 return out.join("");
+}
+/* 任意の空欄は「足す」を押したときだけ文に出す */
+function slot(key, optional){
+var v = getFieldValue(key);
+if(optional && !OPTON[key]) return "";
+return tok("f:" + key, v || "◯◯");
 }
 function missingRequiredB(){
 var p = currentPat(), missing = [];
 if(needsSpeaker(p) && !speakerB) missing.push("申し出た人");
 p.fields.forEach(function(f){
-if(!f[3]) return;
+if(!f[3] && !OPTON[f[0]]) return;
 if(getFieldValue(f[0]) === "") missing.push(f[1]);
 });
-var extras = currentExtras();
-Array.prototype.forEach.call($("extraChips").querySelectorAll("input:checked"), function(chk){
-var i = Number(chk.getAttribute("data-extra")), ex = extras[i];
-if(ex.tpl.indexOf("{value}") < 0) return;
-if(getExtraValue(i) === "") missing.push(ex.label);
+currentExtras().forEach(function(ex, i){
+if((XV[i] || {}).on && ex.tpl.indexOf("{value}") >= 0 && getExtraValue(i) === "") missing.push(ex.label);
 });
 return missing;
 }
 function fillTemplate(tpl, p){
 var out = tpl;
 p.fields.forEach(function(f){
-var v = getFieldValue(f[0]);
-if(v === "" && f[3]) v = "◯◯";
-out = out.split("{"+f[0]+"}").join(v);
+out = out.split("{"+f[0]+"}").join(slot(f[0], !f[3]));
 });
-out = out.split("{speaker}").join(speakerB || "◯◯");
+out = out.split("{speaker}").join(tok("speaker", speakerB || "◯◯"));
 return out;
 }
 function buildB(){
 var c = CATS[selCat], p = currentPat();
-var plan = p.planPrefix? getFieldValue("plan"): "";
+var plan = p.planPrefix? slot("plan", true): "";
 var reportPrefix = plan? ensurePeriod(plan): "";
 if(p.reportPrefixOptional){
-var prefixVal = getFieldValue(p.reportPrefixOptional.field);
+var prefixVal = slot(p.reportPrefixOptional.field, true);
 if(prefixVal){
-reportPrefix += /[。に、]$/.test(prefixVal)? prefixVal: prefixVal + (p.reportPrefixOptional.suffix || "");
+reportPrefix += /[。に、]\u0002?$/.test(prefixVal)? prefixVal: prefixVal + (p.reportPrefixOptional.suffix || "");
 }
 }
 var reportSuffix = "";
 if(p.reportSuffixOptional){
-var suffixVal = getFieldValue(p.reportSuffixOptional.field).replace(/。$/, "");
+var suffixVal = slot(p.reportSuffixOptional.field, true).replace(/。(\u0002?)$/, "$1");
 if(suffixVal) reportSuffix = p.reportSuffixOptional.tpl.split("{value}").join(suffixVal);
 }
 var report = (reportPrefix + fillTemplate(p.report, p) + reportSuffix + extraSentences("report")).replace(/\s*\n\s*/g, "");
@@ -1388,9 +1414,9 @@ var yakureki;
 if(c.billable){
 yakureki = YAKUREKI_BILLABLE_I;
 }else{
-var dest = getFieldValue("dest");
-var subject = getFieldValue("subject");
-yakureki = "📢 " + (dest? dest+"宛てに": "") + (subject || "◯◯")
+var dest = slot("dest", true);
+var subject = slot("subject", false);
+yakureki = "📢 " + (dest? dest+"宛てに": "") + subject
 + "に関するトレーシングレポート提出済み　算定×";
 }
 return {report:report, proposal:proposal, yakureki:yakureki, billable:c.billable, catName:c.name};
@@ -1449,6 +1475,23 @@ if(!checked) return "";
 if(checked.value === "__other__") return val(otherId);
 return checked.value;
 }
+/* 最後の採血：今年と去年の年・月を別々に選ぶ（今年は今月まで） */
+function setupBlood(){
+var now = new Date(), y = now.getFullYear(), html = '<option value="">月</option>';
+$("bloodY").innerHTML = '<option value="">年</option><option value="'+y+'">'+y+'年（今年）</option><option value="'+(y-1)+'">'+(y-1)+'年（去年）</option>';
+for(var i = 1; i <= 12; i++) html += '<option value="'+i+'">'+i+'月</option>';
+$("bloodM").innerHTML = html;
+}
+function limitBlood(){
+var now = new Date(), max = $("bloodY").value === String(now.getFullYear())? now.getMonth() + 1: 12;
+Array.prototype.forEach.call($("bloodM").options, function(o){ o.disabled = o.hidden = Number(o.value) > max;});
+if(Number($("bloodM").value) > max) $("bloodM").value = "";
+}
+function bloodVal(){
+var y = $("bloodY").value, m = $("bloodM").value;
+return y && m? y + "-" + (m.length < 2? "0": "") + m: "";
+}
+setupBlood();
 function collectA(){
 var drug = radioVal("drug");
 var chips = Array.prototype.map.call(
@@ -1462,10 +1505,11 @@ drug: drug,
 zanyaku: radioVal("zanyaku"), zanyakuDays: chipValA("zanyakuDaysChip", "zanyakuDays"),
 zanyakuReason: $("zanyakuReason").value === "other"
 ? (val("zanyakuReasonOther") || "その他"): $("zanyakuReason").value,
+zanTold: zanTold(),
 forget: chipValA("forgetChip", "forget"),
 symptomChips: chips, symptomDetail: val("symptomDetail"),
 concom: radioVal("concom"), concomDetail: chipValA("concomChip", "concomDetail"),
-blood: $("blood").value, kufu: kufuList(), freeNote: val("freeNote")
+blood: bloodVal(), kufu: kufuList(), freeNote: val("freeNote")
 };
 }
 var BULLET = "\u25AA\uFE0F";
@@ -1493,6 +1537,26 @@ function bulletizeParts(parts){
 if(parts.length <= 1) return parts.join("\n");
 return parts.map(bullet).join("\n");
 }
+/* 残薬について伝えたこと：理由ごとの選択肢。していない指導が載らないよう、どれも最初は選ばない */
+var ZAN_TOLD = {
+"飲み忘れ":["残薬が生じないよう、飲み忘れ対策と飲み忘れ時の対応を指導しました"],
+"自己判断で休んだ":["自己判断で休まず、気になることがあれば医師又は薬局へ相談するよう説明しました"],
+"体調不良":["体調が悪いときの飲み方は自己判断せず、医師又は薬局へ相談するよう説明しました"],
+"以前、別の病院でもらった分が残っている":["手元に残っている薬と重ねて飲まないよう説明しました","手元に残っている薬の飲み方は、医師又は薬局へ相談するよう説明しました"],
+"other":[]
+};
+function renderZanTold(){
+var r = $("zanyakuReason").value;
+$("zanToldChips").innerHTML = ZAN_TOLD[r].map(function(x){
+return '<label><input type="radio" name="zanTold" value="'+escHtml(x)+'"><span class="pill" style="border-radius:8px">'+escHtml(x)+'</span></label>';
+}).join("") + '<label><input type="radio" name="zanTold" value="__other__"><span class="pill" style="border-radius:8px">自分で書く</span></label>';
+}
+function zanTold(){
+var v = radioVal("zanTold");
+return (v === "__other__"? val("zanToldOther"): v).replace(/。$/, "");
+}
+$("zanyakuReason").addEventListener("change", renderZanTold);
+renderZanTold();
 function buildReportA(s){
 var lines = ["リフィル調剤後の報告です。"];
 lines.push(bullet(hasChip(s, "selfStop")
@@ -1543,7 +1607,7 @@ if(s.blood) lines.push(bullet("採血：最後の採血は" + fmtMonth(s.blood) 
 if(s.kufu.length) lines.push(bullet("継続服用の工夫：" + s.kufu.join("、")));
 if(s.freeNote) lines.push(bullet("その他：" + s.freeNote.replace(/\s*\n\s*/g, "")));
 if(s.zanyaku === "ari"){
-lines.push(bullet("残薬への対応：残薬が生じないよう、飲み忘れ対策と飲み忘れ時の対応を指導しました。次回調剤時に残薬の再確認を行います"));
+lines.push(bullet("残薬への対応：" + (s.zanTold? s.zanTold + "。": "") + "次回調剤時に残薬の再確認を行います"));
 }
 lines.push(bullet(s.drug === "bazed"
 ? "服薬指導の要点：倦怠感・嘔気・口渇感などのほか、下肢の疼痛・浮腫、突然の呼吸困難、胸痛が出た場合は自己判断で続けず、受診又は薬局へ連絡するよう再確認しました"
@@ -1573,7 +1637,7 @@ parts.push(confirmItems.map(function(it){ return it.label;}).join("、")
 }
 if(s.zanyaku === "ari"){
 parts.push("残薬" + (s.zanyakuDays? s.zanyakuDays + "日分": "") + "があるため、次回処方時の日数調整の要否が論点かと存じます。"
-+ "当薬局では残薬が生じないための指導を行い、次回調剤時に再確認いたします。");
++ (s.zanTold? "当薬局では残薬が生じないための指導を行い、次回調剤時に再確認いたします。": "当薬局では次回調剤時に再確認いたします。"));
 }
 if(!parts.length){
 parts.push("現時点で継続に支障となる所見は聞き取れていません。診察のない期間の経過共有としてご報告いたします。次回受診時の血清カルシウム値等の確認についてお伝えいたします。");
@@ -1587,7 +1651,9 @@ function buildYakurekiA(){
 return YAKUREKI_BILLABLE_RO;
 }
 function syncVisibilityA(s){
+$("bloodHalf").hidden = !$("bloodY").value === !$("bloodM").value;
 $("zanyakuWrap").hidden = s.zanyaku!== "ari";
+$("zanToldOtherWrap").hidden = radioVal("zanTold")!== "__other__";
 $("zanyakuReasonOtherWrap").hidden = $("zanyakuReason").value!== "other";
 $("symptomWrap").hidden = !s.symptomChips.length;
 Array.prototype.forEach.call(document.querySelectorAll(".bazed-chip"), function(label){
@@ -1604,20 +1670,49 @@ $("kufuOtherWrap").hidden =!$("kufuOtherCheck").checked;
 }
 
 /* ============ 共通更新 ============ */
+/* 作った文が変わった欄だけ入れかえる（ほかの欄を手で直した分は残す） */
+var lastGen = {}, handOn = {};
+var COUNTS = {outReport:"countReport", outProposal:"countProposal", outYakureki:"countYakureki"};
 function setOutputs(r, p, y){
-/* 生成文が変わったら、古い文を貼らないようコピー済みチェックを全て外す */
-if($("outReport").value !== r || $("outProposal").value !== p || $("outYakureki").value !== y){
-resetCopyState();
+var gen = {outReport:r, outProposal:p, outYakureki:y}, changed = false;
+COPY_ORDER.forEach(function(id){
+var s = mode === "B"? plain(gen[id]): gen[id];
+if(lastGen[id]!== s){ lastGen[id] = s; $(id).value = s; copiedState[id] = false; handOn[id] = false; changed = true;}
+if(mode === "B") renderSent(id, gen[id]);
+$(COUNTS[id]).textContent = $(id).value.length + "文字";
+});
+if(changed) renderCopyState();
+renderHand();
 }
-$("outReport").value = r; $("outProposal").value = p; $("outYakureki").value = y;
-$("countReport").textContent = r.length + "文字";
-$("countProposal").textContent = p.length + "文字";
-$("countYakureki").textContent = y.length + "文字";
+function renderHand(){
+COPY_ORDER.forEach(function(id){
+var box = boxOf(id), hand = mode === "A" || !!handOn[id];
+box.classList.toggle("hand", hand);
+box.querySelector(".sent").hidden = hand; $(id).hidden = !hand; $(COUNTS[id]).hidden = !hand;
+var b = box.querySelector("[data-hand]"); b.hidden = mode === "A"; b.textContent = handOn[id]? "直すのをやめて、元の文に戻す": "文を直接直す";
+if(hand && edBox === id && mode === "B") closeEdit();
+});
 }
+var phaseA = "talk", phaseB = "pick";
+function showPhase(){
+var A = mode === "A", write = !A && phaseB === "write";
+$("stepsA").hidden = !A;
+document.querySelectorAll("[data-pa]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-pa") === phaseA);});
+$("panelA").hidden = !A || phaseA!== "talk"; $("panelB").hidden = A;
+$("pickB").hidden = write; $("writeHead").hidden = !write;
+$("outCol").hidden = A? phaseA!== "finish": !write;
+$("moreA").hidden = !A; $("moreB").hidden = A; $("helpB").hidden = A;
+$("calcNote").hidden = !A && !write && !CATS[selCat].billable;
+if(!A && !write){ renderTrigs(); renderPinned(); renderPats();}
+}
+/* 中身が変わるときだけ書きかえる（入力のたびに閉じてしまわないように） */
+var noteNow = "";
+function setNote(note, html){ if(noteNow !== html){ noteNow = html; note.innerHTML = html; } }
 function update(){
 var html = "";
 var note = $("calcNote");
 if(mode === "A"){
+limitBlood();
 var s = collectA();
 syncVisibilityA(s);
 var warnNow = warnItems(s).length > 0;
@@ -1626,10 +1721,13 @@ prevWarnA = warnNow;
 syncClosingChipsA(effectiveClosingA(s));
 setOutputs(buildReportA(s), buildProposalA(s), buildYakurekiA());
 note.className = "calc-note";
-note.innerHTML = CALC_NOTE_A;
+setNote(note, CALC_NOTE_A);
 if(warnItems(s).length){
 html += '<div class="warn danger">⚠ ' + warnItems(s).map(function(it){ return it.label;}).join("、")
 + '：報告書だけで終わらせず、受診勧奨・処方医への連絡を優先してください。調剤を続けてよいか疑わしい場合は疑義照会が先です。</div>';
+}
+if(s.zanyaku === "ari" && !s.zanTold){
+html += '<div class="warn">残薬について伝えたことを選んでください（残薬の報告には、残薬を減らすために伝えたことも一緒に書きます）。</div>';
 }
 if(!s.symptomDetail && (hasChip(s, "other") || hasChip(s, "hyperCa"))){
 html += '<div class="warn">詳細欄に具体的な内容を入力してください'
@@ -1640,24 +1738,27 @@ html += '<div class="warn">詳細欄に具体的な内容を入力してくだ�
 var b = buildB();
 setOutputs(b.report, b.proposal, b.yakureki);
 var missing = missingRequiredB();
-if(missing.length){
-html += '<div class="warn danger">⚠ 未入力の項目があります：' + missing.join("、")
-+ '。生成文に◯◯が残っています。入力してからコピーしてください。</div>';
+if(currentPat().id === "fuyo-5"){
+var byo = /別の病院|他院|他の病院/.test(getFieldValue("reason"));
+$("patTip").hidden = !byo; $("patTip").textContent = byo? "残っている薬が同じ薬・同じ規格か、使用期限が切れていないかを確認してください。": "";
 }
-if(b.billable){
+$("leftB").textContent = missing.length? "あと" + missing.length + "つ：" + missing.map(shortLabel).join("、"): "✓ 必要なところは全部入りました";
+$("leftB").classList.toggle("ok", !missing.length);
+renderCopyState();
+if(b.billable || phaseB === "pick"){
 note.className = "calc-note";
-note.innerHTML = CALC_NOTE_B;
+setNote(note, CALC_NOTE_B);
 }else{
 note.className = "calc-note danger";
-note.innerHTML = "🚫 <strong>算定×（情報提供のみ）</strong><br>・「" + b.catName + "」は服薬情報等提供料を算定しません<br>・薬歴OPも算定×版になっています";
+setNote(note, "🚫 <strong>算定×（情報提供のみ）</strong><br>・「" + b.catName + "」は服薬情報等提供料を算定しません<br>・薬歴OPも算定×版になっています");
 }
 }
 $("warnings").innerHTML = html;
 }
 function setMode(m){
 mode = m;
-$("panelA").hidden = m!== "A";
-$("panelB").hidden = m!== "B";
+closeEdit(); lastGen = {}; handOn = {};
+showPhase();
 $("modeBtnA").classList.toggle("active", m === "A");
 $("modeBtnB").classList.toggle("active", m === "B");
 resetCopyState();
@@ -1665,21 +1766,13 @@ update();
 }
 $("modeBtnA").addEventListener("click", function(){ setMode("A");});
 $("modeBtnB").addEventListener("click", function(){ setMode("B");});
-/* カテゴリ折りたたみの開閉を覚えておく（再描画・★固定で閉じないように）。
-   検索中は該当カテゴリを常に開くので、その開閉は覚えない */
-$("patList").addEventListener("toggle", function(e){
-var d = e.target;
-if(!d.getAttribute || d.getAttribute("data-cat-acc") === null) return;
-if(searchQuery.trim()) return;
-openCats[Number(d.getAttribute("data-cat-acc"))] = d.open;
-}, true);
 function patListClick(e){
 var pin = e.target.closest("[data-pin]");
 if(pin){
 var id = pin.getAttribute("data-pin");
 var idx = pinnedIds.indexOf(id);
 if(idx >= 0) pinnedIds.splice(idx, 1); else pinnedIds.push(id);
-savePins(); renderPinned(); renderPats();
+savePins(); renderPinned(); renderPats(); renderTrigs();
 return;
 }
 var btn = e.target.closest("[data-pat-id]");
@@ -1689,15 +1782,21 @@ if(found) selectPat(found.cat, found.pat, false);
 }
 $("patList").addEventListener("click", patListClick);
 $("pinnedList").addEventListener("click", patListClick);
-$("noticeList").addEventListener("click", function(e){
-var btn = e.target.closest("[data-notice]");
-if(!btn) return;
-var found = findPat(btn.getAttribute("data-notice"));
-if(found){
-searchQuery = ""; $("patSearch").value = "";
-selectPat(found.cat, found.pat, true);
-}
+$("trigBody").addEventListener("click", patListClick);
+$("trigList").addEventListener("click", function(e){
+var b = e.target.closest("[data-trig]"); if(!b) return;
+var i = +b.getAttribute("data-trig"); trigNow = trigNow === i? -1: i; renderTrigs();
+if(trigNow >= 0) $("trigBody").scrollIntoView({block:"nearest"});
 });
+$("btnRepick").addEventListener("click", function(){ phaseB = "pick"; closeEdit(); showPhase(); update(); window.scrollTo(0, 0);});
+function goA(p){ phaseA = p; showPhase(); update(); window.scrollTo(0, 0);}
+document.querySelectorAll("[data-pa]").forEach(function(b){ b.addEventListener("click", function(){ goA(b.getAttribute("data-pa"));});});
+$("goFinish").addEventListener("click", function(){ goA("finish");});
+document.querySelectorAll("[data-hand]").forEach(function(b){ b.addEventListener("click", function(){
+var id = b.getAttribute("data-hand"); handOn[id] = !handOn[id];
+if(!handOn[id]) $(id).value = lastGen[id]; else{ copiedState[id] = false; renderCopyState();}
+renderHand(); if(handOn[id]) $(id).focus();
+});});
 $("memoInput").addEventListener("input", renderMemoCandidates);
 $("memoCandidates").addEventListener("click", function(e){
 var btn = e.target.closest("[data-memo-pat]");
@@ -1709,9 +1808,6 @@ $("patSearch").addEventListener("input", function(){
 searchQuery = $("patSearch").value;
 renderPats();
 });
-$("speakerWrap").addEventListener("change", function(e){
-if(e.target.name === "speakerB"){ speakerB = e.target.value; update();}
-});
 $("closingSelectB").addEventListener("change", function(e){
 closingB = e.target.value;
 var t = $("closingBText");
@@ -1722,6 +1818,7 @@ update();
 $("closingChipsA").addEventListener(ev, function(e){
 closingA = e.target.value;
 closingAManual = true;
+update();
 }, true);
 });
 formA.addEventListener("input", update);
@@ -1742,8 +1839,7 @@ var done = function(){
 copiedState[id] = true;
 renderCopyState();
 if(missingCopy.length){
-btn.textContent = "コピー済み ✓（⚠未入力あり）";
-update();
+btn.textContent = "✓ コピー（⚠ 空欄があります）";
 }
 };
 var fallback = function(){
@@ -1763,16 +1859,16 @@ navigator.clipboard.writeText(ta.value).then(done, fallback);
 });
 });
 $("resetBtn").addEventListener("click", function(){
-formA.reset();
+formA.reset(); renderZanTold();
 closingA = "confirm"; closingAManual = false; prevWarnA = false;
 renderClosingChipsA("confirm");
-selCat = 0; selPat = 0; searchQuery = ""; openCats = {}; $("patSearch").value = ""; $("memoInput").value = ""; renderMemoCandidates();
+selCat = 0; selPat = 0; phaseA = "talk"; phaseB = "pick"; trigNow = -1; closeEdit(); searchQuery = ""; $("patSearch").value = ""; $("memoInput").value = ""; renderMemoCandidates();
 resetCopyState();
-renderPats(); renderPinned(); renderPatDetail();
+renderPatDetail(); showPhase();
 update();
 window.scrollTo({top:0, behavior:"smooth"});
 });
-renderNotices(); renderPats(); renderPinned(); renderPatDetail(); renderClosingChipsA("confirm");
+renderPatDetail(); renderClosingChipsA("confirm"); showPhase();
 update();
 renderCopyState();
 })();

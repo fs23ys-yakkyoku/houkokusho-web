@@ -8,85 +8,220 @@
 <title>報告書作成</title>
 <style>
 :root{
-  --ink:#1d2433; --sub:#5b6474; --line:#d6dae1; --bg:#f3f4f6; --card:#fff;
-  --accent:#1f5f8b; --accent-weak:#e8f1f8; --ok:#1f7a4d; --ok-weak:#e6f4ec; --ng:#b3261e; --ng-weak:#fbeaea;
+  --ink:#1a1a1a; --sub:#5f6366; --line:#d9d9d6; --bg:#f8fafc; --card:#fff; --zeb:#f6f6f4; --head:#0E5E63; --sel:#e9f0fb;
+  --accent:#1f4e9e; --accent-weak:#e9f0fb; --ok:#1d6b3a; --ok-weak:#eaf6ee; --ng:#c0392b; --ng-weak:#fdecea; --sky:#4F8FCB;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06); --toph:116px;
   --font:"Noto Sans JP","BIZ UDゴシック","BIZ UDGothic","Yu Gothic","Meiryo",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px}
+html{-webkit-text-size-adjust:100%}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.bar h1{font-size:16px;margin:0 6px 0 0;font-weight:700;white-space:nowrap}
-.tabs{display:flex;gap:6px;margin-right:auto;flex-wrap:wrap}
-.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;color:var(--sub)}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer}
-.btn:hover{background:#f7f8fa}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.btn.primary:hover{filter:brightness(1.08)}
-.setup{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 18px 0;padding:10px 14px;border:1.5px solid #e0a83c;background:#fff4e0;color:#7a5200;border-radius:10px;font-size:14px}
-.setup b{font-weight:700}
-.wrap{display:grid;grid-template-columns:minmax(420px,520px) 1fr;gap:18px;padding:18px;align-items:start}
-.form{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card h2{font-size:14px;margin:0 0 10px;color:var(--sub);font-weight:700;letter-spacing:.04em}
-.rule{background:#fff4e0;border:1.5px solid #e0a83c;color:#5c3d00;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.6}
-.rule b{font-weight:700}
-.rule ul{margin:4px 0 0;padding-left:18px}
-.row{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;align-items:center;margin-bottom:8px}
-.row:last-child{margin-bottom:0}
-.row label{color:var(--sub);font-size:13px}
-input[type=text],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-weak);border-color:var(--accent)}
-textarea{min-height:64px;resize:vertical}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+.mic{width:18px;height:18px;flex:none}
+
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:10;background:var(--head);color:#fff}
+.tw{max-width:1560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px}
+.top h1{margin:0;font-size:19px;font-weight:900;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.sb{position:relative;flex:1 1 260px;display:flex;align-items:center;background:#fff;border-radius:6px;padding:0 6px 0 12px;color:var(--ink)}
+.sb>svg{flex:none}
+#drugSearch{flex:1;min-width:0;min-height:44px;border:0;background:none;font-size:16px;padding:6px 10px;outline:none}
+.sb:focus-within{box-shadow:0 0 0 3px #9cc9e8}
+#drugSearch::placeholder{color:#707070}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.2);overflow:auto;max-height:min(420px,60vh);z-index:12}
+.sug button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.sug button:hover,.sug button.on{background:var(--sel)}
+.sug b{font-size:15px}.sug small{color:var(--sub);font-size:12.5px;margin-left:auto;text-align:right}
+.sug p{margin:0;padding:12px 14px;color:var(--sub);font-size:14px}
+.mode{display:flex;gap:2px;padding:3px;border-radius:9px;background:rgba(255,255,255,.12)}
+.mode button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:7px;background:none;color:#dbe6ea;font-weight:700;white-space:nowrap}
+.mode button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.mode button.on{background:#fff;color:var(--head)}
+.mode .mic{color:#5BA8D9}
+.acts{display:flex;gap:8px}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 13px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;font-weight:700;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+.tbtn.f{background:#fff;color:var(--head);border-color:#fff}
+.tbtn.f:hover{background:#e8f1f2}
+.top :focus-visible{outline-color:#9cc9e8}
+#drugSearch:focus-visible{outline:none}
+.tabs{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs>div{display:flex;gap:2px;max-width:1560px;margin:0 auto;padding:0 12px;width:max-content;min-width:min(100%,1560px)}
+.tab{flex:none;min-height:46px;padding:6px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--sub);white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+
+/* 共通の部品 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1.5px solid var(--ink);background:var(--card);border-radius:6px;padding:0 16px;font-weight:700}
+.btn:hover{background:var(--zeb)}
+.btn.primary{background:var(--head);border-color:var(--head);color:#fff}
+.btn.primary:hover{background:#0b4c50}
+.setup{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1528px;margin:14px auto 0;padding:10px 14px;border:1.5px solid #d9a400;background:#fff4d6;border-radius:8px;font-size:14px;line-height:1.6}
+.setup span{flex:1 1 300px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:38px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:19px;background:var(--card);font-size:14px;text-align:left}
+.chip:hover{background:var(--sel)}
+.chip.on{background:var(--ink);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{min-height:38px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:19px;background:var(--card);font-size:14px;text-align:left}
+.seg button:hover{background:var(--sel)}
+.seg button.on{background:var(--ink);color:#fff}
+input[type=text],input[type=date],select,textarea{width:100%;min-height:44px;border:1.5px solid #b9bcbd;border-radius:6px;padding:7px 10px;background:#fff;font-size:16px}
+#drugSearch{border:0;width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid #bcd0f2;border-color:var(--accent)}
+#drugSearch:focus{outline:none}
+textarea{min-height:88px;resize:vertical;line-height:1.6}
 .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font-size:13.5px}
-.chip:hover{border-color:var(--accent)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.group{margin-top:10px}
-.group .gname{font-size:12px;color:var(--sub);margin:0 0 5px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
-.seg button{border:0;background:#fff;padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
-.seg button:last-child{border-right:0}
-.seg button.on{background:var(--accent);color:#fff}
-.items{display:flex;flex-direction:column;gap:6px}
-.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
-.item.ok{background:var(--ok-weak);border-color:#b9dcc8}
-.item.ng{background:var(--ng-weak);border-color:#ecc3c0}
-.item .q{font-size:14px;line-height:1.45}
-.item .opt{display:block;font-size:12px;color:var(--sub)}
-.tog{display:inline-flex;gap:4px}
-.tog button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:13px;white-space:nowrap}
+.hint{font-size:13px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+.empty{color:var(--sub);font-size:14px;padding:6px 0}
+
+/* 薬を選ぶ画面 */
+.pick{max-width:1560px;margin:0 auto;padding:16px 16px 40px}
+.lh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 12px}
+.lh h2{margin:0;font-size:22px;font-weight:900}
+.lh p{margin:0;font-size:14px;color:var(--sub)}
+.lh .btn{margin-left:auto}
+.gl{columns:3 340px;column-gap:14px}
+.gc{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 14px}
+.gc h3{margin:0;padding:9px 14px;background:var(--head);color:#fff;font-size:14.5px;font-weight:700}
+.gc button{display:flex;align-items:center;width:100%;min-height:46px;padding:6px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-weight:700;font-size:15px}
+.gc button:last-child{border-bottom:0}
+.gc button:nth-child(odd){background:var(--zeb)}
+.gc button:hover{background:var(--sel)}
+.gc button::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+.gc button.on{background:var(--sel);box-shadow:inset 4px 0 var(--accent)}
+.gc button.dev{font-weight:500;color:var(--accent)}
+.rule{background:#fff4d6;border:1.5px solid #d9a400;border-radius:8px;margin:0 0 14px;font-size:14px;line-height:1.65}
+.rule summary{cursor:pointer;padding:10px 14px;font-weight:700}
+.rule ul{margin:0;padding:0 14px 10px 34px}
+
+/* 入力の画面 */
+.wrap{display:grid;grid-template-columns:minmax(440px,620px) minmax(0,1fr);gap:16px;max-width:1560px;margin:0 auto;padding:16px;align-items:start}
+.form{min-width:0}
+.det{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);counter-reset:sec}
+.dh{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:16px 20px 13px;border-bottom:3px solid var(--ink)}
+.dh div{flex:1 1 240px;min-width:0}
+.dh h2{margin:0;font-size:23px;line-height:1.3;font-weight:900}
+.dh p{margin:3px 0 0;color:var(--sub);font-size:14px}
+.sec{padding:16px 20px 18px;border-top:1px solid var(--line);counter-increment:sec;scroll-margin-top:calc(var(--toph) + 8px)}
+.dh+.sec{border-top:0}
+.sec>h3{margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec>h3::before{content:counter(sec);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;flex:none}
+.sec.done>h3::before{content:"✓";background:var(--ok)}
+.sec>h3 .btn{margin-left:auto;min-height:40px;font-size:14.5px;border-color:var(--ok);color:var(--ok)}
+.sec>h3 .btn:hover{background:var(--ok-weak)}
+.tic{width:22px;height:22px;flex:none;color:var(--sky);margin-right:-4px}
+.lb .tic,label .tic,.bt .tic{width:18px;height:18px;margin:0 6px 0 0;vertical-align:-4px}
+.req{margin-left:6px;font-size:11.5px;font-weight:700;line-height:1;color:var(--ng);white-space:nowrap}
+h3 .req{margin-left:-3px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.fd{min-width:0}
+.fd>label,.fd>.lb{display:block;font-size:13.5px;font-weight:700;margin:0 0 4px}
+.dobf{grid-column:1/-1}
+.dob{display:grid;grid-template-columns:1.1fr 1.2fr 1fr 1fr;gap:8px}
+.dob select{min-width:0;padding:7px 4px 7px 8px}
+#dobAge{margin-left:10px;color:var(--head)}
+.fd+.fd.sp,.sp{margin-top:14px}
+.fd .inline>*{flex:1 1 100%}
+.items{display:flex;flex-direction:column}
+.qs{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item:nth-child(even){background:var(--zeb)}
+.item.ok{background:var(--ok-weak)}
+.item.ng{background:var(--ng-weak)}
+.item .q{font-size:15px;line-height:1.5}
+.item .opt{display:block;font-size:12.5px;color:var(--sub)}
+.tog{display:flex;gap:6px}
+.tog button{border:1.5px solid #b9bcbd;background:#fff;border-radius:6px;min-height:42px;padding:4px 11px;font-size:14px;font-weight:700}
+.tog button:hover{border-color:var(--ink)}
 .tog button.okb.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .tog button.ngb.on{background:var(--ng);border-color:var(--ng);color:#fff}
-.allok{margin-bottom:10px}
-.hint{font-size:12.5px;color:var(--sub);margin:6px 0 0}
-.warn{background:#fff8e6;border:1px solid #f0d58c;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:10px}
-.warn ul{margin:4px 0 0;padding-left:18px}
-.empty{color:var(--sub);font-size:14px;padding:6px 0}
-.hidden{display:none!important}
-.cands{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#fbfcfd}
-.cands .ct{font-size:12.5px;color:var(--sub);margin:0 0 6px}
-.cands .cg{margin-top:8px}
-.cands .cg:first-of-type{margin-top:0}
-.cands .cgt{font-size:13px;font-weight:700;margin:0 0 4px}
+.cands{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:14px;background:var(--zeb)}
+.cands .ct{font-size:13px;color:var(--sub);margin:0;line-height:1.6}
+.cands .cg{margin-top:12px}
+.cands .cgt{font-size:14.5px;font-weight:700;margin:0 0 6px;line-height:1.5}
 .cands .cgt.ng{color:var(--ng)}
-.cands .cr{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:start;margin:4px 0}
-.cands .cr>span{font-size:12px;color:var(--sub);padding-top:5px}
-.cands .cr-b{border-top:1px dashed var(--line,#ccc);padding-top:6px;margin-top:6px}
-.cands .cr-b>span{color:var(--ac,#1f5f8b);font-weight:700}
-.cands .cr-b .chip{border-style:dashed}
-.cands .chip{font-size:13px;padding:4px 10px}
-.settings{position:fixed;inset:0;background:rgba(20,24,33,.35);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;z-index:20;overflow:auto}
-.settings .card{width:520px;max-width:100%}
-.settings .row{grid-template-columns:120px 1fr}
-.settings textarea{min-height:54px}
-.settings .sec{font-size:12.5px;color:var(--sub);margin:12px 0 6px;font-weight:700}
-.switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.preview{position:sticky;top:70px;overflow:auto;max-height:calc(100vh - 90px);background:#e6e8ec;border-radius:12px;padding:16px}
+.cands .cr{margin:8px 0 0}
+.cands .cr>span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:0 0 4px}
+.cands .cr-b{border-top:1px dashed #b9bcbd;padding-top:8px;margin-top:10px}
+.cands .cr-b>span{color:var(--accent)}
+.cands .chips{flex-direction:column;gap:5px}
+.cands .chip{display:flex;gap:9px;width:100%;border:1.5px solid var(--line);border-radius:6px;min-height:42px;padding:8px 12px;line-height:1.5}
+.cands .cr-b .chip{border-style:dashed;border-color:#b9bcbd}
+.cands .chip::before{content:"＋";font-weight:700;color:var(--accent);flex:none}
+.cands .chip.on{background:var(--sel);color:var(--ink);border:1.5px solid var(--accent);font-weight:700}
+.cands .chip.on::before{content:"✓"}
+.preview{position:sticky;top:calc(var(--toph) + 14px);overflow:auto;max-height:calc(100vh - var(--toph) - 28px);background:#e8ebec;border:1px solid var(--line);border-radius:8px;padding:14px;scroll-margin-top:calc(var(--toph) + 8px)}
 .preview .scale{transform-origin:top left}
-#fukuPanel iframe{display:block;width:100%;height:calc(100vh - 58px);border:0}
+.warn{background:var(--card);border:1px solid var(--line);border-left:4px solid #d9a400;border-radius:6px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.warn.good{border-left-color:var(--ok);color:var(--ok);font-weight:700}
+.warn p{margin:0 0 8px}
+.warn .over{color:var(--ng);line-height:1.6}
+.warn .chips{gap:6px}
+.warn .chip{min-height:34px;padding:2px 12px;font-size:13.5px;border-width:1px}
+.mbar{display:none}
+
+/* 話す／仕上げ */
+.steps{display:flex;gap:4px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--zeb)}
+.steps button{flex:1;min-height:46px;border:1.5px solid #b9bcbd;border-radius:8px;background:#fff;font-weight:700;color:var(--sub)}
+.steps button.on{background:var(--head);border-color:var(--head);color:#fff}
+.wrap.talk{grid-template-columns:minmax(0,860px);justify-content:center}
+.talk .preview,.talk .fin{display:none}
+.finish .talkonly{display:none}
+.wrap:not(.talk) .nowt{display:none}
+.talk #secItems{border-top:0}
+.talk #secItems>h3::before{display:none}
+.talk .item{padding:13px 14px}
+.talk .item .q{font-size:16px;font-weight:700}
+.ask{display:flex;gap:7px;margin-top:4px;font-size:15px;line-height:1.55;font-weight:400;color:#0b4c50}
+.ask .mic{width:16px;height:16px;margin-top:4px;color:var(--sky)}
+.talk .tog button{min-height:48px;min-width:92px;font-size:15px}
+.pop{grid-column:1/-1}
+.allbox{margin-top:14px}
+.allbox .bt{margin:0 0 8px;font-size:15px;font-weight:700}
+.teib{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 10px;align-items:baseline;padding:12px 13px;border:1.5px solid #b9bcbd;border-radius:8px;background:#fff;font-size:15px;line-height:1.5}
+.teib.on{border-color:var(--ok);background:var(--ok-weak)}
+.tei{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px;min-height:48px;margin-top:5px;padding:6px 12px;border:1.5px solid var(--head);border-radius:8px;background:var(--head);color:#fff;font-size:15.5px}
+.tei:hover{background:#0b4c50}
+.teib.on .tei{background:#fff;border-color:var(--ok);color:var(--ok)}
+.tei u{font-size:13.5px;color:var(--sub)}
+.nowt{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--zeb);font-size:15px;line-height:1.6}
+.nowt .bt{margin:0 0 8px;font-weight:700}
+.nowt div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin-top:6px}
+.tg{display:inline-block;min-width:4.4em;text-align:center;font-size:12.5px;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.tg.s{background:#e3ebf8;color:#173f85}.tg.a,.tg.b{background:#dff0e5;color:#175430}.tg.p{background:#fdebd3;color:#7a4300}
+.mo{margin-top:8px}
+.mo>summary{cursor:pointer;min-height:42px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--accent)}
+.mo>summary::before{content:"＋"}.mo[open]>summary::before{content:"−"}
+.mo .cr{margin:4px 0 12px}
+.mo .cr .tg{margin-bottom:5px}
+.mo .chips{flex-direction:column;gap:5px}
+.mo .chip{display:flex;gap:9px;width:100%;border:1.5px solid var(--line);border-radius:6px;min-height:42px;padding:8px 12px;line-height:1.5}
+.mo .chip::before{content:"＋";font-weight:700;color:var(--accent);flex:none}
+.mo .chip.on{background:var(--sel);color:var(--ink);border-color:var(--accent);font-weight:700}
+.mo .chip.on::before{content:"✓"}
+.next-go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px 18px;border-top:1px solid var(--line)}
+.next-go p{margin:0;font-size:14px;color:var(--sub);flex:1 1 160px}
+.next-go .btn{min-height:50px;padding:0 26px;font-size:16px}
+.sort{display:flex;gap:7px;margin:0 0 12px}
+
+/* 設定 */
+.settings{position:fixed;inset:0;background:rgba(20,24,33,.45);display:flex;align-items:flex-start;justify-content:center;padding:32px 12px;z-index:20;overflow:auto}
+.settings .card{width:580px;max-width:100%;background:var(--card);border-radius:8px;padding:0 20px 18px;overflow:hidden}
+.settings h2{margin:0 -20px 12px;padding:13px 20px;background:var(--head);color:#fff;font-size:17px;font-weight:900}
+.settings .row{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;align-items:center;margin-bottom:8px}
+.settings .row label{font-size:14px;font-weight:700}
+.settings .row small{font-weight:400;color:var(--sub)}
+.settings textarea{min-height:64px}
+.settings .ss{font-size:15px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-weight:900}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.switch input{width:24px;height:24px;accent-color:var(--head)}
+#fukuPanel iframe{display:block;width:100%;height:calc(100vh - var(--toph));border:0}
 
 /* ===== 印刷用の用紙 ===== */
 .sheet{width:210mm;min-height:297mm;background:#fff;padding:12.7mm;font-family:var(--font);color:#000;font-size:10.5pt;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.12)}
@@ -139,124 +274,140 @@ textarea{min-height:64px;resize:vertical}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff}
-  .bar,.form,.warn,.setup,#fukuPanel{display:none!important}
-  .wrap{display:block;padding:0}
-  .preview{position:static;max-height:none;overflow:visible;background:none;padding:0}
+  body{padding:0!important}
+  .top,.form,.pick,.warn,.setup,.mbar,.settings,#fukuPanel{display:none!important}
+  .preview{display:block!important}
+  .wrap,.wrap.hidden{display:block!important;padding:0;max-width:none}
+  .preview{position:static;max-height:none;overflow:visible;background:none;padding:0;border:0;border-radius:0}
   .preview .scale{transform:none!important;width:auto!important;height:auto!important}
   .sheet{box-shadow:none;width:210mm;height:297mm;overflow:hidden}
 }
-@media (max-width:1100px){.wrap{grid-template-columns:1fr}.preview{position:static;max-height:none}}
-@media (max-width:560px){.wrap{padding:10px}.row{grid-template-columns:1fr}.bar{padding:8px 10px}}
+@media screen and (max-width:1080px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .preview{position:static;max-height:none}
+}
+@media screen and (max-width:860px){
+  .top{position:static}
+  :root{--toph:0px!important}
+  body.editing{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .editing .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(15,23,42,.08)}
+  .mbar .btn{flex:1;min-height:46px;padding:0 8px}
+  .tw{padding:12px 14px;gap:10px}
+  .sb{flex-basis:100%;order:1}
+  .mode{order:2;flex:1 1 100%}
+  .mode button{flex:1 1 auto;padding:0 6px;font-size:14px}
+  .mode .mic{display:none}
+  .acts{margin-left:auto}
+  .acts .tbtn{padding:0 11px;font-size:14px}
+  #btnPrint{display:none}
+  .setup{margin:12px 12px 0}
+  .pick,.wrap{padding:12px}
+}
+@media screen and (max-width:560px){
+  .fg{grid-template-columns:1fr}
+  .dh,.sec{padding-left:14px;padding-right:14px}
+  .item{grid-template-columns:1fr}
+  .steps,.next-go{padding-left:14px;padding-right:14px}
+  .steps button{padding:0 2px;font-size:14px;white-space:nowrap;letter-spacing:-.02em}
+  .tog button{flex:1;min-height:46px}
+  .settings .row{grid-template-columns:1fr}
+  .top h1{font-size:18px}
+}
 </style>
 </head>
 <body>
-<div class="bar">
-  <h1>報告書作成</h1>
-  <div class="tabs" role="tablist">
-    <button data-tab="chozai" role="tab">調剤後</button>
-    <button data-tab="inhale" role="tab">吸入指導</button>
-    <button data-tab="fuku" role="tab">服薬情報等提供書</button>
+<header class="top" id="top">
+<div class="tw">
+  <h1><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="#5BA8D9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>報告書作成</h1>
+  <div class="sb" id="searchBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="text" id="drugSearch" placeholder="薬の名前（ひらがな可）" autocomplete="off" spellcheck="false" aria-label="薬の名前で探す"><div class="sug hidden" id="sug"></div></div>
+  <div class="mode" role="group" aria-label="報告書の切り替え">
+    <button data-tab="chozai"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>調剤後</button>
+    <button data-tab="inhale"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.400A2 2 0 1 1 11 8H2"/></svg>吸入指導</button>
+    <button data-tab="fuku"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h6"/></svg>服薬情報等提供書</button>
   </div>
-  <span id="appBtns" style="display:flex;gap:8px">
-    <button class="btn" id="btnNew">新しい報告書</button>
-    <button class="btn" id="btnSettings">設定</button>
-    <button class="btn primary" id="btnPrint">印刷</button>
-  </span>
+  <div class="acts" id="appBtns">
+    <button class="tbtn" id="btnNew"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新しく作る</button>
+    <button class="tbtn" id="btnSettings"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>設定</button>
+    <button class="tbtn f" id="btnPrint"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>印刷</button>
+  </div>
 </div>
+<nav class="tabs" id="kindTabs" aria-label="報告書の種類"><div id="kindRow"></div></nav>
+</header>
 
 <div class="setup hidden" id="setupBar">
-  <span>⚠ <b>最初に「設定」で薬局名・医療機関名などを入れてください。</b>入れた内容は、このパソコンのブラウザにだけ保存されます（外には送られません）。</span>
+  <span><b>最初に「設定」で薬局名・医療機関名などを入れてください。</b>入れた内容は、このパソコンのブラウザにだけ保存されます（外には送られません）。</span>
   <button class="btn primary" id="btnSetupOpen">設定を開く</button>
 </div>
 
 <div id="appPanel">
-<div class="wrap">
+<div class="pick" id="pickView">
+  <div class="lh"><h2 id="pickTitle"></h2><p id="pickSub"></p><button class="btn hidden" id="btnBack">入力中の報告書に戻る</button></div>
+  <details class="rule hidden" id="ruleInhale"><summary>吸入薬指導加算（30点）の確認</summary><ul><li>6か月に1回まで（別の吸入薬が処方され、あらためて指導したときは6か月以内でも可）</li><li>医療機関からの依頼、または患者さん・ご家族の希望＋先生の了解</li><li>患者さんの同意を得て、文書と練習用吸入器で指導する</li><li>この報告書で、服薬情報等提供料は算定しない</li></ul></details>
+  <details class="rule hidden" id="ruleChozai"><summary>調剤後薬剤管理指導料の確認</summary><ul><li>この報告書で、服薬情報等提供料は算定しない</li><li>算定は次に処方箋を受け付けたとき（店舗での流れはマニュアル参照）</li></ul></details>
+  <div class="sort" id="sortRow"><button class="chip" data-sort="kind">種類ごと</button><button class="chip" data-sort="kana">あいうえお順</button></div>
+  <div class="gl" id="drugGroups"></div>
+</div>
+
+<div class="wrap hidden" id="editView">
   <div class="form">
+    <div id="ruleSlot"></div>
+    <div class="det" id="formBody">
+      <div class="dh"><div><h2 id="dhName"></h2><p id="dhKind"></p></div><button class="btn" id="btnChange">薬を選び直す</button></div>
 
-    <div class="rule hidden" id="ruleInhale">
-      <b>吸入薬指導加算（30点）の確認</b>
-      <ul>
-        <li>6か月に1回まで（別の吸入薬が処方され、あらためて指導したときは6か月以内でも可）</li>
-        <li>医療機関からの依頼、または患者さん・ご家族の希望＋先生の了解</li>
-        <li>患者さんの同意を得て、文書と練習用吸入器で指導する</li>
-        <li>この報告書で、服薬情報等提供料は算定しない</li>
-      </ul>
-    </div>
-    <div class="rule hidden" id="ruleChozai">
-      <b>調剤後薬剤管理指導料の確認</b>
-      <ul>
-        <li>この報告書で、服薬情報等提供料は算定しない</li>
-        <li>算定は次に処方箋を受け付けたとき（店舗での流れはマニュアル参照）</li>
-      </ul>
-    </div>
+      <div class="steps" id="steps" role="group" aria-label="手順"><button data-phase="talk" id="stepTalk">1 話しながら聞く</button><button data-phase="finish">2 仕上げて印刷</button></div>
 
-    <div class="card">
-      <h2 id="pickTitle">1. 薬品名を選ぶ</h2>
-      <input type="text" id="drugSearch" list="drugList" placeholder="2〜3文字入力して探す" autocomplete="off">
-      <datalist id="drugList"></datalist>
-      <div id="drugGroups"></div>
-      <div class="group" id="hfGroup"><div class="gname">心不全</div><div class="chips"><button class="chip" id="hfBtn">心不全の報告書</button></div></div>
-    </div>
+      <section class="sec fin" id="secPt"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>患者さん・処方</h3>
+        <div class="fg">
+          <div class="fd"><label for="patient">患者名<span class="req">必須</span></label><input type="text" id="patient" placeholder="例：山田　太郎"></div>
+          <div class="fd"><label for="karte">カルテID</label><input type="text" id="karte" placeholder="病院のカルテID（なければ空欄）"></div>
+          <div class="fd dobf" role="group" aria-labelledby="dobLb"><span class="lb" id="dobLb">生年月日<span class="req">必須</span><span id="dobAge"></span></span><div class="dob"><select id="dobE" aria-label="元号"><option>大正</option><option>昭和</option><option>平成</option><option>令和</option></select><select id="dobY" aria-label="年"></select><select id="dobM" aria-label="月"></select><select id="dobD" aria-label="日"></select></div><input type="hidden" id="dob"></div>
+          <div class="fd"><label for="kofuDate">処方箋交付日<span class="req">必須</span></label><input type="date" id="kofuDate"></div>
+          <div class="fd"><label for="hospital">医療機関<span class="req">必須</span></label><input type="text" id="hospital" placeholder="宛先の医療機関名"></div>
+          <div class="fd"><label for="doctor">担当医<span class="req">必須</span></label><div class="inline"><select id="doctor"></select><input type="text" id="doctorFree" class="hidden" placeholder="医師名を入力" aria-label="医師名を入力"></div></div>
+          <div class="fd"><label for="pharmacist">担当薬剤師<span class="req">必須</span></label><div class="inline"><select id="pharmacist"></select><input type="text" id="pharmacistFree" class="hidden" placeholder="薬剤師名を入力" aria-label="薬剤師名を入力"></div></div>
+          <div class="fd"><label for="reportDate">報告日<span class="req">必須</span></label><input type="date" id="reportDate"></div>
+        </div>
+      </section>
 
-    <div id="formBody" class="hidden" style="display:flex;flex-direction:column;gap:14px">
-      <div class="card">
-        <h2>2. 患者さん・処方</h2>
-        <div class="row"><label>患者名</label><input type="text" id="patient" placeholder="例：山田　太郎"></div>
-        <div class="row"><label>カルテID</label><input type="text" id="karte" placeholder="病院のカルテID（なければ空欄）"></div>
-        <div class="row"><label>生年月日</label><input type="date" id="dob"></div>
-        <div class="row"><label>処方箋交付日</label><input type="date" id="kofuDate"></div>
-        <div class="row"><label>医療機関</label><input type="text" id="hospital" placeholder="宛先の医療機関名"></div>
-        <div class="row"><label>担当医</label>
-          <div class="inline"><select id="doctor"></select><input type="text" id="doctorFree" class="hidden" placeholder="医師名を入力"></div></div>
-        <div class="row"><label>担当薬剤師</label>
-          <div class="inline"><select id="pharmacist"></select><input type="text" id="pharmacistFree" class="hidden" placeholder="薬剤師名を入力"></div></div>
-        <div class="row"><label>報告日</label><input type="date" id="reportDate"></div>
-      </div>
-
-      <div class="card" id="drugCard">
-        <h2 id="drugCardTitle">3. 対象薬剤</h2>
+      <section class="sec fin" id="drugCard"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.950 4.950 0 1 0-7-7l-10 10a4.950 4.950 0 1 0 7 7"/><path d="m8.500 8.500 7 7"/></svg><span id="drugCardTitle">対象薬剤</span><span class="req">必須</span></h3>
         <div class="chips" id="drugChips"></div>
         <p class="hint" id="soloHint"></p>
         <div id="kubunChozai">
-          <div class="row" style="margin-top:12px"><label>処方区分</label><div class="seg" id="kubunSeg"></div></div>
-          <div class="row hidden" id="prevDrugRow"><label>前回処方薬剤</label><input type="text" id="prevDrug"></div>
+          <div class="fd sp"><span class="lb"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>処方区分<span class="req">必須</span></span><div class="seg" id="kubunSeg"></div></div>
+          <div class="fd sp hidden" id="prevDrugRow"><label for="prevDrug">前回処方薬剤</label><input type="text" id="prevDrug"></div>
         </div>
         <div id="kubunInhale" class="hidden">
-          <div class="row" style="margin-top:12px"><label>指導のきっかけ</label><div class="seg" id="kikkakeSeg"></div></div>
-          <div class="row"><label>指導の種類</label><div class="seg" id="shuruiSeg"></div></div>
+          <div class="fd sp"><span class="lb"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>指導のきっかけ<span class="req">必須</span></span><div class="seg" id="kikkakeSeg"></div></div>
+          <div class="fd sp"><span class="lb"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.800 19.600A2 2 0 1 0 14 16H2"/><path d="M17.500 8a2.500 2.500 0 1 1 2 4H2"/><path d="M9.800 4.400A2 2 0 1 1 11 8H2"/></svg>指導の種類<span class="req">必須</span></span><div class="seg" id="shuruiSeg"></div></div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h2>4. 確認項目</h2>
-        <button class="btn allok" id="btnAllOk">すべて問題なし</button>
-        <div class="items" id="items"></div>
+      <section class="sec talkonly" id="secItems"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8M13 12h8M13 19h8"/><path d="m3 17 2 2 4-4M3 7l2 2 4-4"/></svg>確認項目<span class="req">必須</span><button class="btn" id="btnAllOk">すべて問題なし</button></h3>
+        <div class="qs" id="items"></div>
         <p class="hint">「〜のみ記入」の項目は、当てはまらなければ空欄のままで大丈夫です。</p>
-      </div>
+        <div id="allBox"></div>
+        <div class="nowt" id="nowText" aria-live="polite"></div>
+      </section>
 
-      <div class="card">
-        <h2>5. 評価</h2>
+      <section class="sec fin" id="secEval"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>評価<span class="req">必須</span></h3>
         <div class="chips" id="evalChips"></div>
-        <input type="text" id="evalOther" class="hidden" placeholder="その他の内容" style="margin-top:8px">
-      </div>
+        <input type="text" id="evalOther" class="hidden" placeholder="その他の内容" aria-label="評価：その他の内容" style="margin-top:8px">
+      </section>
 
-      <div class="card opt-simple">
-        <h2>6. 特記事項</h2>
-        <div class="cands" id="candSimple"></div>
-        <textarea id="note" placeholder="気になった点、説明した内容など"></textarea>
-      </div>
-      <div class="card opt-detail">
-        <h2>6. 詳細</h2>
-        <div class="cands" id="candDetail"></div>
-        <div class="row"><label>状況</label><textarea id="situation" placeholder="患者さんのお話・気になった点"></textarea></div>
-        <div class="row"><label>薬剤師の対応</label><textarea id="action" placeholder="説明・指導した内容"></textarea></div>
-        <div class="row"><label>医師へのご提案</label><textarea id="proposalText" placeholder="候補から選ぶか、書いてください（なくても可）" style="min-height:44px"></textarea></div>
-        <div class="row"><label></label><div class="chips" id="proposalChips"></div></div>
-        <div class="row hidden" id="proposalOtherRow"><label></label><input type="text" id="proposalOther" placeholder="その他の内容"></div>
-      </div>
-      <div class="card">
-        <div class="row"><label>次回受診日</label><input type="date" id="nextDate"></div>
-      </div>
+      <section class="sec fin opt-simple"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h6"/></svg>特記事項</h3>
+        <textarea id="note" placeholder="気になった点、説明した内容など" aria-label="特記事項"></textarea>
+      </section>
+      <section class="sec fin opt-detail" id="secDetail"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h6"/></svg>詳細</h3>
+        <div class="fd"><label for="situation"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>状況</label><textarea id="situation" placeholder="患者さんのお話・気になった点"></textarea></div>
+        <div class="fd sp"><label for="action"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>薬剤師の対応</label><textarea id="action" placeholder="説明・指導した内容"></textarea></div>
+        <div class="fd sp"><label for="proposalText"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>医師へのご提案</label><textarea id="proposalText" placeholder="候補から選ぶか、書いてください（なくても可）" style="min-height:64px"></textarea></div>
+        <div class="chips" id="proposalChips" style="margin-top:8px"></div>
+        <div class="hidden" id="proposalOtherRow" style="margin-top:8px"><input type="text" id="proposalOther" placeholder="その他の内容" aria-label="ご提案：その他の内容"></div>
+      </section>
+      <section class="sec fin"><h3><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/></svg>次回受診日</h3>
+        <input type="date" id="nextDate" aria-label="次回受診日" style="max-width:260px">
+      </section>
+      <div class="next-go talkonly hidden" id="nextGo"><p id="talkCount"></p><button class="btn primary" id="btnFinish">仕上げへ進む</button></div>
     </div>
   </div>
 
@@ -265,6 +416,7 @@ textarea{min-height:64px;resize:vertical}
     <div class="scale" id="scale"><div class="sheet" id="sheet"></div></div>
   </div>
 </div>
+<div class="mbar" id="mbar"><button class="btn" id="btnToPreview">報告書を見る</button><button class="btn primary" id="btnPrintM"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>印刷</button></div>
 </div>
 
 <div id="fukuPanel" class="hidden"><iframe id="fukuFrame" title="服薬情報等提供書" loading="lazy"></iframe></div>
@@ -273,18 +425,18 @@ textarea{min-height:64px;resize:vertical}
   <div class="card">
     <h2>設定（このパソコンのブラウザにだけ保存されます）</h2>
     <p class="hint" style="margin-top:0">ここに入れた名前は、このページ（インターネット上）には載りません。外にも送られません。別のパソコンで使うときは、下の「ファイルに保存」で作ったファイルを読み込むと、同じ設定になります。</p>
-    <div class="sec">報告書の右上に印刷する薬局の情報</div>
+    <div class="ss">報告書の右上に印刷する薬局の情報</div>
     <div class="row"><label>薬局名</label><input type="text" id="cfPharmacy"></div>
     <div class="row"><label>住所</label><input type="text" id="cfAddress"></div>
     <div class="row"><label>TEL</label><input type="text" id="cfTel"></div>
     <div class="row"><label>FAX</label><input type="text" id="cfFax"></div>
-    <div class="sec">宛先</div>
+    <div class="ss">宛先</div>
     <div class="row"><label>医療機関名<br><small>（最初から入る宛先）</small></label><input type="text" id="cfHospital"></div>
     <div class="row"><label>医師名<br><small>（1行に1人）</small></label><textarea id="cfDoctors"></textarea></div>
     <div class="row"><label>薬剤師名<br><small>（1行に1人）</small></label><textarea id="cfPharmacists"></textarea></div>
-    <div class="sec">報告書の形</div>
+    <div class="ss">報告書の形</div>
     <div class="switch"><span>詳細版の欄を使う<br><small style="color:var(--sub)">状況／薬剤師の対応／医師へのご提案</small></span><input type="checkbox" id="setDetail"></div>
-    <div class="sec">別のパソコンへ移す</div>
+    <div class="ss">別のパソコンへ移す</div>
     <div class="inline">
       <button class="btn" id="btnExport">ファイルに保存</button>
       <button class="btn" id="btnImport">ファイルから読み込む</button>
@@ -296,7 +448,7 @@ textarea{min-height:64px;resize:vertical}
 </div>
 
 <script>
-const DATA = { chozai: { reports: {"①糖尿病報告書_BG系": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "① ビグアナイド系（BG）", "drugs": ["イニシンク配合錠", "メトホルミン", "メホビル配合錠"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "消化器症状が起きていない", "適度な水分摂取をしている", "過度のアルコールを摂取していない", "低血糖が起きていない（SU剤・インスリン併用時のみ記入）", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 7, "detailLines": 2, "situationMM": 27, "actionMM": 41}, "②糖尿病報告書_チアゾリジン系": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "② チアゾリジン系", "drugs": ["ピオグリタゾン", "リオベル配合錠"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "浮腫・急激な体重増加・息切れがない", "血尿・頻尿・排尿痛がない", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 9, "detailLines": 3, "situationMM": 34, "actionMM": 50}, "③糖尿病報告書_SGLT2": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "③ SGLT2阻害薬", "drugs": ["カナグル", "カナリア配合錠", "ジャディアンス", "スーグラ", "スージャヌ配合錠", "ダパグリフロジン", "デベルザ", "トラディアンス配合錠", "フォシーガ", "ルセフィ"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "皮膚症状、尿路・性器感染症が起きていない", "適度な水分摂取をしている", "極端な糖質制限をしていない。清涼飲料水、アルコールの多飲をしていない", "低血糖が起きていない（SU剤・インスリン併用時のみ記入）", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 5, "detailLines": 2, "situationMM": 20, "actionMM": 31}, "④糖尿病報告書_リベルサス": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "④ リベルサス", "drugs": ["リベルサス"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["起床時の空腹時に、コップ半分（約120mL）以下の水で服用し、服用後30分は飲食・他の薬を避けている", "消化器症状（吐き気・下痢）、吐き気を伴う激しい腹痛が起きていない", "低血糖が起きていない（SU剤・インスリン併用時のみ記入）", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 9, "detailLines": 3, "situationMM": 31, "actionMM": 47}, "⑤糖尿病報告書_メタクト配合錠": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "⑤ メタクト配合錠（BG＋チアゾリジン系）", "drugs": ["メタクト配合錠"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "消化器症状が起きていない", "浮腫・急激な体重増加・息切れがない", "血尿・頻尿・排尿痛がない", "適度な水分摂取をしている", "過度のアルコールを摂取していない", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 6, "detailLines": 2, "situationMM": 24, "actionMM": 35}, "⑥糖尿病報告書_ツイミーグ": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "⑥ ツイミーグ", "drugs": ["ツイミーグ"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "消化器症状（吐き気・下痢・便秘）が起きていない（特にメトホルミン併用時）", "低血糖が起きていない（SU剤・グリニド薬・インスリン併用時のみ記入）", "過度のアルコールを摂取していない", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 8, "detailLines": 3, "situationMM": 28, "actionMM": 42}, "心不全報告書": {"title": "慢性心不全患者の調剤後経過確認に関する情報提供書", "evaluation": [["問題なく継続中", "受診勧奨した"], ["予約日より早めの受診を促した", "その他（　　　　　　　　　　　　　　）"]], "noteLines": 3, "infoPad": 40, "detailLines": 1, "hfItems": [{"q": "服薬アドヒアランス", "ok": "良好", "ng": "問題あり", "notes": ["→飲めていない理由を確認", "用法の簡便化、不要な薬はないか、一包化、協力者はいないか検討"]}, {"q": "毎日の体重測定", "ok": "できている", "ng": "できていない", "notes": ["→毎日測定を行うよう説明"]}, {"q": "急激な体重増加（数日で2kg増加）", "ok": "なし", "ng": "あり", "notes": ["→早めの受診を勧める"]}, {"q": "毎日の浮腫の確認", "ok": "できている", "ng": "できていない", "notes": ["→毎日確認を行うよう説明"]}, {"q": "浮腫の悪化", "ok": "なし", "ng": "あり", "notes": ["→早めの受診を勧める"]}, {"q": "少しの労作での息切れ／食欲低下／疲れやすい、だるい", "ok": "なし", "ng": "あり（いずれか）", "notes": ["→早めの受診を勧める"]}, {"q": "塩分過多になっていないか", "ok": "なし", "ng": "あり", "notes": ["→基本は塩分6g未満目標", "患者の状況を踏まえて、減塩製品の使用や薄味にするなど、できる工夫を説明。栄養不足にも注意"]}, {"q": "水分過多になっていないか", "ok": "なし", "ng": "あり", "notes": ["→水分制限の有無を確認", "水分制限がある場合は、遵守するよう説明", "水分制限がない場合は、1000〜1500mL/日程度になるよう説明", "トルバプタン服用時は口渇にならないように注意", "体重や浮腫の状況を確認の上、過度に制限しすぎないようにも注意"]}, {"q": "薬による副作用の疑いがある症状が起きていないか", "ok": "なし", "ng": "起きている", "notes": ["（詳細は下の欄に記載）"]}, {"q": "受診する目安の理解", "ok": "できている", "ng": "できていない", "notes": ["→本人が理解できない場合は、家族や協力者へ理解を求める"]}], "situationMM": 15, "actionMM": 23}}, cands: {"allok": {"s": ["飲み忘れなく服用できています", "副作用の訴えはありません", "体調に大きな変化はありません"], "a": ["服薬状況と体調に問題がないことを確認しました", "今の飲み方のまま続けてよいことを伝えました", "体調が変わったときは早めに相談するよう伝えました"], "p": []}, "items": {"指示通りの用法・用量で服用している": [{"s": ["飲み忘れが週に数回あります", "自己判断で量を減らしています", "食事を抜いた日は飲んでいません"], "a": ["飲み忘れ対策（お薬カレンダーなど）を提案しました", "自己判断で量を変えないよう説明しました"], "p": ["服用回数・タイミングのご検討をお願いします", "一包化のご検討をお願いします"]}], "消化器症状が起きていない": [{"s": ["下痢が続いています", "吐き気・食欲低下があります", "胃のむかつきがあります"], "a": ["症状が続く、または強いときは早めに受診するよう説明しました", "だるさ・筋肉痛・息苦しさを伴うときはすぐ受診するよう説明しました"], "p": ["消化器症状のご確認をお願いします", "用量のご検討をお願いします"]}], "適度な水分摂取をしている": [{"s": ["水分をあまりとっていません", "喉の渇きを感じにくいです", "トイレが近いので水分を控えています"], "a": ["こまめな水分補給を説明しました", "脱水の症状（めまい・口の渇き・尿が減る）を説明しました", "下痢・嘔吐で水分がとれないときは服用を中止し受診するよう説明しました"], "p": ["次回受診時に脱水の兆候のご確認をお願いします"]}], "過度のアルコールを摂取していない": [{"s": ["毎日飲酒しています", "一度に多く飲むことがあります"], "a": ["飲酒量を控えるよう説明しました", "飲酒で低血糖が起こりやすくなることを説明しました"], "p": ["飲酒状況のご確認をお願いします"]}, {"s": [], "a": ["乳酸アシドーシスの症状（だるさ・筋肉痛・吐き気・息苦しさ）を説明しました"], "p": [], "only": ["①", "⑤"]}], "低血糖が起きていない": [{"s": ["空腹時にふらつき・冷や汗がありました", "食事を抜いた日に手のふるえがありました"], "a": ["低血糖時はブドウ糖をとるよう説明しました", "ブドウ糖を持ち歩くよう説明しました", "車の運転時の注意を説明しました"], "p": ["併用薬の用量のご検討をお願いします", "低血糖の状況のご確認をお願いします"]}], "浮腫・急激な体重増加・息切れがない": [{"s": ["足のむくみがあります", "1週間で体重が2kg以上増えました", "階段で息切れします"], "a": ["毎日体重を測るよう説明しました", "むくみ・息切れが続くときは早めに受診するよう説明しました", "塩分を控えるよう説明しました"], "p": ["浮腫・心不全の兆候のご確認をお願いします", "用量のご検討をお願いします"]}], "血尿・頻尿・排尿痛がない": [{"s": ["尿に血が混じることがありました", "トイレが近いです", "排尿時に痛みがあります"], "a": ["早めに受診するよう説明しました"], "p": ["尿検査のご検討をお願いします"]}], "シックデイ時の対処法を理解している": [{"s": ["体調不良時の対応を知りませんでした", "体調が悪い日も普段通り服用していました"], "a": ["食事がとれないときは服用を中止し、早めに受診するよう説明しました", "シックデイの対応を書いた紙を渡しました"], "p": ["シックデイ時の対応についてご指示をお願いします"]}, {"s": ["吐き気・腹痛・強いだるさがありました"], "a": ["吐き気・腹痛・強いだるさがあるときは服用を中止し、すぐ受診するよう説明しました"], "p": ["ケトアシドーシスの可能性についてご確認をお願いします"], "only": ["③"]}], "皮膚症状、尿路・性器感染症が起きていない": [{"s": ["発疹・かゆみがあります", "排尿時の痛み・残尿感があります", "陰部のかゆみ・おりものの変化があります"], "a": ["陰部を清潔に保つよう説明しました", "症状が続くときは受診するよう説明しました"], "p": ["感染症のご確認をお願いします"]}], "極端な糖質制限をしていない。清涼飲料水、アルコールの多飲をしていない": [{"s": ["主食を極端に減らしています", "清涼飲料水をよく飲みます", "飲酒量が多いです"], "a": ["極端な糖質制限はケトアシドーシスの危険があることを説明しました", "清涼飲料水を水やお茶に替えるよう説明しました"], "p": ["食事状況のご確認をお願いします"]}], "起床時の空腹時に、コップ半分（約120mL）以下の水で服用し、服用後30分は飲食・他の薬を避けている": [{"s": ["朝食後に飲んでいます", "多めの水で飲んでいます", "飲んですぐに朝食をとっています"], "a": ["起床時の空腹時に約120mL以下の水で飲み、30分あけてから飲食するよう説明しました"], "p": ["飲み方を再指導しました。効果のご確認をお願いします"]}], "消化器症状（吐き気・下痢）、吐き気を伴う激しい腹痛が起きていない": [{"s": ["吐き気・食欲低下があります", "下痢・便秘があります", "吐き気を伴う激しい腹痛がありました"], "a": ["飲み始めや増量時は特に消化器症状に注意するよう説明しました", "激しい腹痛が続くときは服用を中止し、すぐ受診するよう説明しました"], "p": ["消化器症状のご確認をお願いします", "急性膵炎の可能性についてご確認をお願いします"]}], "消化器症状（吐き気・下痢・便秘）が起きていない（特にメトホルミン併用時）": [{"s": ["吐き気・下痢・便秘があります", "メトホルミンと一緒に飲み始めてからお腹の調子が悪いです"], "a": ["症状が続くときは受診するよう説明しました"], "p": ["消化器症状のご確認をお願いします", "併用薬のご検討をお願いします"]}], "服薬アドヒアランス": [{"s": ["飲み忘れがあります", "外出する日は利尿薬を飲まないことがあります"], "a": ["一包化・お薬カレンダーを提案しました", "飲み忘れたときの対応を説明しました"], "p": ["用法の簡便化のご検討をお願いします"]}], "毎日の体重測定": [{"s": ["体重計がありません", "測る習慣がありません"], "a": ["毎朝同じ条件（起床後・排尿後）で測るよう説明しました"], "p": []}], "急激な体重増加（数日で2kg増加）": [{"s": ["数日で2kg以上増えました"], "a": ["早めの受診を勧めました"], "p": ["早めの受診をお勧めしました。心不全悪化のご確認をお願いします"]}], "毎日の浮腫の確認": [{"s": ["むくみを確認していません"], "a": ["すねを指で押してむくみを毎日確認するよう説明しました"], "p": []}], "浮腫の悪化": [{"s": ["足のむくみが強くなりました", "靴がきつくなりました"], "a": ["早めの受診を勧めました"], "p": ["浮腫の悪化についてご確認をお願いします"]}], "少しの労作での息切れ／食欲低下／疲れやすい、だるい": [{"s": ["少し動くと息切れします", "食欲がありません", "だるさが続いています"], "a": ["早めの受診を勧めました"], "p": ["早めの受診をお勧めしました。ご確認をお願いします"]}], "塩分過多になっていないか": [{"s": ["漬物・汁物をよくとります", "外食・お惣菜が多いです"], "a": ["塩分6g未満を目標にすることを説明しました", "減塩製品や薄味の工夫を説明しました"], "p": ["栄養指導のご検討をお願いします"]}], "水分過多になっていないか": [{"s": ["1日の水分量がわかりません", "水分制限を守れていません"], "a": ["指示された水分量を守るよう説明しました", "コップの数で水分量を数える方法を説明しました"], "p": ["水分制限量のご確認をお願いします"]}], "薬による副作用の疑いがある症状が起きていないか": [{"s": ["ふらつき・めまいがあります", "尿の量が極端に増えたり減ったりしました"], "a": ["受診時に医師へ伝えるよう説明しました"], "p": ["副作用の可能性についてご確認をお願いします"]}], "受診する目安の理解": [{"s": ["受診の目安を知りませんでした"], "a": ["受診の目安（体重増加・むくみ・息切れ）を説明しました", "ご家族にも説明しました"], "p": []}]}, "allokByReport": {"①": ["造影剤を使う検査のときは、事前に本剤を飲んでいることを伝えるよう説明しました"], "②": ["体重を定期的に測るよう伝えました（むくみの早期発見のため）"], "③": ["手術の予定があるときは、事前に医師に伝えるよう説明しました", "陰部を清潔に保つよう伝えました"], "④": ["服用の直前にシートから取り出すよう説明しました（湿気・光に弱いため）", "割ったり砕いたりせずに飲むよう説明しました"], "⑤": ["造影剤を使う検査のときは、事前に本剤を飲んでいることを伝えるよう説明しました", "体重を定期的に測るよう伝えました（むくみの早期発見のため）"], "⑥": []}, "other": {"s": ["他の医療機関で新しく薬が出ていました", "市販薬・サプリメントを使っていました", "残薬があります", "食事量が減っています"], "a": ["飲み合わせに問題がないことを確認しました", "残薬の数を確認し、飲み方を一緒に整理しました", "食事量が減ったときの飲み方は医師に相談するよう伝えました"], "p": ["残薬があるため、日数調整をご検討ください", "ご確認をお願いします"]}, "otherByReport": {"①": {"s": ["造影剤を使う検査の予定があります"], "a": ["検査の前に、本剤を飲んでいることを医師・検査担当者に伝えるよう説明しました"], "p": ["造影剤検査の予定があるため、休薬についてご確認をお願いします"]}, "⑤": {"s": ["造影剤を使う検査の予定があります"], "a": ["検査の前に、本剤を飲んでいることを医師・検査担当者に伝えるよう説明しました"], "p": ["造影剤検査の予定があるため、休薬についてご確認をお願いします"]}, "③": {"s": ["手術の予定があります"], "a": ["手術の前に、本剤を飲んでいることを医師に伝えるよう説明しました"], "p": ["手術の予定があるため、休薬についてご確認をお願いします"]}, "④": {"s": ["シートから出して飲む前に置いていました"], "a": ["服用の直前にシートから取り出すよう説明しました"], "p": []}}} }, inhale: {"reports": {"pMDI": {"title": "吸入指導に関する情報提供書", "subtitle": "エアゾール（加圧式定量噴霧吸入器）", "drugs": ["アドエア125エアゾール", "オルベスコ200μgインヘラー", "ビレーズトリエアロスフィア", "フルティフォーム125エアゾール", "メプチンエアー10μg"], "ics": ["アドエア125エアゾール", "オルベスコ200μgインヘラー", "ビレーズトリエアロスフィア", "フルティフォーム125エアゾール"], "items": ["指示通りの回数で吸入している（吸い忘れがない）", "吸入前の準備ができている（振る薬は振る・初回の空噴霧）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（吸入ステロイドを含む薬のみ記入）", "残りの回数を確認できる（カウンターがない薬は使用開始日を記録）", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 17, "actionMM": 24}, "ellipta": {"title": "吸入指導に関する情報提供書", "subtitle": "エリプタ", "drugs": ["アノーロエリプタ", "エンクラッセエリプタ", "テリルジー100エリプタ", "テリルジー200エリプタ", "レルベア100エリプタ", "レルベア200エリプタ"], "ics": ["テリルジー100エリプタ", "テリルジー200エリプタ", "レルベア100エリプタ", "レルベア200エリプタ"], "items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（吸入ステロイドを含む薬のみ記入）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 20, "actionMM": 28}, "turbu": {"title": "吸入指導に関する情報提供書", "subtitle": "タービュヘイラー・回転グリップ式", "drugs": ["シムビコートタービュヘイラー", "パルミコート100μgタービュヘイラー", "ブデホル吸入粉末剤「JG」"], "ics": ["シムビコートタービュヘイラー", "パルミコート100μgタービュヘイラー", "ブデホル吸入粉末剤「JG」"], "items": ["指示通りの回数で吸入している（吸い忘れがない）", "吸入器を立てたまま、グリップを回して「カチッ」と薬をセットできている", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 19, "actionMM": 27}, "capsule": {"title": "吸入指導に関する情報提供書", "subtitle": "カプセル式（ブリーズヘラー・ハンディヘラー）", "drugs": ["ウルティブロ吸入用カプセル", "オンブレス吸入用カプセル150μg", "スピリーバ吸入用カプセル18μg"], "ics": [], "items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前に取り出してセットしている", "穴をあけるボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "吸入後、カプセルに粉が残っていない（残っていればもう一度吸う）", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 22, "actionMM": 31}, "respimat": {"title": "吸入指導に関する情報提供書", "subtitle": "レスピマット", "drugs": ["スピオルトレスピマット", "スピリーバ2.5μgレスピマット"], "ics": [], "items": ["指示通りの回数で吸入している（1回2吸入・1日1回）", "カートリッジの装着と、使い始めの準備（空噴霧）ができている", "透明ケースを「カチッ」まで回してから吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "ボタンを押すのと同時に、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "残りの回数（残量表示）を確認できる", "噴霧が眼に入らないよう注意している（眼の痛み・かすみがない）", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 20, "actionMM": 27}, "swing": {"title": "吸入指導に関する情報提供書", "subtitle": "スイングヘラー", "drugs": ["メプチンスイングヘラー10μg"], "ics": [], "items": ["指示通りに使えている（発作時など、医師の指示の回数・間隔を守っている）", "水平に持ち、ボタンを「カチッ」まで押して離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている", "吸った後、数秒息を止めている", "残りの回数（カウンター）を確認できる", "使った後はキャップを閉めて保管している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 22, "actionMM": 33}, "inavir": {"title": "吸入指導に関する情報提供書", "subtitle": "インフルエンザの吸入薬（薬局で吸入）", "lead": "下記の吸入薬について、文書及び練習用吸入器等を用いて説明し、薬剤師の立ち会いのもと薬局で吸入していただきましたので、ご報告いたします。", "drugs": ["イナビル吸入粉末剤20mg"], "ics": [], "inavir": true, "items": ["処方された容器をすべて吸入した（10歳以上は2容器）", "空の容器で練習してから吸入した", "座るなど、くつろいだ姿勢で吸入した", "吸入口に息を吹きかけずに吸えた", "強く吸いすぎず、息を長く止めすぎずに吸えた", "乳製品でアレルギーが出たことがないと確認した", "吸入後、気分不良・ふらつき・冷汗がない", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 18, "actionMM": 28}}, "evaluation": [["正しく吸入できている", "指導により改善した"], ["引き続き指導が必要（次回も確認します）", "その他（　　　　　　　　　　　　　　　　　　）"]], "evaluationInavir": [["正しく吸入できた", "指導により吸入できた"], ["吸入が不十分だった可能性がある", "その他（　　　　　　　　　　　　　　　　　　）"]], "proposals": ["特になし", "吸入器の種類の変更のご検討をお願いします", "スペーサーの使用のご検討をお願いします"], "kikkake": ["医療機関からのご依頼", "患者さん・ご家族の希望（先生のご了解済み）"], "shurui": ["初めての吸入薬", "吸入薬の変更", "使用中の確認"], "candidates": {"allok": {"s": ["手順どおりに吸入できていました", "吸い忘れはありません", "副作用の訴えはありません"], "a": ["吸入手技に問題がないことを確認しました", "今の吸い方のまま続けてよいことを伝えました", "わからないことがあれば、いつでも相談するよう伝えました"], "p": []}, "items": {"指示通りの回数": {"s": ["吸い忘れが週に数回あります", "症状がよいときは吸っていません", "自己判断で回数を減らしています", "発作時の追加吸入（頓用）の回数が多くなっています", "決められた回数より多く吸っていました", "レスピマットを1回1吸入しかしていませんでした"], "a": ["症状がなくても毎日続ける必要があることを説明しました", "吸う時間を決める（歯みがきの前など）よう提案しました", "決められた回数を超えないよう説明しました", "レスピマットは2吸入で1回分になることを説明しました"], "p": ["吸入回数・時間のご検討をお願いします", "発作時の追加吸入（頓用）の回数が増えているため、ご確認をお願いします"]}, "吸入前の準備": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "息を十分に吐いている": {"s": ["吸う前に息を吐いていませんでした", "吸入口に向かって息を吐いていました"], "a": ["吸入口から顔をそらして息を吐くよう説明しました", "練習用吸入器で一緒に練習しました"], "p": []}, "押すのと吸う": {"s": ["押すのと吸うタイミングが合っていませんでした", "速く吸いすぎていました"], "a": ["押すのと同時にゆっくり深く吸うよう練習しました", "スペーサーの使用を提案しました"], "p": ["スペーサーの使用のご検討をお願いします"]}, "強く深く": {"s": ["吸う力が弱く、音がしませんでした", "浅く吸っていました"], "a": ["強く深く吸うよう練習しました", "練習用の笛（トレーナー）で吸う力を確認しました"], "p": ["吸う力が弱いため、吸入器の種類の変更のご検討をお願いします"]}, "息を止めている": {"s": ["吸った後すぐに息を吐いていました"], "a": ["吸った後、苦しくない範囲で数秒息を止めるよう説明しました"], "p": []}, "うがい": {"s": ["吸入後にうがいをしていません"], "a": ["吸入後はうがいをするよう説明しました（できないときは水を飲む・口をすすぐ）", "食事の前に吸入するとよいことを伝えました"], "p": []}, "カウンター": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["カウンター（残量表示）の見方を説明しました"], "p": []}, "スペーサー": {"s": ["スペーサーの使い方が正しくありませんでした"], "a": ["スペーサーの使い方を一緒に確認しました"], "p": []}, "カバー": {"s": ["カバーを開けたまま吸わずに閉じていました", "カバーを開ける前に振っていました"], "a": ["カバーを開けたらすぐに吸うよう説明しました（開け閉めだけで1回分が使われるため）"], "p": []}, "通気口": {"s": ["通気口を指でふさいでいました"], "a": ["持ち方を一緒に確認しました"], "p": []}, "カプセルを飲まずに": {"s": ["カプセルを飲んでいました"], "a": ["カプセルは飲まずに吸入器にセットするよう説明しました"], "p": []}, "穴をあける": {"s": ["穴をあけるボタンを押していませんでした", "ボタンを押したままにしていました"], "a": ["練習用吸入器で穴をあける操作を確認しました"], "p": []}, "粉が残っていない": {"s": ["カプセルに粉が残っていました", "カプセルの中身が少なく、空だと思っていました"], "a": ["粉が残っているときはもう一度吸うよう説明しました", "カプセルの中身はもともと少量であることを説明しました"], "p": []}, "カートリッジ": {"s": ["カートリッジの装着が不十分でした", "使い始めの空噴霧をしていませんでした"], "a": ["カートリッジの装着と使い始めの準備を一緒に行いました"], "p": []}, "透明ケース": {"s": ["透明ケースを回さずにボタンを押していました"], "a": ["透明ケースを「カチッ」まで回してから吸うよう練習しました"], "p": []}, "ボタンを押すのと同時に": {"s": ["ボタンを押すのと吸うタイミングが合っていませんでした"], "a": ["ボタンを押すのと同時にゆっくり深く吸うよう練習しました"], "p": []}, "薬をセット": {"s": ["薬のセットができていませんでした"], "a": ["練習用吸入器でセットの手順を確認しました"], "p": []}, "指示通りに使えている": {"s": ["使う回数が多くなっています", "発作時以外にも使っています"], "a": ["決められた回数・間隔を守るよう説明しました", "使う回数が増えるときは受診するよう伝えました"], "p": ["発作治療薬の使用回数が増えているため、ご確認をお願いします"]}, "容器の数": {"s": ["一部の容器（または片側）を吸入できませんでした"], "a": ["残りも吸入できるよう一緒に確認しました"], "p": ["吸入が不十分だった可能性があるため、ご確認をお願いします"]}, "残量表示": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["残量表示の見方を説明しました"], "p": []}, "空の容器": {"s": ["練習せずに吸入しました"], "a": ["空の容器で吸い方を練習してから吸入しました"], "p": []}, "アルミ包装": {"s": ["事前にアルミ包装を開けていました"], "a": ["吸入の直前に開けるよう説明しました"], "p": []}, "くつろいだ姿勢": {"s": ["立ったまま吸入しようとしていました"], "a": ["座って、くつろいだ姿勢で吸入してもらいました"], "p": []}, "強く吸いすぎず": {"s": ["強く吸いすぎていました", "長く息を止めていました"], "a": ["強く吸いすぎず、息も長く止めすぎないよう説明しました"], "p": []}, "乳製品": {"s": ["乳製品でアレルギーが出たことがあります"], "a": ["吸入前に医師へ確認しました"], "p": ["乳製品アレルギーの既往があるため、ご確認をお願いします"]}, "気分不良": {"s": ["吸入後に気分不良がありました", "吸入後にふらつき・冷汗がありました"], "a": ["横になってもらい、薬局で様子をみました", "症状が続くときはすぐ受診するよう伝えました"], "p": ["受診勧奨済み"]}, "残りの回数を確認": {"s": ["残りの回数の見方がわかりませんでした", "オルベスコの使用開始日を記録していませんでした"], "a": ["カウンターの見方を説明しました", "使用開始日と終了予定日を、シール・お薬手帳・スマホのメモに記録するよう説明しました"], "p": []}, "水平に持ち": {"s": ["吸入口を上に向けてボタンを押していました", "ボタンを押したまま吸っていました"], "a": ["水平に持ってボタンを押し、離してから吸うよう練習しました"], "p": []}, "よく振って": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "空噴霧を3回": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "使用開始日": {"s": ["残りの回数の見方がわかりませんでした", "オルベスコの使用開始日を記録していませんでした"], "a": ["カウンターの見方を説明しました", "使用開始日と終了予定日を、シール・お薬手帳・スマホのメモに記録するよう説明しました"], "p": []}, "インジケーター": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["カウンター（残量表示）の見方を説明しました"], "p": []}, "残りの回数（残量表示）": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["残量表示の見方を説明しました"], "p": []}, "アクチュエーター": {"s": ["アクチュエーターを洗っていませんでした"], "a": ["週1回アクチュエーターを洗い、乾かして空噴霧を2回してから使うよう説明しました"], "p": []}, "グリップ": {"s": ["吸入器を横にしたまま回していました", "「カチッ」まで回していませんでした", "使い始めの準備（空回し）をしていませんでした"], "a": ["吸入器を立てて、「カチッ」と音がするまで回すよう練習しました", "ブデホルは使い始めに、傾けずにグリップを左→右と回して「カチン」を4回鳴らしてから使うよう説明しました"], "p": []}, "緑のボタン": {"s": ["穴をあけるボタンを押していませんでした", "ボタンを押したままにしていました"], "a": ["練習用吸入器で穴をあける操作を確認しました"], "p": []}, "2回以上に分けて": {"s": ["カプセルに粉が残っていました"], "a": ["粉が残っているときはもう一度吸うよう説明しました"], "p": []}, "吸入の直前に": {"s": ["カプセルを前もってシートから出していました", "スピリーバのシートを次のカプセルまではがしていました", "カプセルを飲んでいました"], "a": ["吸入の直前に1カプセルだけ取り出すよう説明しました（湿気で吸える量が減るため）", "はがし過ぎたカプセルは捨てるよう説明しました", "カプセルは飲まずに吸入器にセットするよう説明しました"], "p": []}, "試し噴射": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "乾いた布で拭いている": {"s": ["吸入口を拭いていませんでした", "吸入口を水で洗ったり、ボンベを濡らしたりしていました", "ボンベをアダプターから外していました"], "a": ["週1回以上、吸入口の外側と内側を乾いた布やティッシュで拭くよう説明しました", "ボンベは外さず、濡らさないよう説明しました"], "p": []}, "水洗いせず、乾いた布": {"s": ["アダプターを水で洗っていました"], "a": ["アダプターは水洗いせず、乾いた布で拭くよう説明しました（噴霧不良の原因になるため）"], "p": []}, "温水で洗っている": {"s": ["吸入口を洗っていませんでした", "本体ごと水洗いしていました"], "a": ["吸入口は時々外して温水で洗い、本体は水洗いしないよう説明しました"], "p": []}, "キャップを閉め": {"s": ["キャップを閉めずに保管していました", "吸入口を水で洗っていました"], "a": ["使った後は必ずキャップを閉めて保管するよう説明しました（湿気を防ぐため）", "吸入口は乾いた布で拭き、水洗いしないよう説明しました"], "p": []}, "眼に入らない": {"s": ["噴霧が眼に入りました", "眼の痛み・かすみ・充血があります"], "a": ["噴霧が眼に入らないよう、吸入口をしっかりくわえて吸うよう説明しました", "眼の痛み・かすみ・充血が出たらすぐ受診するよう伝えました"], "p": ["受診勧奨済み"]}}, "other": {"pMDI": {"s": ["吸入後に声がれ・口の中の違和感があります", "口の中に白い苔のようなものがあります", "キャップをせずに保管していました", "スペーサーを使っていますが、使い方が正しくありませんでした"], "a": ["吸入後のうがい（できないときは口をすすぐ）を一緒に確認しました", "食事の前に吸入するとよいことを伝えました", "症状が続くときは受診するよう伝えました", "使った後はキャップをして保管するよう説明しました", "スペーサーの使い方を一緒に確認しました"], "p": ["声がれ・口の中の症状があるため、ご確認をお願いします"]}, "ellipta": {"s": ["吸入後に声がれ・口の中の違和感があります", "口の中に白い苔のようなものがあります"], "a": ["吸入後のうがい（できないときは口をすすぐ）を一緒に確認しました", "食事の前に吸入するとよいことを伝えました", "症状が続くときは受診するよう伝えました"], "p": ["声がれ・口の中の症状があるため、ご確認をお願いします"]}, "turbu": {"s": ["吸入後に声がれ・口の中の違和感があります", "口の中に白い苔のようなものがあります"], "a": ["吸入後のうがい（できないときは口をすすぐ）を一緒に確認しました", "食事の前に吸入するとよいことを伝えました", "症状が続くときは受診するよう伝えました"], "p": ["声がれ・口の中の症状があるため、ご確認をお願いします"]}, "capsule": {"s": ["吸入直後に咳が出ます", "吸入器を長く使い続けていました"], "a": ["吸入直後の短い咳は多くはすぐおさまることを伝え、続くときは相談するよう伝えました", "吸入器は新しいものに交換する目安を説明しました"], "p": []}, "respimat": {"s": [], "a": [], "p": []}, "swing": {"s": [], "a": [], "p": []}, "inavir": {"s": [], "a": [], "p": []}}, "allokByReport": {"pMDI": ["アルミ袋は使う直前に開け、開けた後は湿気を避けるよう説明しました（ビレーズトリ）", "使った後はキャップをして保管するよう説明しました"], "ellipta": ["使った後はカバーを閉めて保管するよう説明しました"], "turbu": [], "capsule": ["カプセルの中身はもともと少量であることを説明しました", "吸入器は水洗いしないよう説明しました"], "respimat": [], "swing": []}, "allokInavir": {"s": ["説明どおりの手順で吸入できました", "吸入後の気分不良はありません"], "a": ["空の容器で手順を確認してから、一緒に吸入しました", "吸入後、しばらく薬局で様子をみました", "発熱から2日間は、異常な行動に注意するよう伝えました"], "p": []}, "askTips": {"pMDI": ["声がれ・口の中の違和感はないか", "キャップをして保管しているか", "スペーサーを使っている人は使い方"], "ellipta": ["声がれ・口の中の違和感はないか（吸入ステロイドを含む薬）"], "turbu": ["声がれ・口の中の違和感はないか"], "capsule": ["吸入直後に咳が出ないか", "吸入器を長く使い続けていないか"], "respimat": [], "swing": [], "inavir": []}}, "drugOverrides": {"アドエア125エアゾール": {"items": ["指示通りの回数で吸入している（1日2回・吸い忘れがない）", "吸入前によく振っている（使い始めは空噴霧4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "週1回以上、吸入口の外側と内側を乾いた布で拭いている", "カウンターで残りの回数を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "フルティフォーム125エアゾール": {"items": ["指示通りの回数で吸入している（1日2回・吸い忘れがない）", "吸入前によく振っている（使い始め・3日以上使わなかったときは空噴霧4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "週1回以上、吸入口の外側と内側を乾いた布で拭いている", "カウンターの色で残りを確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "オルベスコ200μgインヘラー": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "試し噴射3回は開封時・1週間以上使わなかったときだけ（振らなくてよい）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、口を閉じて5〜10秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "アダプターは水洗いせず、乾いた布で拭いている", "使用開始日を記録して、残りの回数を把握している", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "ビレーズトリエアロスフィア": {"items": ["指示通りの回数で吸入している（1回2吸入・1日2回）", "吸入前によく振っている（使い始めの空噴霧は120吸入2回・56吸入4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "週1回アクチュエーターを洗っている（洗った後は空噴霧2回）", "インジケーターで残りの回数を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "メプチンエアー10μg": {"items": ["指示通りに使えている（発作時など、回数・間隔を守っている）", "吸入前によく振っている（使い始めは空噴霧2回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入口を時々外して温水で洗っている（本体は水洗いしない）", "カウンターで残りの回数を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "アノーロエリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "エンクラッセエリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "テリルジー100エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "テリルジー200エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "レルベア100エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "レルベア200エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "ブデホル吸入粉末剤「JG」": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "傾けずにグリップを左→右に回し「カチン」とセット（初回4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "シムビコートタービュヘイラー": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "立てたままグリップを右→左に回し「カチッ」とセット（初回3回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "パルミコート100μgタービュヘイラー": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "立てたままグリップを右→左に回し「カチッ」とセット（初回2回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "オンブレス吸入用カプセル150μg": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前にシートから押し出してセットしている", "穴をあけるボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "吸入後、カプセルに粉が残っていない（残っていればもう一度吸う）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "ウルティブロ吸入用カプセル": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前にシートをはがして取り出している", "穴をあけるボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "吸入後、カプセルに粉が残っていない（残っていればもう一度吸う）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "スピリーバ吸入用カプセル18μg": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前に1カプセルだけ取り出している", "緑のボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "1カプセルを2回以上に分けて吸い、粉が残っていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "スピオルトレスピマット": {"items": ["指示通りの回数で吸入している（1回2吸入・1日1回）", "カートリッジの装着と、使い始めの準備（空噴霧）ができている", "透明ケースを「カチッ」まで回してから吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "ボタンを押すのと同時に、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "残りの回数（残量表示）を確認できる", "噴霧が眼に入らないよう注意している（眼の痛み・かすみがない）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "スピリーバ2.5μgレスピマット": {"items": ["指示通りの回数で吸入している（1回2吸入・1日1回）", "カートリッジの装着と、使い始めの準備（空噴霧）ができている", "透明ケースを「カチッ」まで回してから吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "ボタンを押すのと同時に、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "残りの回数（残量表示）を確認できる", "噴霧が眼に入らないよう注意している（眼の痛み・かすみがない）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}}} };
+const DATA = { chozai: { reports: {"①糖尿病報告書_BG系": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "① ビグアナイド系（BG）", "drugs": ["イニシンク配合錠", "メトホルミン", "メホビル配合錠"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "消化器症状が起きていない", "適度な水分摂取をしている", "過度のアルコールを摂取していない", "低血糖が起きていない（SU剤・インスリン併用時のみ記入）", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 7, "detailLines": 2, "situationMM": 27, "actionMM": 41}, "②糖尿病報告書_チアゾリジン系": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "② チアゾリジン系", "drugs": ["ピオグリタゾン", "リオベル配合錠"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "浮腫・急激な体重増加・息切れがない", "血尿・頻尿・排尿痛がない", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 9, "detailLines": 3, "situationMM": 34, "actionMM": 50}, "③糖尿病報告書_SGLT2": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "③ SGLT2阻害薬", "drugs": ["カナグル", "カナリア配合錠", "ジャディアンス", "スーグラ", "スージャヌ配合錠", "ダパグリフロジン", "デベルザ", "トラディアンス配合錠", "フォシーガ", "ルセフィ"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "皮膚症状、尿路・性器感染症が起きていない", "適度な水分摂取をしている", "極端な糖質制限をしていない。清涼飲料水、アルコールの多飲をしていない", "低血糖が起きていない（SU剤・インスリン併用時のみ記入）", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 5, "detailLines": 2, "situationMM": 20, "actionMM": 31}, "④糖尿病報告書_リベルサス": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "④ リベルサス", "drugs": ["リベルサス"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["起床時の空腹時に、コップ半分（約120mL）以下の水で服用し、服用後30分は飲食・他の薬を避けている", "消化器症状（吐き気・下痢）、吐き気を伴う激しい腹痛が起きていない", "低血糖が起きていない（SU剤・インスリン併用時のみ記入）", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 9, "detailLines": 3, "situationMM": 31, "actionMM": 47}, "⑤糖尿病報告書_メタクト配合錠": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "⑤ メタクト配合錠（BG＋チアゾリジン系）", "drugs": ["メタクト配合錠"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "消化器症状が起きていない", "浮腫・急激な体重増加・息切れがない", "血尿・頻尿・排尿痛がない", "適度な水分摂取をしている", "過度のアルコールを摂取していない", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 6, "detailLines": 2, "situationMM": 24, "actionMM": 35}, "⑥糖尿病報告書_ツイミーグ": {"title": "糖尿病患者の調剤後経過確認に関する情報提供書", "subtitle": "⑥ ツイミーグ", "drugs": ["ツイミーグ"], "evaluation": [["問題なし（このまま継続で問題ありません）", "薬局で継続フォロー"], ["医師のご確認をお願いします", "その他（　　　　　　　　　　　　　　　　　　）"]], "items": ["指示通りの用法・用量で服用している", "消化器症状（吐き気・下痢・便秘）が起きていない（特にメトホルミン併用時）", "低血糖が起きていない（SU剤・グリニド薬・インスリン併用時のみ記入）", "過度のアルコールを摂取していない", "シックデイ時の対処法を理解している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "noteLines": 8, "detailLines": 3, "situationMM": 28, "actionMM": 42}, "心不全報告書": {"title": "慢性心不全患者の調剤後経過確認に関する情報提供書", "evaluation": [["問題なく継続中", "受診勧奨した"], ["予約日より早めの受診を促した", "その他（　　　　　　　　　　　　　　）"]], "noteLines": 3, "infoPad": 40, "detailLines": 1, "hfItems": [{"q": "服薬アドヒアランス", "ok": "良好", "ng": "問題あり", "notes": ["→飲めていない理由を確認", "用法の簡便化、不要な薬はないか、一包化、協力者はいないか検討"]}, {"q": "毎日の体重測定", "ok": "できている", "ng": "できていない", "notes": ["→毎日測定を行うよう説明"]}, {"q": "急激な体重増加（数日で2kg増加）", "ok": "なし", "ng": "あり", "notes": ["→早めの受診を勧める"]}, {"q": "毎日の浮腫の確認", "ok": "できている", "ng": "できていない", "notes": ["→毎日確認を行うよう説明"]}, {"q": "浮腫の悪化", "ok": "なし", "ng": "あり", "notes": ["→早めの受診を勧める"]}, {"q": "少しの労作での息切れ／食欲低下／疲れやすい、だるい", "ok": "なし", "ng": "あり（いずれか）", "notes": ["→早めの受診を勧める"]}, {"q": "塩分過多になっていないか", "ok": "なし", "ng": "あり", "notes": ["→基本は塩分6g未満目標", "患者の状況を踏まえて、減塩製品の使用や薄味にするなど、できる工夫を説明。栄養不足にも注意"]}, {"q": "水分過多になっていないか", "ok": "なし", "ng": "あり", "notes": ["→水分制限の有無を確認", "水分制限がある場合は、遵守するよう説明", "水分制限がない場合は、1000〜1500mL/日程度になるよう説明", "トルバプタン服用時は口渇にならないように注意", "体重や浮腫の状況を確認の上、過度に制限しすぎないようにも注意"]}, {"q": "薬による副作用の疑いがある症状が起きていないか", "ok": "なし", "ng": "起きている", "notes": ["（詳細は下の欄に記載）"]}, {"q": "受診する目安の理解", "ok": "できている", "ng": "できていない", "notes": ["→本人が理解できない場合は、家族や協力者へ理解を求める"]}], "situationMM": 15, "actionMM": 23}}, cands: {"allok": {"s": ["飲み忘れなく服用できています", "副作用の訴えはありません", "体調に大きな変化はありません"], "a": ["服薬状況と体調に問題がないことを確認しました", "今の飲み方のまま続けてよいことを伝えました", "体調が変わったときは早めに相談するよう伝えました"], "p": []}, "items": {"指示通りの用法・用量で服用している": [{"s": ["飲み忘れが週に数回あります", "自己判断で量を減らしています", "食事を抜いた日は飲んでいません"], "a": ["飲み忘れ対策（お薬カレンダーなど）を提案しました", "自己判断で量を変えないよう説明しました"], "p": ["服用回数・タイミングのご検討をお願いします", "一包化のご検討をお願いします"]}], "消化器症状が起きていない": [{"s": ["下痢が続いています", "吐き気・食欲低下があります", "胃のむかつきがあります"], "a": ["症状が続く、または強いときは早めに受診するよう説明しました", "だるさ・筋肉痛・息苦しさを伴うときはすぐ受診するよう説明しました"], "p": ["消化器症状のご確認をお願いします", "用量のご検討をお願いします"]}], "適度な水分摂取をしている": [{"s": ["水分をあまりとっていません", "喉の渇きを感じにくいです", "トイレが近いので水分を控えています"], "a": ["こまめな水分補給を説明しました", "脱水の症状（めまい・口の渇き・尿が減る）を説明しました", "下痢・嘔吐で水分がとれないときは服用を中止し受診するよう説明しました"], "p": ["次回受診時に脱水の兆候のご確認をお願いします"]}], "過度のアルコールを摂取していない": [{"s": ["毎日飲酒しています", "一度に多く飲むことがあります"], "a": ["飲酒量を控えるよう説明しました", "飲酒で低血糖が起こりやすくなることを説明しました"], "p": ["飲酒状況のご確認をお願いします"]}, {"s": [], "a": ["乳酸アシドーシスの症状（だるさ・筋肉痛・吐き気・息苦しさ）を説明しました"], "p": [], "only": ["①", "⑤"]}], "低血糖が起きていない": [{"s": ["空腹時にふらつき・冷や汗がありました", "食事を抜いた日に手のふるえがありました"], "a": ["低血糖時はブドウ糖をとるよう説明しました", "ブドウ糖を持ち歩くよう説明しました", "車の運転時の注意を説明しました"], "p": ["併用薬の用量のご検討をお願いします", "低血糖の状況のご確認をお願いします"]}], "浮腫・急激な体重増加・息切れがない": [{"s": ["足のむくみがあります", "1週間で体重が2kg以上増えました", "階段で息切れします"], "a": ["毎日体重を測るよう説明しました", "むくみ・息切れが続くときは早めに受診するよう説明しました", "塩分を控えるよう説明しました"], "p": ["浮腫・心不全の兆候のご確認をお願いします", "用量のご検討をお願いします"]}], "血尿・頻尿・排尿痛がない": [{"s": ["尿に血が混じることがありました", "トイレが近いです", "排尿時に痛みがあります"], "a": ["早めに受診するよう説明しました"], "p": ["尿検査のご検討をお願いします"]}], "シックデイ時の対処法を理解している": [{"s": ["体調不良時の対応を知りませんでした", "体調が悪い日も普段通り服用していました"], "a": ["食事がとれないときは服用を中止し、早めに受診するよう説明しました", "シックデイの対応を書いた紙を渡しました"], "p": ["シックデイ時の対応についてご指示をお願いします"]}, {"s": ["吐き気・腹痛・強いだるさがありました"], "a": ["吐き気・腹痛・強いだるさがあるときは服用を中止し、すぐ受診するよう説明しました"], "p": ["ケトアシドーシスの可能性についてご確認をお願いします"], "only": ["③"]}], "皮膚症状、尿路・性器感染症が起きていない": [{"s": ["発疹・かゆみがあります", "排尿時の痛み・残尿感があります", "陰部のかゆみ・おりものの変化があります"], "a": ["陰部を清潔に保つよう説明しました", "症状が続くときは受診するよう説明しました"], "p": ["感染症のご確認をお願いします"]}], "極端な糖質制限をしていない。清涼飲料水、アルコールの多飲をしていない": [{"s": ["主食を極端に減らしています", "清涼飲料水をよく飲みます", "飲酒量が多いです"], "a": ["極端な糖質制限はケトアシドーシスの危険があることを説明しました", "清涼飲料水を水やお茶に替えるよう説明しました"], "p": ["食事状況のご確認をお願いします"]}], "起床時の空腹時に、コップ半分（約120mL）以下の水で服用し、服用後30分は飲食・他の薬を避けている": [{"s": ["朝食後に飲んでいます", "多めの水で飲んでいます", "飲んですぐに朝食をとっています"], "a": ["起床時の空腹時に約120mL以下の水で飲み、30分あけてから飲食するよう説明しました"], "p": ["飲み方を再指導しました。効果のご確認をお願いします"]}], "消化器症状（吐き気・下痢）、吐き気を伴う激しい腹痛が起きていない": [{"s": ["吐き気・食欲低下があります", "下痢・便秘があります", "吐き気を伴う激しい腹痛がありました"], "a": ["飲み始めや増量時は特に消化器症状に注意するよう説明しました", "激しい腹痛が続くときは服用を中止し、すぐ受診するよう説明しました"], "p": ["消化器症状のご確認をお願いします", "急性膵炎の可能性についてご確認をお願いします"]}], "消化器症状（吐き気・下痢・便秘）が起きていない（特にメトホルミン併用時）": [{"s": ["吐き気・下痢・便秘があります", "メトホルミンと一緒に飲み始めてからお腹の調子が悪いです"], "a": ["症状が続くときは受診するよう説明しました"], "p": ["消化器症状のご確認をお願いします", "併用薬のご検討をお願いします"]}], "服薬アドヒアランス": [{"s": ["飲み忘れがあります", "外出する日は利尿薬を飲まないことがあります"], "a": ["一包化・お薬カレンダーを提案しました", "飲み忘れたときの対応を説明しました"], "p": ["用法の簡便化のご検討をお願いします"]}], "毎日の体重測定": [{"s": ["体重計がありません", "測る習慣がありません"], "a": ["毎朝同じ条件（起床後・排尿後）で測るよう説明しました"], "p": []}], "急激な体重増加（数日で2kg増加）": [{"s": ["数日で2kg以上増えました"], "a": ["早めの受診を勧めました"], "p": ["早めの受診をお勧めしました。心不全悪化のご確認をお願いします"]}], "毎日の浮腫の確認": [{"s": ["むくみを確認していません"], "a": ["すねを指で押してむくみを毎日確認するよう説明しました"], "p": []}], "浮腫の悪化": [{"s": ["足のむくみが強くなりました", "靴がきつくなりました"], "a": ["早めの受診を勧めました"], "p": ["浮腫の悪化についてご確認をお願いします"]}], "少しの労作での息切れ／食欲低下／疲れやすい、だるい": [{"s": ["少し動くと息切れします", "食欲がありません", "だるさが続いています"], "a": ["早めの受診を勧めました"], "p": ["早めの受診をお勧めしました。ご確認をお願いします"]}], "塩分過多になっていないか": [{"s": ["漬物・汁物をよくとります", "外食・お惣菜が多いです"], "a": ["塩分6g未満を目標にすることを説明しました", "減塩製品や薄味の工夫を説明しました"], "p": ["栄養指導のご検討をお願いします"]}], "水分過多になっていないか": [{"s": ["1日の水分量がわかりません", "水分制限を守れていません"], "a": ["指示された水分量を守るよう説明しました", "コップの数で水分量を数える方法を説明しました"], "p": ["水分制限量のご確認をお願いします"]}], "薬による副作用の疑いがある症状が起きていないか": [{"s": ["ふらつき・めまいがあります", "尿の量が極端に増えたり減ったりしました"], "a": ["受診時に医師へ伝えるよう説明しました"], "p": ["副作用の可能性についてご確認をお願いします"]}], "受診する目安の理解": [{"s": ["受診の目安を知りませんでした"], "a": ["受診の目安（体重増加・むくみ・息切れ）を説明しました", "ご家族にも説明しました"], "p": []}]}, "allokByReport": {"①": ["造影剤を使う検査のときは、事前に本剤を飲んでいることを伝えるよう説明しました"], "②": ["体重を定期的に測るよう伝えました（むくみの早期発見のため）"], "③": ["手術の予定があるときは、事前に医師に伝えるよう説明しました", "陰部を清潔に保つよう伝えました"], "④": ["服用の直前にシートから取り出すよう説明しました（湿気・光に弱いため）", "割ったり砕いたりせずに飲むよう説明しました"], "⑤": ["造影剤を使う検査のときは、事前に本剤を飲んでいることを伝えるよう説明しました", "体重を定期的に測るよう伝えました（むくみの早期発見のため）"], "⑥": []}, "other": {"s": ["他の医療機関で新しく薬が出ていました", "市販薬・サプリメントを使っていました", "残薬があります", "食事量が減っています"], "a": ["飲み合わせに問題がないことを確認しました", "残薬の数を確認し、飲み方を一緒に整理しました", "食事量が減ったときの飲み方は医師に相談するよう伝えました"], "p": ["残薬があるため、日数調整をご検討ください", "ご確認をお願いします"]}, "otherByReport": {"①": {"s": ["造影剤を使う検査の予定があります"], "a": ["検査の前に、本剤を飲んでいることを医師・検査担当者に伝えるよう説明しました"], "p": ["造影剤検査の予定があるため、休薬についてご確認をお願いします"]}, "⑤": {"s": ["造影剤を使う検査の予定があります"], "a": ["検査の前に、本剤を飲んでいることを医師・検査担当者に伝えるよう説明しました"], "p": ["造影剤検査の予定があるため、休薬についてご確認をお願いします"]}, "③": {"s": ["手術の予定があります"], "a": ["手術の前に、本剤を飲んでいることを医師に伝えるよう説明しました"], "p": ["手術の予定があるため、休薬についてご確認をお願いします"]}, "④": {"s": ["シートから出して飲む前に置いていました"], "a": ["服用の直前にシートから取り出すよう説明しました"], "p": []}}, "ask": {"①": ["お薬は指示どおり飲めていますか？飲み忘れはありませんか？", "おなかがゆるくなったり、吐き気はありませんか？", "水分はとれていますか？", "お酒はどのくらい飲みますか？", "ふらつき、冷や汗、手のふるえはありませんか？", "熱や下痢・吐き気で食事がとれないとき、どうするか聞いていますか？"], "②": ["お薬は指示どおり飲めていますか？", "足のむくみや、急に体重が増えたことはありませんか？息切れはしませんか？", "おしっこに血が混じる、トイレが近い、おしっこのときに痛いなどはありませんか？", "熱や下痢で食事がとれないとき、どうするか聞いていますか？"], "③": ["お薬は指示どおり飲めていますか？", "かゆみや発疹はありませんか？おしっこのときの痛みや、陰部のかゆみ・痛みはありませんか？", "水分はとれていますか？のどがかわいたり、ふらついたりしませんか？", "ごはんを極端に減らしたり、ジュースやお酒をたくさん飲んだりしていませんか？", "ふらつき、冷や汗、手のふるえはありませんか？", "熱や下痢で食事がとれないとき、どうするか聞いていますか？"], "④": ["朝起きてすぐ、何も食べたり飲んだりする前に、コップ半分くらいの水で飲めていますか？飲んだ後30分は、食事や他の薬を待てていますか？", "吐き気や下痢はありませんか？吐き気をともなう、ひどいおなかの痛みはありませんか？", "ふらつき、冷や汗、手のふるえはありませんか？", "熱や下痢で食事がとれないとき、どうするか聞いていますか？"], "⑤": ["お薬は指示どおり飲めていますか？", "おなかがゆるくなったり、吐き気はありませんか？", "足のむくみや、急に体重が増えたことはありませんか？", "おしっこに血が混じる、トイレが近い、痛いなどはありませんか？", "水分はとれていますか？", "お酒はどのくらい飲みますか？", "熱や下痢で食事がとれないとき、どうするか聞いていますか？"], "⑥": ["お薬は指示どおり飲めていますか？", "吐き気、下痢、便秘はありませんか？", "ふらつき、冷や汗、手のふるえはありませんか？", "お酒はどのくらい飲みますか？", "熱や下痢で食事がとれないとき、どうするか聞いていますか？"], "心": ["お薬は飲めていますか？飲みにくい、飲みたくないお薬はありませんか？", "毎日、体重を測れていますか？", "ここ数日で急に体重が増えていませんか？", "足のむくみを毎日見ていますか？", "むくみがひどくなっていませんか？靴下の跡が残ったり、靴がきつくなったりしていませんか？", "少し動いただけで息が切れることはありませんか？食欲はありますか？疲れやすい、だるいことはありませんか？", "味の濃いもの、漬物や汁物、外食やお惣菜が多くなっていませんか？", "病院から、飲む水の量を決められていますか？1日にどのくらい飲んでいますか？", "お薬を飲み始めてから、ふらつき、めまい、いつもと違う症状はありませんか？", "どんなときに病院に行けばよいか、聞いていますか？"]}, "teiban": {"浮腫・急激な体重増加・息切れがない": [0, 1], "皮膚症状、尿路・性器感染症が起きていない": [0, 1], "毎日の体重測定": [1, 0], "水分過多になっていないか": [0, 1]}} }, inhale: {"reports": {"pMDI": {"title": "吸入指導に関する情報提供書", "subtitle": "エアゾール（加圧式定量噴霧吸入器）", "drugs": ["アドエア125エアゾール", "オルベスコ200μgインヘラー", "ビレーズトリエアロスフィア", "フルティフォーム125エアゾール", "メプチンエアー10μg"], "ics": ["アドエア125エアゾール", "オルベスコ200μgインヘラー", "ビレーズトリエアロスフィア", "フルティフォーム125エアゾール"], "items": ["指示通りの回数で吸入している（吸い忘れがない）", "吸入前の準備ができている（振る薬は振る・初回の空噴霧）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（吸入ステロイドを含む薬のみ記入）", "残りの回数を確認できる（カウンターがない薬は使用開始日を記録）", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 17, "actionMM": 24}, "ellipta": {"title": "吸入指導に関する情報提供書", "subtitle": "エリプタ", "drugs": ["アノーロエリプタ", "エンクラッセエリプタ", "テリルジー100エリプタ", "テリルジー200エリプタ", "レルベア100エリプタ", "レルベア200エリプタ"], "ics": ["テリルジー100エリプタ", "テリルジー200エリプタ", "レルベア100エリプタ", "レルベア200エリプタ"], "items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（吸入ステロイドを含む薬のみ記入）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 20, "actionMM": 28}, "turbu": {"title": "吸入指導に関する情報提供書", "subtitle": "タービュヘイラー・回転グリップ式", "drugs": ["シムビコートタービュヘイラー", "パルミコート100μgタービュヘイラー", "ブデホル吸入粉末剤「JG」"], "ics": ["シムビコートタービュヘイラー", "パルミコート100μgタービュヘイラー", "ブデホル吸入粉末剤「JG」"], "items": ["指示通りの回数で吸入している（吸い忘れがない）", "吸入器を立てたまま、グリップを回して「カチッ」と薬をセットできている", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 19, "actionMM": 27}, "capsule": {"title": "吸入指導に関する情報提供書", "subtitle": "カプセル式（ブリーズヘラー・ハンディヘラー）", "drugs": ["ウルティブロ吸入用カプセル", "オンブレス吸入用カプセル150μg", "スピリーバ吸入用カプセル18μg"], "ics": [], "items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前に取り出してセットしている", "穴をあけるボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "吸入後、カプセルに粉が残っていない（残っていればもう一度吸う）", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 22, "actionMM": 31}, "respimat": {"title": "吸入指導に関する情報提供書", "subtitle": "レスピマット", "drugs": ["スピオルトレスピマット", "スピリーバ2.5μgレスピマット"], "ics": [], "items": ["指示通りの回数で吸入している（1回2吸入・1日1回）", "カートリッジの装着と、使い始めの準備（空噴霧）ができている", "透明ケースを「カチッ」まで回してから吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "ボタンを押すのと同時に、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "残りの回数（残量表示）を確認できる", "噴霧が眼に入らないよう注意している（眼の痛み・かすみがない）", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 20, "actionMM": 27}, "swing": {"title": "吸入指導に関する情報提供書", "subtitle": "スイングヘラー", "drugs": ["メプチンスイングヘラー10μg"], "ics": [], "items": ["指示通りに使えている（発作時など、医師の指示の回数・間隔を守っている）", "水平に持ち、ボタンを「カチッ」まで押して離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている", "吸った後、数秒息を止めている", "残りの回数（カウンター）を確認できる", "使った後はキャップを閉めて保管している", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 22, "actionMM": 33}, "inavir": {"title": "吸入指導に関する情報提供書", "subtitle": "インフルエンザの吸入薬（薬局で吸入）", "lead": "下記の吸入薬について、文書及び練習用吸入器等を用いて説明し、薬剤師の立ち会いのもと薬局で吸入していただきましたので、ご報告いたします。", "drugs": ["イナビル吸入粉末剤20mg"], "ics": [], "inavir": true, "items": ["処方された容器をすべて吸入した（10歳以上は2容器）", "空の容器で練習してから吸入した", "座るなど、くつろいだ姿勢で吸入した", "吸入口に息を吹きかけずに吸えた", "強く吸いすぎず、息を長く止めすぎずに吸えた", "乳製品でアレルギーが出たことがないと確認した", "吸入後、気分不良・ふらつき・冷汗がない", "その他（　　　　　　　　　　　　　　　　　　　　　）"], "situationMM": 18, "actionMM": 28}}, "evaluation": [["正しく吸入できている", "指導により改善した"], ["引き続き指導が必要（次回も確認します）", "その他（　　　　　　　　　　　　　　　　　　）"]], "evaluationInavir": [["正しく吸入できた", "指導により吸入できた"], ["吸入が不十分だった可能性がある", "その他（　　　　　　　　　　　　　　　　　　）"]], "proposals": ["特になし", "吸入器の種類の変更のご検討をお願いします", "スペーサーの使用のご検討をお願いします"], "kikkake": ["医療機関からのご依頼", "患者さん・ご家族の希望（先生のご了解済み）"], "shurui": ["初めての吸入薬", "吸入薬の変更", "使用中の確認"], "candidates": {"allok": {"s": ["手順どおりに吸入できていました", "吸い忘れはありません", "副作用の訴えはありません"], "a": ["吸入手技に問題がないことを確認しました", "今の吸い方のまま続けてよいことを伝えました", "わからないことがあれば、いつでも相談するよう伝えました"], "p": []}, "items": {"指示通りの回数": {"s": ["吸い忘れが週に数回あります", "症状がよいときは吸っていません", "自己判断で回数を減らしています", "発作時の追加吸入（頓用）の回数が多くなっています", "決められた回数より多く吸っていました", "レスピマットを1回1吸入しかしていませんでした"], "a": ["症状がなくても毎日続ける必要があることを説明しました", "吸う時間を決める（歯みがきの前など）よう提案しました", "決められた回数を超えないよう説明しました", "レスピマットは2吸入で1回分になることを説明しました"], "p": ["吸入回数・時間のご検討をお願いします", "発作時の追加吸入（頓用）の回数が増えているため、ご確認をお願いします"]}, "吸入前の準備": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "息を十分に吐いている": {"s": ["吸う前に息を吐いていませんでした", "吸入口に向かって息を吐いていました"], "a": ["吸入口から顔をそらして息を吐くよう説明しました", "練習用吸入器で一緒に練習しました"], "p": []}, "押すのと吸う": {"s": ["押すのと吸うタイミングが合っていませんでした", "速く吸いすぎていました"], "a": ["押すのと同時にゆっくり深く吸うよう練習しました", "スペーサーの使用を提案しました"], "p": ["スペーサーの使用のご検討をお願いします"]}, "強く深く": {"s": ["吸う力が弱く、音がしませんでした", "浅く吸っていました"], "a": ["強く深く吸うよう練習しました", "練習用の笛（トレーナー）で吸う力を確認しました"], "p": ["吸う力が弱いため、吸入器の種類の変更のご検討をお願いします"]}, "息を止めている": {"s": ["吸った後すぐに息を吐いていました"], "a": ["吸った後、苦しくない範囲で数秒息を止めるよう説明しました"], "p": []}, "うがい": {"s": ["吸入後にうがいをしていません"], "a": ["吸入後はうがいをするよう説明しました（できないときは水を飲む・口をすすぐ）", "食事の前に吸入するとよいことを伝えました"], "p": []}, "カウンター": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["カウンター（残量表示）の見方を説明しました"], "p": []}, "スペーサー": {"s": ["スペーサーの使い方が正しくありませんでした"], "a": ["スペーサーの使い方を一緒に確認しました"], "p": []}, "カバー": {"s": ["カバーを開けたまま吸わずに閉じていました", "カバーを開ける前に振っていました"], "a": ["カバーを開けたらすぐに吸うよう説明しました（開け閉めだけで1回分が使われるため）"], "p": []}, "通気口": {"s": ["通気口を指でふさいでいました"], "a": ["持ち方を一緒に確認しました"], "p": []}, "カプセルを飲まずに": {"s": ["カプセルを飲んでいました"], "a": ["カプセルは飲まずに吸入器にセットするよう説明しました"], "p": []}, "穴をあける": {"s": ["穴をあけるボタンを押していませんでした", "ボタンを押したままにしていました"], "a": ["練習用吸入器で穴をあける操作を確認しました"], "p": []}, "粉が残っていない": {"s": ["カプセルに粉が残っていました", "カプセルの中身が少なく、空だと思っていました"], "a": ["粉が残っているときはもう一度吸うよう説明しました", "カプセルの中身はもともと少量であることを説明しました"], "p": []}, "カートリッジ": {"s": ["カートリッジの装着が不十分でした", "使い始めの空噴霧をしていませんでした"], "a": ["カートリッジの装着と使い始めの準備を一緒に行いました"], "p": []}, "透明ケース": {"s": ["透明ケースを回さずにボタンを押していました"], "a": ["透明ケースを「カチッ」まで回してから吸うよう練習しました"], "p": []}, "ボタンを押すのと同時に": {"s": ["ボタンを押すのと吸うタイミングが合っていませんでした"], "a": ["ボタンを押すのと同時にゆっくり深く吸うよう練習しました"], "p": []}, "薬をセット": {"s": ["薬のセットができていませんでした"], "a": ["練習用吸入器でセットの手順を確認しました"], "p": []}, "指示通りに使えている": {"s": ["使う回数が多くなっています", "発作時以外にも使っています"], "a": ["決められた回数・間隔を守るよう説明しました", "使う回数が増えるときは受診するよう伝えました"], "p": ["発作治療薬の使用回数が増えているため、ご確認をお願いします"]}, "残量表示": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["残量表示の見方を説明しました"], "p": []}, "空の容器": {"s": ["練習せずに吸入しました"], "a": ["空の容器で吸い方を練習してから吸入しました"], "p": []}, "アルミ包装": {"s": ["事前にアルミ包装を開けていました"], "a": ["吸入の直前に開けるよう説明しました"], "p": []}, "くつろいだ姿勢": {"s": ["立ったまま吸入しようとしていました"], "a": ["座って、くつろいだ姿勢で吸入してもらいました"], "p": []}, "強く吸いすぎず": {"s": ["強く吸いすぎていました", "長く息を止めていました"], "a": ["強く吸いすぎず、息も長く止めすぎないよう説明しました"], "p": []}, "乳製品": {"s": ["乳製品でアレルギーが出たことがあります"], "a": ["吸入前に医師へ確認しました"], "p": ["乳製品アレルギーの既往があるため、ご確認をお願いします"]}, "気分不良": {"s": ["吸入後に気分不良がありました", "吸入後にふらつき・冷汗がありました"], "a": ["横になってもらい、薬局で様子をみました", "症状が続くときはすぐ受診するよう伝えました"], "p": ["受診勧奨済み"]}, "残りの回数を確認": {"s": ["残りの回数の見方がわかりませんでした", "オルベスコの使用開始日を記録していませんでした"], "a": ["カウンターの見方を説明しました", "使用開始日と終了予定日を、シール・お薬手帳・スマホのメモに記録するよう説明しました"], "p": []}, "水平に持ち": {"s": ["吸入口を上に向けてボタンを押していました", "ボタンを押したまま吸っていました"], "a": ["水平に持ってボタンを押し、離してから吸うよう練習しました"], "p": []}, "よく振って": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "空噴霧を3回": {"s": ["吸入前に振っていませんでした", "使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "使用開始日": {"s": ["オルベスコの使用開始日を記録していませんでした"], "a": ["使用開始日と終了予定日を、シール・お薬手帳・スマホのメモに記録するよう説明しました"], "p": []}, "インジケーター": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["カウンター（残量表示）の見方を説明しました"], "p": []}, "残りの回数（残量表示）": {"s": ["残りの回数の見方がわかりませんでした"], "a": ["残量表示の見方を説明しました"], "p": []}, "アクチュエーター": {"s": ["アクチュエーターを洗っていませんでした"], "a": ["週1回アクチュエーターを洗い、乾かして空噴霧を2回してから使うよう説明しました"], "p": []}, "グリップ": {"s": ["吸入器を横にしたまま回していました", "「カチッ」まで回していませんでした", "使い始めの準備（空回し）をしていませんでした"], "a": ["吸入器を立てて、「カチッ」と音がするまで回すよう練習しました", "ブデホルは使い始めに、傾けずにグリップを左→右と回して「カチン」を4回鳴らしてから使うよう説明しました"], "p": []}, "緑のボタン": {"s": ["穴をあけるボタンを押していませんでした", "ボタンを押したままにしていました"], "a": ["練習用吸入器で穴をあける操作を確認しました"], "p": []}, "2回以上に分けて": {"s": ["カプセルに粉が残っていました"], "a": ["粉が残っているときはもう一度吸うよう説明しました"], "p": []}, "吸入の直前に": {"s": ["カプセルを前もってシートから出していました", "スピリーバのシートを次のカプセルまではがしていました", "カプセルを飲んでいました"], "a": ["吸入の直前に1カプセルだけ取り出すよう説明しました（湿気で吸える量が減るため）", "はがし過ぎたカプセルは捨てるよう説明しました", "カプセルは飲まずに吸入器にセットするよう説明しました"], "p": []}, "試し噴射": {"s": ["使い始めの空噴霧をしていませんでした", "毎回、空噴霧してから吸っていました", "ビレーズトリのアクチュエーターを洗っていませんでした"], "a": ["練習用吸入器で準備の手順を一緒に確認しました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました", "ビレーズトリは週1回アクチュエーターを洗うよう説明しました"], "p": []}, "乾いた布で拭いている": {"s": ["吸入口を拭いていませんでした", "吸入口を水で洗ったり、ボンベを濡らしたりしていました", "ボンベをアダプターから外していました"], "a": ["週1回以上、吸入口の外側と内側を乾いた布やティッシュで拭くよう説明しました", "ボンベは外さず、濡らさないよう説明しました"], "p": []}, "水洗いせず、乾いた布": {"s": ["アダプターを水で洗っていました"], "a": ["アダプターは水洗いせず、乾いた布で拭くよう説明しました（噴霧不良の原因になるため）"], "p": []}, "温水で洗っている": {"s": ["吸入口を洗っていませんでした", "本体ごと水洗いしていました"], "a": ["吸入口は時々外して温水で洗い、本体は水洗いしないよう説明しました"], "p": []}, "キャップを閉め": {"s": ["キャップを閉めずに保管していました", "吸入口を水で洗っていました"], "a": ["使った後は必ずキャップを閉めて保管するよう説明しました（湿気を防ぐため）", "吸入口は乾いた布で拭き、水洗いしないよう説明しました"], "p": []}, "眼に入らない": {"s": ["噴霧が眼に入りました", "眼の痛み・かすみ・充血があります"], "a": ["噴霧が眼に入らないよう、吸入口をしっかりくわえて吸うよう説明しました", "眼の痛み・かすみ・充血が出たらすぐ受診するよう伝えました"], "p": ["受診勧奨済み"]}, "処方された容器をすべて": {"s": ["一部の容器（または片側）を吸入できませんでした"], "a": ["残りも吸入できるよう一緒に確認しました"], "p": ["吸入が不十分だった可能性があるため、ご確認をお願いします"]}, "息を吹きかけずに": {"s": ["吸入口に向かって息を吐いていました"], "a": ["吸入口から顔をそらして息を吐くよう説明しました"], "p": []}}, "other": {"pMDI": {"s": ["吸入後に声がれ・口の中の違和感があります", "口の中に白い苔のようなものがあります", "キャップをせずに保管していました", "スペーサーを使っていますが、使い方が正しくありませんでした"], "a": ["吸入後のうがい（できないときは口をすすぐ）を一緒に確認しました", "食事の前に吸入するとよいことを伝えました", "症状が続くときは受診するよう伝えました", "使った後はキャップをして保管するよう説明しました", "スペーサーの使い方を一緒に確認しました"], "p": ["声がれ・口の中の症状があるため、ご確認をお願いします"]}, "ellipta": {"s": ["吸入後に声がれ・口の中の違和感があります", "口の中に白い苔のようなものがあります"], "a": ["吸入後のうがい（できないときは口をすすぐ）を一緒に確認しました", "食事の前に吸入するとよいことを伝えました", "症状が続くときは受診するよう伝えました"], "p": ["声がれ・口の中の症状があるため、ご確認をお願いします"]}, "turbu": {"s": ["吸入後に声がれ・口の中の違和感があります", "口の中に白い苔のようなものがあります"], "a": ["吸入後のうがい（できないときは口をすすぐ）を一緒に確認しました", "食事の前に吸入するとよいことを伝えました", "症状が続くときは受診するよう伝えました"], "p": ["声がれ・口の中の症状があるため、ご確認をお願いします"]}, "capsule": {"s": ["吸入直後に咳が出ます", "吸入器を長く使い続けていました"], "a": ["吸入直後の短い咳は多くはすぐおさまることを伝え、続くときは相談するよう伝えました", "吸入器は新しいものに交換する目安を説明しました"], "p": []}, "respimat": {"s": [], "a": [], "p": []}, "swing": {"s": [], "a": [], "p": []}, "inavir": {"s": [], "a": [], "p": []}}, "allokByReport": {"pMDI": ["アルミ袋は使う直前に開け、開けた後は湿気を避けるよう説明しました（ビレーズトリ）", "使った後はキャップをして保管するよう説明しました"], "ellipta": ["使った後はカバーを閉めて保管するよう説明しました"], "turbu": [], "capsule": ["カプセルの中身はもともと少量であることを説明しました", "吸入器は水洗いしないよう説明しました"], "respimat": [], "swing": []}, "allokInavir": {"s": ["説明どおりの手順で吸入できました", "吸入後の気分不良はありません"], "a": ["空の容器で手順を確認してから、一緒に吸入しました", "吸入後、しばらく薬局で様子をみました", "発熱から2日間は、異常な行動に注意するよう伝えました"], "p": []}, "askTips": {"pMDI": ["声がれ・口の中の違和感はないか", "キャップをして保管しているか", "スペーサーを使っている人は使い方"], "ellipta": ["声がれ・口の中の違和感はないか（吸入ステロイドを含む薬）"], "turbu": ["声がれ・口の中の違和感はないか"], "capsule": ["吸入直後に咳が出ないか", "吸入器を長く使い続けていないか"], "respimat": [], "swing": [], "inavir": []}, "teiban": {"吸い忘れが週に数回あります": "吸う時間を決める（歯みがきの前など）よう提案しました", "吸う前に息を吐いていませんでした": "練習用吸入器で一緒に練習しました"}, "teibanByItem": {"試し噴射": ["毎回、空噴霧してから吸っていました", "空噴霧は使い始めなどに必要な回数だけでよいと説明しました"], "使用開始日を記録して": ["オルベスコの使用開始日を記録していませんでした", "使用開始日と終了予定日を、シール・お薬手帳・スマホのメモに記録するよう説明しました"], "水洗いせず、乾いた布": ["アダプターを水で洗っていました", "アダプターは水洗いせず、乾いた布で拭くよう説明しました（噴霧不良の原因になるため）"]}}, "drugOverrides": {"アドエア125エアゾール": {"items": ["指示通りの回数で吸入している（1日2回・吸い忘れがない）", "吸入前によく振っている（使い始めは空噴霧4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "週1回以上、吸入口の外側と内側を乾いた布で拭いている", "カウンターで残りの回数を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "フルティフォーム125エアゾール": {"items": ["指示通りの回数で吸入している（1日2回・吸い忘れがない）", "吸入前によく振っている（使い始め・3日以上使わなかったときは空噴霧4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "週1回以上、吸入口の外側と内側を乾いた布で拭いている", "カウンターの色で残りを確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "オルベスコ200μgインヘラー": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "試し噴射3回は開封時・1週間以上使わなかったときだけ（振らなくてよい）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、口を閉じて5〜10秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "アダプターは水洗いせず、乾いた布で拭いている", "使用開始日を記録して、残りの回数を把握している", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "ビレーズトリエアロスフィア": {"items": ["指示通りの回数で吸入している（1回2吸入・1日2回）", "吸入前によく振っている（使い始めの空噴霧は120吸入2回・56吸入4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "週1回アクチュエーターを洗っている（洗った後は空噴霧2回）", "インジケーターで残りの回数を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "メプチンエアー10μg": {"items": ["指示通りに使えている（発作時など、回数・間隔を守っている）", "吸入前によく振っている（使い始めは空噴霧2回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "押すのと吸うのを合わせて、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "吸入口を時々外して温水で洗っている（本体は水洗いしない）", "カウンターで残りの回数を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "アノーロエリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "エンクラッセエリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "テリルジー100エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "テリルジー200エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "レルベア100エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "レルベア200エリプタ": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カバーを「カチッ」と音がするまで開け、開けたらすぐ吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "通気口を指でふさがず、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（カウンター）を確認できる", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "ブデホル吸入粉末剤「JG」": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "傾けずにグリップを左→右に回し「カチン」とセット（初回4回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "シムビコートタービュヘイラー": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "立てたままグリップを右→左に回し「カチッ」とセット（初回3回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "パルミコート100μgタービュヘイラー": {"items": ["指示通りの回数で吸入している（吸い忘れがない）", "立てたままグリップを右→左に回し「カチッ」とセット（初回2回）", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "吸入口をくわえて、強く深く吸えている", "吸った後、数秒息を止めている", "吸入後にうがいをしている（できないときは口をすすぐ）", "残りの回数（残量表示）を確認できる", "使った後はキャップを閉め、吸入口は水洗いしていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "オンブレス吸入用カプセル150μg": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前にシートから押し出してセットしている", "穴をあけるボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "吸入後、カプセルに粉が残っていない（残っていればもう一度吸う）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "ウルティブロ吸入用カプセル": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前にシートをはがして取り出している", "穴をあけるボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "吸入後、カプセルに粉が残っていない（残っていればもう一度吸う）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "スピリーバ吸入用カプセル18μg": {"items": ["指示通りの回数で吸入している（1日1回・吸い忘れがない）", "カプセルを飲まずに、吸入の直前に1カプセルだけ取り出している", "緑のボタンを1回だけ押して、指を離している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "強く深く吸えている（カプセルが回る音がする）", "吸った後、数秒息を止めている", "1カプセルを2回以上に分けて吸い、粉が残っていない", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "スピオルトレスピマット": {"items": ["指示通りの回数で吸入している（1回2吸入・1日1回）", "カートリッジの装着と、使い始めの準備（空噴霧）ができている", "透明ケースを「カチッ」まで回してから吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "ボタンを押すのと同時に、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "残りの回数（残量表示）を確認できる", "噴霧が眼に入らないよう注意している（眼の痛み・かすみがない）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}, "スピリーバ2.5μgレスピマット": {"items": ["指示通りの回数で吸入している（1回2吸入・1日1回）", "カートリッジの装着と、使い始めの準備（空噴霧）ができている", "透明ケースを「カチッ」まで回してから吸入している", "吸う前に息を十分に吐いている（吸入口に息を吹きかけない）", "ボタンを押すのと同時に、ゆっくり深く吸えている", "吸った後、数秒息を止めている", "残りの回数（残量表示）を確認できる", "噴霧が眼に入らないよう注意している（眼の痛み・かすみがない）", "その他（　　　　　　　　　　　　　　　　　　　　　）"]}}} };
 
 /* ---------- 設定（患者情報は保存しない。設定だけこのブラウザに保存） ---------- */
 const CKEY = "houkoku-conf-v1", SKEY = "houkoku-settings", TKEY = "houkoku-tab";
@@ -324,10 +476,10 @@ let MODE = "chozai";
 const STATES = {};
 let S;
 function fresh() {
-  return { report: null, drugs: new Set(), kubun: "", prevDrug: "", kikkake: "", shurui: "", doctor: "", doctorFree: "", kofuDate: "", patient: "", karte: "", dob: "",
+  return { report: null, drugs: new Set(), kubun: "", prevDrug: "", kikkake: "", shurui: "", doctor: "", doctorFree: "", kofuDate: "", patient: "", karte: "", dob: "", dobP: { e: "昭和", y: "", m: "", d: "" },
     hospital: (CONF.hospital || "").replace(/[\s　]*御中$/, ""), pharmacist: CONF.pharmacists[0] || "", pharmacistFree: "", reportDate: today(),
     items: [], otherText: "", evalChoice: "", evalManual: false, evalOther: "", note: "", situation: "", action: "",
-    proposals: new Set(), proposalOther: "", proposalText: "", nextDate: "" };
+    proposals: new Set(), proposalOther: "", proposalText: "", nextDate: "", view: "pick", group: "", phase: "talk", open: new Set() };
 }
 const R = () => DATA[MODE].reports;
 
@@ -339,6 +491,24 @@ function wareki(iso, blankEra) {
   for (const [n, start, off] of ERAS) if (iso >= start) { const ey = y - off; return `${n}${ey === 1 ? "元" : ey}年${m}月${d}日`; }
   return `${y}年${m}月${d}日`;
 }
+
+/* ---------- 生年月日（元号・年・月・日を別々に選ぶ） ---------- */
+function fillDob() {
+  const P = S.dobP, off = ERAS.find((x) => x[0] === P.e)[2];
+  const last = { 大正: 15, 昭和: 64, 平成: 31, 令和: new Date().getFullYear() - 2018 }[P.e];
+  if (+P.y > last) P.y = "";
+  const days = P.m ? new Date(P.y ? off + +P.y : 2000, +P.m, 0).getDate() : 31;
+  if (+P.d > days) P.d = "";
+  /* 未選択の「年」を一覧の途中（昭和25年・大正14年の手前）に置き、開いたときにその辺りから選べるようにする */
+  const start = { 大正: 14, 昭和: 25 }[P.e] || 1;
+  const opts = (n, u) => Array.from({ length: n }, (_, i) => `${i + 1 === (u === "年" ? start : 1) ? `<option value="">${u}</option>` : ""}<option value="${i + 1}">${u === "年" && !i ? "1（元）" : i + 1}${u}</option>`).join("");
+  $("dobY").innerHTML = opts(last, "年"); $("dobM").innerHTML = opts(12, "月"); $("dobD").innerHTML = opts(days, "日");
+  $("dobE").value = P.e; $("dobY").value = P.y; $("dobM").value = P.m; $("dobD").value = P.d;
+  if (P.y && P.m && P.d) S.dob = `${off + +P.y}-${P.m.padStart(2, "0")}-${P.d.padStart(2, "0")}`;
+  else if (P.y || P.m || P.d) S.dob = "";
+  $("dob").value = S.dob; $("dobAge").textContent = S.dob && S.dob <= today() ? `${age(S.dob, S.reportDate)}歳` : "";
+}
+const dobPartial = () => !S.dob && !!(S.dobP.y || S.dobP.m || S.dobP.d);
 
 /* ---------- 便利関数 ---------- */
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -359,57 +529,111 @@ function setTab(t) {
   store.set(TKEY, t);
   const isFuku = t === "fuku";
   $("appPanel").classList.toggle("hidden", isFuku);
+  $("kindTabs").classList.toggle("hidden", isFuku); $("searchBox").classList.toggle("hidden", isFuku);
   $("fukuPanel").classList.toggle("hidden", !isFuku);
   $("appBtns").style.display = isFuku ? "none" : "flex";
   $("setupBar").classList.toggle("hidden", isFuku || confReady());
-  if (isFuku) { if (!$("fukuFrame").src) $("fukuFrame").src = "fukuyaku.html"; return; }
+  if (isFuku) { document.body.classList.remove("editing"); measureTop(); if (!$("fukuFrame").src) $("fukuFrame").src = "fukuyaku.html"; return; }
   if (MODE !== t || !S) {
     if (S) STATES[MODE] = S;
     MODE = t; S = STATES[MODE] || fresh();
   }
   $("ruleInhale").classList.toggle("hidden", MODE !== "inhale");
   $("ruleChozai").classList.toggle("hidden", MODE !== "chozai");
-  $("hfGroup").classList.toggle("hidden", MODE !== "chozai");
-  $("pickTitle").textContent = MODE === "inhale" ? "1. 吸入薬を選ぶ" : "1. 薬品名を選ぶ";
-  $("drugSearch").placeholder = MODE === "inhale" ? "2〜3文字入力して探す（例：レルベ）" : "2〜3文字入力して探す（例：ジャディ）";
-  $("drugCardTitle").textContent = MODE === "inhale" ? "3. 対象の吸入薬・指導" : "3. 対象薬剤";
+  $("drugCardTitle").textContent = MODE === "inhale" ? "対象の吸入薬・指導" : "対象薬剤";
   $("kubunChozai").classList.toggle("hidden", MODE !== "chozai");
   $("kubunInhale").classList.toggle("hidden", MODE !== "inhale");
-  buildDrugPicker(); fillInputs();
-  if (S.report) buildReportForm(); else $("formBody").classList.add("hidden");
-  render(); window.scrollTo(0, 0);
+  fillInputs(); show(S.view);
+}
+
+/* ---------- 画面の切りかえ（薬を選ぶ／入力する） ---------- */
+function show(v) {
+  S.view = v === "edit" && S.report ? "edit" : "pick";
+  const edit = S.view === "edit";
+  $("pickView").classList.toggle("hidden", edit); $("editView").classList.toggle("hidden", !edit);
+  $("btnPrint").classList.toggle("hidden", !edit); $("btnNew").classList.toggle("hidden", !S.report);
+  document.body.classList.toggle("editing", edit);
+  const rule = $(MODE === "inhale" ? "ruleInhale" : "ruleChozai");
+  if (edit) $("ruleSlot").appendChild(rule); else $("pickView").insertBefore(rule, $("drugGroups"));
+  rule.open = false; /* 算定の注意は、最初は閉じておく */
+  const inh = MODE === "inhale", talk = S.phase === "talk";
+  $("editView").classList.toggle("talk", talk); $("editView").classList.toggle("finish", !talk);
+  $("stepTalk").textContent = inh ? "1 指導しながら確認" : "1 話しながら聞く"; $("nextGo").classList.toggle("hidden", !talk);
+  document.querySelectorAll("[data-phase]").forEach((b) => b.classList.toggle("on", b.dataset.phase === S.phase));
+  if (talk) { $("btnPrint").classList.add("hidden"); document.body.classList.remove("editing"); }
+  if (edit) S.group = S.report;
+  buildKindTabs(); if (edit) buildReportForm(); else buildDrugPicker();
+  measureTop(); render(); window.scrollTo(0, 0);
+}
+function measureTop() { document.documentElement.style.setProperty("--toph", $("top").offsetHeight + "px"); }
+const tabName = (k) => MODE === "inhale" ? shortName(k).replace(/（.*$/, "").replace("タービュヘイラー・回転グリップ式", "タービュヘイラー系").replace("インフルエンザの吸入薬", "イナビル") : shortName(k).replace(/_/g, " ");
+function buildKindTabs() {
+  const row = $("kindRow");
+  row.innerHTML = [["", "すべて"], ...Object.keys(R()).map((k) => [k, tabName(k)])].map(([k, n]) =>
+    `<button class="tab ${S.group === k ? "on" : ""}" data-kind="${esc(k)}" ${S.group === k ? 'aria-current="true"' : ""}>${esc(n)}</button>`).join("");
+  row.querySelectorAll("[data-kind]").forEach((b) => (b.onclick = () => { S.group = b.dataset.kind; show("pick"); }));
+  const on = row.querySelector(".on"), nav = $("kindTabs");
+  if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
 
 /* ---------- 薬品名の選択 ---------- */
+let SORT = store.get("houkoku-sort", "kind") === "kana" ? "kana" : "kind";
+const gyo = (d) => { const c = d.normalize("NFD")[0]; let g = "ア"; for (const x of "アカサタナハマヤラワ") if (c.localeCompare(x, "ja") >= 0) g = x; return g; };
 function buildDrugPicker() {
-  const idx = drugIndex[MODE];
-  $("drugList").innerHTML = Object.keys(idx).sort((a, b) => a.localeCompare(b, "ja")).map((d) => `<option value="${esc(d)}">`).join("");
-  $("drugGroups").innerHTML = Object.entries(R()).filter(([, r]) => r.drugs).map(([k, r]) =>
-    `<div class="group"><div class="gname">${esc(shortName(k))}</div><div class="chips">${MODE === "inhale" ? `<button class="chip ${S.report === k && !S.drugs.size ? "on" : ""}" data-dev="${esc(k)}" style="border-style:dashed">種類だけで作る</button>` : ""}${r.drugs.map((d) =>
-      `<button class="chip ${S.drugs.has(d) ? "on" : ""}" data-pick="${esc(d)}">${esc(d)}</button>`).join("")}</div></div>`).join("");
+  $("pickTitle").textContent = MODE === "inhale" ? "吸入薬を選ぶ" : "薬品名を選ぶ";
+  $("pickSub").textContent = MODE === "inhale" ? "薬を押すと、その薬の手順の報告書になります。" : "薬を押すと、その薬に合う報告書が開きます。";
+  $("btnBack").classList.toggle("hidden", !S.report);
+  const now = S.report, kana = !S.group && SORT === "kana";
+  $("sortRow").classList.toggle("hidden", !!S.group);
+  document.querySelectorAll("[data-sort]").forEach((b) => b.classList.toggle("on", b.dataset.sort === SORT));
+  if (kana) {
+    const g = {}; Object.keys(drugIndex[MODE]).sort((a, b) => a.localeCompare(b, "ja")).forEach((d) => (g[gyo(d)] = g[gyo(d)] || []).push(d));
+    $("drugGroups").innerHTML = Object.keys(g).map((k) => `<section class="gc"><h3>${k}行</h3>${g[k].map((d) => `<button class="${now === drugIndex[MODE][d] && S.drugs.has(d) ? "on" : ""}" data-pick="${esc(d)}">${esc(d)}</button>`).join("")}</section>`).join("")
+      + (MODE === "chozai" ? `<section class="gc"><h3>心不全</h3><button data-dev="心不全報告書">心不全の報告書</button></section>` : "");
+  } else
+  $("drugGroups").innerHTML = Object.entries(R()).filter(([k]) => !S.group || S.group === k).map(([k, r]) =>
+    `<section class="gc"><h3>${esc(shortName(k))}</h3>${r.drugs ? r.drugs.map((d) =>
+      `<button class="${now === k && S.drugs.has(d) ? "on" : ""}" data-pick="${esc(d)}">${esc(d)}</button>`).join("") : `<button class="${now === k ? "on" : ""}" data-dev="${esc(k)}">心不全の報告書</button>`}${MODE === "inhale" && r.drugs.length > 1 ?
+      `<button class="dev ${now === k && !S.drugs.size ? "on" : ""}" data-dev="${esc(k)}">薬を決めずに、吸入器の種類だけで作る</button>` : ""}</section>`).join("");
   $("drugGroups").querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => pickDrug(b.dataset.pick)));
-  $("drugGroups").querySelectorAll("[data-dev]").forEach((b) => (b.onclick = () => { setReport(b.dataset.dev); S.drugs = new Set(); buildReportForm(); render(); }));
-  $("hfBtn").classList.toggle("on", S.report === "心不全報告書");
+  $("drugGroups").querySelectorAll("[data-dev]").forEach((b) => (b.onclick = () => { setReport(b.dataset.dev); S.drugs = new Set(); show("edit"); }));
 }
 function setReport(k) {
   if (S.report !== k) {
-    S.report = k; S.drugs = new Set(); S.evalChoice = ""; S.evalManual = false; S.otherText = "";
+    S.report = k; S.drugs = new Set(); S.evalChoice = ""; S.evalManual = false; S.otherText = ""; S.phase = "talk"; S.open = new Set();
     const r = R()[k]; S.items = (r.hfItems || r.items).map(() => null); S.itemsKey = r.hfItems ? "" : r.items.join("|");
   }
-  buildReportForm(); render();
 }
-function pickDrug(d) { setReport(drugIndex[MODE][d]); if (MODE === "inhale") S.drugs = new Set([d]); else S.drugs.add(d); buildReportForm(); render(); }
+function pickDrug(d) { setReport(drugIndex[MODE][d]); S.drugs = new Set([d]); show("edit"); }
+
+/* ---------- 薬の名前で探す（調剤後・吸入の両方から。ひらがな可） ---------- */
+const norm = (s) => s.normalize("NFKC").toLowerCase().replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/\s+/g, "");
+let sugAt = 0;
+function search() {
+  const q = norm($("drugSearch").value), box = $("sug");
+  if (!q) { box.classList.add("hidden"); return; }
+  const hits = [];
+  [MODE, MODE === "chozai" ? "inhale" : "chozai"].forEach((md) => Object.keys(drugIndex[md]).forEach((d) => {
+    const i = norm(d).indexOf(q); if (i >= 0) hits.push({ md, d, i: (md === MODE ? 0 : 1000) + (i ? 1 : 0) }); }));
+  if ("心不全".includes(q)) hits.push({ md: "chozai", d: "心不全の報告書", hf: true, i: 500 });
+  hits.sort((a, b) => a.i - b.i); sugAt = 0;
+  box.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="${i ? "" : "on"}" data-md="${h.md}" data-n="${esc(h.d)}" ${h.hf ? "data-hf" : ""}><b>${esc(h.d)}</b><small>${h.md === "inhale" ? "吸入指導" : "調剤後"}</small></button>`).join("")
+    : "<p>見つかりません。報告書の対象の薬だけが出ます。</p>";
+  box.classList.remove("hidden");
+  box.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+    $("drugSearch").value = ""; box.classList.add("hidden"); $("drugSearch").blur();
+    if (MODE !== b.dataset.md) setTab(b.dataset.md);
+    if ("hf" in b.dataset) { setReport("心不全報告書"); show("edit"); } else pickDrug(b.dataset.n); }));
+}
 
 /* ---------- 報告書ごとの入力欄 ---------- */
 function buildReportForm() {
   const r = R()[S.report];
   syncItems();
-  $("formBody").classList.remove("hidden");
-  document.querySelectorAll("[data-dev]").forEach((b) => b.classList.toggle("on", b.dataset.dev === S.report && !S.drugs.size));
-  document.querySelectorAll("[data-pick]").forEach((b) => b.classList.toggle("on", S.drugs.has(b.dataset.pick)));
-  $("hfBtn").classList.toggle("on", S.report === "心不全報告書");
+  $("dhName").textContent = S.drugs.size ? [...S.drugs].join("・") : r.drugs ? tabName(S.report) : "心不全の報告書";
+  $("dhKind").textContent = r.drugs ? shortName(S.report) : r.title;
   $("drugCard").classList.toggle("hidden", !r.drugs);
-  $("soloHint").textContent = MODE !== "inhale" ? "" : soloDrug() && OV()[soloDrug()] ? `「${soloDrug()}」だけの報告書です（確認項目もこの薬の手順になっています）。` : "薬を1つ選ぶと、その薬だけの報告書になります。2つ以上選ぶと、吸入器の種類の共通の報告書になります。";
+  $("soloHint").textContent = MODE !== "inhale" ? (r.drugs && r.drugs.length > 1 ? "2つ以上あるときは、ここで追加できます。" : "") : soloDrug() && OV()[soloDrug()] ? `「${soloDrug()}」だけの報告書です（確認項目もこの薬の手順になっています）。` : "薬を1つ選ぶと、その薬だけの報告書になります。2つ以上選ぶと、吸入器の種類の共通の報告書になります。";
   if (r.drugs) {
     $("drugChips").innerHTML = r.drugs.map((d) => `<button class="chip ${S.drugs.has(d) ? "on" : ""}" data-d="${esc(d)}">${esc(d)}</button>`).join("");
     $("drugChips").querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => {
@@ -427,8 +651,9 @@ function buildReportForm() {
     const q = r.hfItems ? it.q : it; const st = S.items[i];
     const okL = r.hfItems ? it.ok : "問題なし", ngL = r.hfItems ? it.ng : "問題あり";
     const other = !r.hfItems && isOther(q);
-    return `<div class="item ${st || ""}"><div class="q">${other ? `その他<input type="text" data-other value="${esc(S.otherText)}" placeholder="内容" style="margin-top:4px">` : qhtml(q)}</div>
-      <div class="tog"><button class="okb ${st === "ok" ? "on" : ""}" data-i="${i}" data-v="ok">${esc(okL)}</button><button class="ngb ${st === "ng" ? "on" : ""}" data-i="${i}" data-v="ng">${esc(ngL)}</button></div></div>`;
+    const ask = MODE === "chozai" && !other ? ((DATA.chozai.cands.ask || {})[S.report.charAt(0)] || [])[i] : "";
+    return `<div class="item ${st || ""}"><div class="q">${other ? `その他<input type="text" data-other value="${esc(S.otherText)}" placeholder="内容" style="margin-top:4px">` : qhtml(q)}${ask ? `<div class="ask">${PHONE}<span>「${esc(ask)}」</span></div>` : ""}</div>
+      <div class="tog"><button class="okb ${st === "ok" ? "on" : ""}" data-i="${i}" data-v="ok">${esc(okL)}</button><button class="ngb ${st === "ng" ? "on" : ""}" data-i="${i}" data-v="ng">${esc(ngL)}</button></div>${st === "ng" ? `<div class="pop" data-pop="${i}"></div>` : ""}</div>`;
   }).join("");
   $("items").querySelectorAll("button[data-i]").forEach((b) => (b.onclick = () => {
     const i = +b.dataset.i; S.items[i] = S.items[i] === b.dataset.v ? null : b.dataset.v; autoEval(); buildReportForm(); render(); }));
@@ -484,7 +709,7 @@ function autoEval() {
 /* ---------- 印刷用紙を描く ---------- */
 function render() {
   const sh = $("sheet");
-  if (!S.report) { sh.innerHTML = `<p class="empty" style="padding:20mm 0;text-align:center">左で${MODE === "inhale" ? "吸入薬" : "薬品名"}を選ぶと、ここに報告書が表示されます。</p>`; sh.className = "sheet"; checkWarn(); return; }
+  if (!S.report) { sh.innerHTML = `<p class="empty" style="padding:20mm 0;text-align:center">${MODE === "inhale" ? "吸入薬" : "薬品名"}を選ぶと、ここに報告書が表示されます。</p>`; sh.className = "sheet"; checkWarn(); return; }
   const r = R()[S.report], inh = MODE === "inhale";
   const hosp = (S.hospital || "").replace(/[\s　]*御中$/, "");
   let h = `<div class="topline"><div class="to"><span class="fill">${esc(hosp || "　　　　　　　　　　")}</span>　<span class="fill">${esc(doctorName() || "　　　　　　　　")}</span>　先生　御侍史</div><div class="rdate">報告日：${wareki(S.reportDate, "令和")}</div></div>`;
@@ -538,36 +763,87 @@ function render() {
 
 /* ---------- 入力漏れの注意（印刷は止めない） ---------- */
 function checkWarn() {
-  const w = [];
-  if (!confReady()) w.push("設定（薬局名・医療機関名）");
-  if (S.report) {
-    const r = R()[S.report]; const list = r.hfItems || itemsOf(r);
-    if (!S.hospital) w.push("医療機関");
-    if (!doctorName()) w.push("担当医");
-    if (!S.patient) w.push("患者名");
-    if (r.drugs && !S.drugs.size) w.push(MODE === "inhale" ? "対象の吸入薬" : "対象薬剤");
-    if (MODE === "chozai" && r.drugs && !S.kubun) w.push("処方区分（新規・変更）");
-    if (MODE === "inhale" && !S.kikkake) w.push("指導のきっかけ");
-    if (MODE === "inhale" && !S.shurui) w.push("指導の種類");
-    const miss = list.filter((it, i) => { const q = r.hfItems ? it.q : it; return !S.items[i] && !isOptional(q) && !isOther(q); }).length;
-    if (miss) w.push(`確認項目（未チェック ${miss}件）`);
-    if (!S.evalChoice) w.push("評価");
-    const sh = $("sheet"), mmpx = 96 / 25.4;
-    const over = [...sh.querySelectorAll("td.fill[style*='height'], .free")].some((c) => {
-      const want = parseFloat(c.style.height || c.style.minHeight); return want && c.offsetHeight > want * mmpx + 3; });
-    if (over) w.unshift("<b>1枚に収まっていません。</b>記入欄の文章を短くしてください（はみ出した部分は印刷されません）");
-  }
-  $("warn").classList.toggle("hidden", !w.length);
-  $("warn").innerHTML = `まだ入っていない項目（このまま印刷すると空欄になります）<ul>${w.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const w = []; let over = false;
+  const add = (sec, name, focus) => w.push({ sec, name, focus });
+  if (!S.report) { $("warn").classList.add("hidden"); return; }
+  const r = R()[S.report]; const list = r.hfItems || itemsOf(r);
+  if (!confReady()) add("settings", "設定（薬局名・医療機関名）");
+  if (!S.patient) add("secPt", "患者名", "patient");
+  if (!S.dob) add("secPt", dobPartial() ? "生年月日（途中）" : "生年月日", !S.dobP.y ? "dobY" : !S.dobP.m ? "dobM" : "dobD");
+  if (S.dob > today()) add("secPt", "生年月日（未来の日付です）", "dobY");
+  if (!S.kofuDate) add("secPt", "処方箋交付日", "kofuDate");
+  if (!S.hospital) add("secPt", "医療機関", "hospital");
+  if (!doctorName()) add("secPt", "担当医", S.doctor === "__free" ? "doctorFree" : "doctor");
+  if (!pharmacistName()) add("secPt", "担当薬剤師", S.pharmacist === "__free" ? "pharmacistFree" : "pharmacist");
+  if (!S.reportDate) add("secPt", "報告日", "reportDate");
+  if (r.drugs && !S.drugs.size) add("drugCard", MODE === "inhale" ? "対象の吸入薬" : "対象薬剤");
+  if (MODE === "chozai" && r.drugs && !S.kubun) add("drugCard", "処方区分");
+  if (MODE === "inhale" && !S.kikkake) add("drugCard", "指導のきっかけ");
+  if (MODE === "inhale" && !S.shurui) add("drugCard", "指導の種類");
+  const miss = list.filter((it, i) => { const q = r.hfItems ? it.q : it; return !S.items[i] && !isOptional(q) && !isOther(q); }).length;
+  if (miss) add("secItems", `確認項目（あと${miss}件）`);
+  if (!S.evalChoice) add("secEval", "評価");
+  const mmpx = 96 / 25.4;
+  over = [...$("sheet").querySelectorAll("td.fill[style*='height'], .free")].some((c) => {
+    const want = parseFloat(c.style.height || c.style.minHeight); return want && c.offsetHeight > want * mmpx + 3; });
+  ["secPt", "drugCard", "secItems", "secEval"].forEach((id) => $(id).classList.toggle("done", !w.some((x) => x.sec === id)));
+  const el = $("warn"); el.classList.remove("hidden"); el.classList.toggle("good", !w.length && !over);
+  el.innerHTML = (over ? `<p class="over"><b>1枚に収まっていません。</b>記入欄の文章を短くしてください（はみ出した部分は印刷されません）</p>` : "")
+    + (w.length ? `<p><b>まだ入っていない項目</b>（このまま印刷すると空欄になります）</p><div class="chips">${w.map((x, i) => `<button class="chip" data-go="${i}">${esc(x.name)}</button>`).join("")}</div>` : over ? "" : "入力もれはありません");
+  el.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { const x = w[+b.dataset.go];
+    if (x.sec === "settings") { $("btnSettings").click(); return; }
+    if (x.sec === "secItems") { S.phase = "talk"; show("edit"); return; }
+    $(x.sec).scrollIntoView({ block: "start" }); if (x.focus) $(x.focus).focus({ preventScroll: true }); }));
 }
 function fitPreview() {
-  const pane = $("preview"), sc = $("scale");
-  const avail = pane.clientWidth - 32, px = 210 * 96 / 25.4;
+  const pane = $("preview"), sc = $("scale"); if (!pane.clientWidth) return;
+  const avail = pane.clientWidth - 28, px = 210 * 96 / 25.4;
   const k = Math.min(1, avail / px); sc.style.transform = `scale(${k})`; sc.style.height = (297 * 96 / 25.4) * k + "px"; sc.style.width = px * k + "px";
 }
-window.addEventListener("resize", fitPreview);
+window.addEventListener("resize", () => { measureTop(); fitPreview(); });
 
+const PHONE = `<svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>`;
 /* ---------- 候補から選ぶ ---------- */
+/* 話す画面：定番1セット（状況＋対応）と「ほかの文を見る」 */
+let shownCands = { st: null, list: [] };
+function renderPops(groups, field) {
+  /* 「問題なし」⇔「問題あり」を変えたら、もう当てはまらない候補文を記入欄から外す（手で書いた文は残る） */
+  const nowList = groups.flatMap((g) => ["s", "a", "b", "p"].flatMap((k) => (g.c[k] || []).map((x) => field[k] + "\n" + x)));
+  if (shownCands.st === S) shownCands.list.filter((x) => !nowList.includes(x)).forEach((x) => { const [f, y] = x.split("\n"); S[f] = (S[f] || "").replace(y + "。", ""); $(f).value = S[f]; });
+  shownCands = { st: S, list: nowList };
+  const inh = MODE === "inhale", T = inh ? {} : DATA.chozai.cands.teiban || {}, PAIR = inh ? DATA.inhale.candidates.teiban || {} : {}, TQ = inh ? DATA.inhale.candidates.teibanByItem || {} : {}, has = (f, x) => (S[f] || "").includes(x + "。");
+  const put = (f, x, on) => { const y = x + "。", v = S[f] || ""; if (on && !v.includes(y)) S[f] = v + y; if (!on) S[f] = v.replace(y, "");
+    /* 手書きの文がなければ、押した順ではなく画面の並び順にそろえる（定番が先） */
+    const inn = [...new Set(order(f))].map((z) => z + "。").filter((z) => S[f].includes(z)); if (inn.join("").length === S[f].length) S[f] = inn.join("");
+    $(f).value = S[f]; };
+  const nm = { s: "状況", a: "対応", b: inh ? "この吸入器だけ" : "この薬だけ", p: "ご提案" };
+  const sets = groups.map((g) => { const qk = inh && g.q && Object.keys(TQ).find((k) => g.q.includes(k)); if (qk) return { s: TQ[qk][0], a: TQ[qk][1] };
+    const [si, ai] = T[g.q] || [0, 0]; const s = g.c.s[si], pa = PAIR[s]; return { s, a: g.c.a.includes(pa) ? pa : g.c.a[ai] }; });
+  const order = (f) => groups.flatMap((g, i) => [...(field.s === f ? [sets[i].s] : []), ...(field.a === f ? [sets[i].a] : []), ...["s", "a", "b", "p"].filter((k) => field[k] === f).flatMap((k) => g.c[k] || [])]).filter(Boolean);
+  const isOn = (x) => (!x.s || has(field.s, x.s)) && (!x.a || has(field.a, x.a));
+  $("allBox").innerHTML = "";
+  groups.forEach((g, gi) => {
+    const x = sets[gi], key = g.i === undefined ? "all" : String(g.i);
+    const more = ["s", "a", "b", "p"].map((k) => [k, (g.c[k] || []).filter((y) => y !== x.s && y !== x.a)]).filter(([, v]) => v.length);
+    const n = more.reduce((m, [, v]) => m + v.filter((y, j) => has(field[more.find((z) => z[1] === v)[0]], y)).length, 0);
+    const box = g.i === undefined ? $("allBox") : document.querySelector(`[data-pop="${g.i}"]`); if (!box) return;
+    box.innerHTML = `${g.i === undefined ? `<div class="allbox"><p class="bt">全部「問題なし」のときの文</p>` : ""}
+      ${x.s || x.a ? `<div class="teib ${isOn(x) ? "on" : ""}">${x.s ? `<span class="tg s">状況</span><span>${esc(x.s)}</span>` : ""}${x.a ? `<span class="tg a">対応</span><span>${esc(x.a)}</span>` : ""}
+        <button class="tei" aria-pressed="${isOn(x)}">${isOn(x) ? `<b>✓ 報告書に入れました</b><u>取り消す</u>` : `<b>＋ ${x.s && x.a ? "この2文" : "この文"}を報告書に入れる</b>`}</button></div>` : ""}
+      ${more.length ? `<details class="mo" ${S.open.has(key) ? "open" : ""}><summary>ほかの文を見る${n ? `（${n}つ選択中）` : ""}</summary>${more.map(([k, v]) => `<div class="cr"><span class="tg ${k}">${nm[k]}</span><div class="chips">${v.map((y) => `<button class="chip ${has(field[k], y) ? "on" : ""}" data-k="${k}" data-t="${esc(y)}">${esc(y)}</button>`).join("")}</div></div>`).join("")}</details>` : ""}${g.i === undefined ? "</div>" : ""}`;
+    const redo = () => { buildCands(); render(); };
+    box.querySelector(".tei").onclick = () => { const on = !isOn(x);
+      const used = (y, k) => sets.some((z, zi) => zi !== gi && z[k] === y && isOn(z));
+      if (x.s && (on || !used(x.s, "s"))) put(field.s, x.s, on); if (x.a && (on || !used(x.a, "a"))) put(field.a, x.a, on); redo(); };
+    box.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { const f = field[b.dataset.k]; put(f, b.dataset.t, !has(f, b.dataset.t)); redo(); }));
+    const d = box.querySelector("details"); if (d) d.ontoggle = () => { d.open ? S.open.add(key) : S.open.delete(key); };
+  });
+  const r = R()[S.report], list = r.hfItems || itemsOf(r);
+  const req = list.map((it, i) => [r.hfItems ? it.q : it, i]).filter(([q]) => !isOptional(q) && !isOther(q)), left = req.filter(([, i]) => !S.items[i]).length;
+  const now = [...new Set([[field.s, "s", "状況"], [field.a, "a", "対応"], [field.p, "p", "ご提案"]].filter(([f], i, A) => A.findIndex((z) => z[0] === f) === i))];
+  $("nowText").innerHTML = `<p class="bt"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h6"/></svg>いま報告書に入っている文</p>` + (now.some(([f]) => S[f]) ? now.filter(([f]) => S[f]).map(([f, k, n]) => `<div><span class="tg ${k}">${settings.detail ? n : "特記事項"}</span><span>${esc(S[f])}</span></div>`).join("") : `<p class="hint" style="margin:0">まだありません。上の文を押すと、ここに出ます。</p>`);
+  $("talkCount").textContent = left ? `まだ${inh ? "確認していない" : "聞いていない"}項目：${left}件` : inh ? "確認項目はすべて入りました" : "聞く項目はすべて入りました";
+}
 function candsFor(q) {
   const out = { s: [], a: [], p: [] };
   const add = (c) => ["s", "a", "p"].forEach((k) => (c[k] || []).forEach((t) => { if (!out[k].includes(t)) out[k].push(t); }));
@@ -591,26 +867,17 @@ function buildCands() {
   const groups = [];
   list.forEach((it, i) => { const q = r.hfItems ? it.q : it;
     if (S.items[i] !== "ng") return;
-    if (!isOther(q)) groups.push({ title: "問題あり：" + q, ng: true, c: candsFor(q) });
+    if (!isOther(q)) groups.push({ title: "問題あり：" + q, q, i, ng: true, c: candsFor(q) });
     else if (MODE === "chozai") { const C = DATA.chozai.cands, o = C.other || { s: [], a: [], p: [] }, x = (C.otherByReport || {})[S.report.charAt(0)] || { s: [], a: [], p: [] };
-      groups.push({ title: "問題あり：その他", ng: true, c: { s: x.s.concat(o.s), a: x.a.concat(o.a), p: (x.p || []).concat(o.p || []) } }); }
+      groups.push({ title: "問題あり：その他", i, ng: true, c: { s: o.s.concat(x.s), a: o.a.concat(x.a), p: (o.p || []).concat(x.p || []) } }); }
     else if (MODE === "inhale") { const o = (DATA.inhale.candidates.other || {})[S.report];
-      if (o && (o.s.length || o.a.length)) groups.push({ title: "問題あり：その他（手入れ・保管・吸入後の体調など）", ng: true, c: (() => { const d = soloDrug(), ics = R()[S.report].ics || []; const noIcs = d && !ics.includes(d);
+      if (o && (o.s.length || o.a.length)) groups.push({ title: "問題あり：その他（手入れ・保管・吸入後の体調など）", i, ng: true, c: (() => { const d = soloDrug(), ics = R()[S.report].ics || []; const noIcs = d && !ics.includes(d);
         const f = (arr) => noIcs ? arr.filter((t) => !/声がれ|白い苔|うがい|食事の前|症状が続く/.test(t)) : arr;
         return dropOtherDrugs({ s: f(o.s), a: f(o.a), p: f(o.p || []) }); })() }); } });
   if (!groups.length && S.items.some((x) => x === "ok") && !S.items.includes("ng")) groups.push({ title: "全部問題なしのとき", c: allokC });
   const detail = settings.detail;
   const field = { s: detail ? "situation" : "note", a: detail ? "action" : "note", b: detail ? "action" : "note", p: detail ? "proposalText" : "note" };
-  const label = { s: "状況", a: "対応", b: MODE === "inhale" ? "対応（この吸入器だけ）" : "対応（この薬だけ）", p: "ご提案" };
-  const html = groups.length ? `<p class="ct">タップすると記入欄に入ります（もう一度タップで取り消し）。入ったあとに書き直しもできます。</p>` + groups.map((g) =>
-    `<div class="cg"><p class="cgt ${g.ng ? "ng" : ""}">${esc(g.title)}</p>${["s", "a", "b", "p"].filter((k) => (g.c[k] || []).length).map((k) =>
-      `<div class="cr ${k === "b" ? "cr-b" : ""}"><span>${k === "a" && (g.c.b || []).length ? "対応（共通）" : label[k]}</span><div class="chips">${g.c[k].map((t) =>
-        `<button class="chip ${(S[field[k]] || "").includes(t + "。") ? "on" : ""}" data-f="${field[k]}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`).join("")}</div>`).join("")
-    : `<p class="ct">確認項目で「問題あり」を押すと、その項目の候補がここに出ます。全部「問題なし」のときの候補も出ます。</p>`;
-  ["candDetail", "candSimple"].forEach((id) => { $(id).innerHTML = html; $(id).querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => {
-    const f = b.dataset.f, t = b.dataset.t + "。"; let v = S[f] || "";
-    v = v.includes(t) ? v.replace(t, "") : v + t;
-    S[f] = v; $(f).value = v; buildCands(); render(); })); });
+  renderPops(groups, field);
 }
 
 /* ---------- 共通の入力欄 ---------- */
@@ -624,11 +891,29 @@ function fillSelects() {
   $("pharmacist").innerHTML = CONF.pharmacists.map((d) => `<option>${esc(d)}</option>`).join("") + `<option value="__free">その他（入力）</option><option value="">（空欄）</option>`;
 }
 function bindCommon() {
-  TEXT_IDS.forEach((id) => $(id).addEventListener("input", (e) => { S[id] = e.target.value; render(); if (["situation", "action", "note", "proposalText"].includes(id)) buildCands(); }));
+  TEXT_IDS.forEach((id) => $(id).addEventListener("input", (e) => { S[id] = e.target.value; if (id === "reportDate") fillDob(); render(); if (["situation", "action", "note", "proposalText"].includes(id)) buildCands(); }));
+  [["dobE", "e"], ["dobY", "y"], ["dobM", "m"], ["dobD", "d"]].forEach(([id, k]) => ($(id).onchange = (e) => { S.dobP[k] = e.target.value;
+    if (!(S.dobP.y && S.dobP.m && S.dobP.d)) S.dob = ""; fillDob(); render(); }));
   $("doctor").onchange = (e) => { S.doctor = e.target.value; $("doctorFree").classList.toggle("hidden", S.doctor !== "__free"); render(); };
   $("pharmacist").onchange = (e) => { S.pharmacist = e.target.value; $("pharmacistFree").classList.toggle("hidden", S.pharmacist !== "__free"); render(); };
-  $("drugSearch").addEventListener("input", (e) => { if (drugIndex[MODE][e.target.value]) { pickDrug(e.target.value); e.target.value = ""; } });
-  $("hfBtn").onclick = () => setReport("心不全報告書");
+  const ds = $("drugSearch");
+  ds.addEventListener("input", search); ds.addEventListener("focus", search);
+  ds.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    const bs = [...$("sug").querySelectorAll("button")];
+    if (e.key === "Escape") { ds.value = ""; $("sug").classList.add("hidden"); return; }
+    if ($("sug").classList.contains("hidden") || !bs.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sugAt = (sugAt + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length;
+      bs.forEach((b, i) => b.classList.toggle("on", i === sugAt)); bs[sugAt].scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter") { e.preventDefault(); bs[sugAt].click(); } });
+  document.addEventListener("pointerdown", (e) => { if (!$("searchBox").contains(e.target)) $("sug").classList.add("hidden"); });
+  $("btnChange").onclick = () => { S.group = ""; show("pick"); };
+  document.querySelectorAll("[data-phase]").forEach((b) => (b.onclick = () => { S.phase = b.dataset.phase; show("edit"); }));
+  $("btnFinish").onclick = () => { S.phase = "finish"; show("edit"); };
+  document.querySelectorAll("[data-sort]").forEach((b) => (b.onclick = () => { SORT = b.dataset.sort; store.set("houkoku-sort", SORT); buildDrugPicker(); }));
+  $("btnBack").onclick = () => show("edit");
+  $("btnToPreview").onclick = () => $("preview").scrollIntoView({ block: "start" });
+  $("btnPrintM").onclick = () => window.print();
   $("btnAllOk").onclick = () => {
     const r = R()[S.report]; const list = r.hfItems || itemsOf(r);
     list.forEach((it, i) => { const q = r.hfItems ? it.q : it; if (!isOptional(q) && !isOther(q) && S.items[i] !== "ng") S.items[i] = "ok"; });
@@ -636,9 +921,9 @@ function bindCommon() {
   };
   $("btnPrint").onclick = () => window.print();
   $("btnNew").onclick = () => {
-    if (S.report && !window.confirm("入力した内容を消して、新しい報告書を始めますか？")) return;
-    S = fresh(); STATES[MODE] = S; fillInputs(); $("formBody").classList.add("hidden");
-    buildDrugPicker(); render(); window.scrollTo(0, 0);
+    const nb = $("btnNew"); if (!nb.dataset.sure) { const old = nb.innerHTML; nb.dataset.sure = "1"; nb.textContent = "もう一度押すと、入力を消します";
+      setTimeout(() => { nb.innerHTML = old; delete nb.dataset.sure; }, 4000); return; }
+    S = fresh(); STATES[MODE] = S; fillInputs(); show("pick");
   };
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
   /* 設定 */
@@ -691,6 +976,7 @@ function bindCommon() {
 }
 function fillInputs() {
   TEXT_IDS.forEach((id) => ($(id).value = S[id] || ""));
+  fillDob();
   const optVals = (sel) => [...$(sel).options].map((o) => o.value);
   if (S.doctor && !optVals("doctor").includes(S.doctor)) S.doctor = "";
   $("doctor").value = S.doctor; $("doctorFree").classList.toggle("hidden", S.doctor !== "__free");
