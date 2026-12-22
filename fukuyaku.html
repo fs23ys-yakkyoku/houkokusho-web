@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>服薬情報等提供書（トレーシングレポート）作成</title>
 <meta name="robots" content="noindex, nofollow">
@@ -12,15 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* 色（パステル）：main=塗り、mink=その上の字、page=地、soft=うすい塗り、pop=差し色 */
-  --main:#a6ddd2; --mink:#17494a; --page:#e6f6f3; --soft:#eef9f7; --pop:#ffd9c9; --popi:#8a4526;
-  --edge:#a3b7b7;
-  --bg:var(--page); --panel:#fff; --panel2:#fff; --ink:#23393a; --sub:#566869;
-  --line:#cddada; --accent:var(--mink); --accent-d:var(--mink); --accent-soft:var(--soft);
-  --warn-bg:#fff5d6; --warn-line:#e6bf55; --warn-ink:#5c3d00;
-  --danger-bg:#fff2ed; --danger-line:#c4512b; --danger-ink:#8a2c0e;
-  --ok-bg:#effaf2; --ok-line:#17522f; --ok-ink:#17522f; --okf:#bfe8cc;
-  --out-bg:#fff; --radius:24px; --shadow:none;
+--bg:#f8fafc; --panel:#ffffff; --panel2:#ffffff; --ink:#1a1a1a; --sub:#5f6366;
+--line:#d9d9d6; --accent:#0E5E63; --accent-d:#0b4c50; --accent-soft:#e6f0f0;
+--warn-bg:#fff4d6; --warn-line:#d9a400; --warn-ink:#5c3d00;
+--danger-bg:#fdecea; --danger-line:#c0392b; --danger-ink:#8c1d18;
+--ok-bg:#eaf6ee; --ok-line:#1d6b3a; --ok-ink:#1d5c3d;
+--out-bg:#ffffff; --radius:8px;
+--shadow:0 1px 2px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#101a1d; --panel:#1a272b; --panel2:#1f2f34; --ink:#e3edef; --sub:#9db4bb;
+--line:#33474e; --accent:#2fb3bf; --accent-d:#7fd3db; --accent-soft:#173a3f;
+--warn-bg:#3a2f14; --warn-line:#c99a35; --warn-ink:#f2d492;
+--danger-bg:#3d1a18; --danger-line:#e07a74; --danger-ink:#f6c0bb;
+--ok-bg:#173328; --ok-line:#4cb183; --ok-ink:#a9dfc4;
+--out-bg:#162226; --shadow:0 1px 3px rgba(0,0,0,0.35);
+}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -62,6 +70,7 @@ border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:13.5px;line-hei
 .calc-note details[open]{padding-bottom:4px}
 .calc-note .how{display:block;font-size:12.5px;opacity:.9}
 .phone-ico{width:1.05em;height:1.05em;vertical-align:-0.16em;margin-right:4px;color:#1f6fd6}
+@media (prefers-color-scheme: dark){.phone-ico{color:#6db3f2}}
 .calc-note.danger{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink);font-weight:700}
 .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:16px;align-items:start}
 @media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -276,55 +285,6 @@ h2>.tic{width:22px;height:22px;margin-right:-2px}
 .addc button{min-height:40px;padding:5px 14px;border:1.5px solid var(--ink);border-radius:20px;background:var(--panel);font-size:14px;text-align:left}
 .addc button.on{background:var(--ink);color:var(--panel)}
 @media (max-width:420px){.er{flex-wrap:wrap}.er input{flex-basis:100%}.er button{flex:1}}
-
-/* ===== 見た目（丸い形・パステル。報告書作成ページとそろえる） ===== */
-section.card{border:0;padding:20px}
-.mode-tabs{gap:8px}
-.mode-tabs>button,.mode-tabs>button.active{border:0;border-radius:22px}
-.mode-tabs>button.active,.steps2 button.on,.goto,.er button,.trig button.on,.addc button.on,.opts button.on,.copy-btn.next,
-.seg>label>input:checked+.pill,.chipgrid>label>input:checked+.pill{background:var(--main);border-color:var(--main);color:var(--mink);font-weight:700}
-.mode-tabs>button.active small{color:var(--mink)}
-.chipgrid.danger-chips>label>input:checked+.pill{background:#ffc2ad;border-color:#ffc2ad;color:#7a270b}
-.steps2{background:#fff;border-radius:26px;padding:4px}
-.steps2 button{border:0;border-radius:22px;background:none}
-.goto,.er button{border-radius:25px}
-h2>.num{background:var(--main);color:var(--mink)}
-.calc-note,.askdoc,.tip,.warn,.privacy,.point-box{border:0;border-radius:18px}
-.warn{padding:10px 16px}
-.warn.danger,.calc-note.danger{background:#ffe3d9}
-.trig button,.trig button.other{border:0;border-radius:22px;background:var(--soft);padding:12px 16px}
-.trig button.on small{color:var(--mink)}.trig button.on .tic{color:var(--mink)}
-.pat-row>.pat-main{border:0;border-radius:18px;background:var(--soft)}
-.star-btn{border:0;border-radius:18px;background:var(--soft)}
-.badge-ok{background:var(--okf);color:#17522f;border-radius:10px}.badge-x{background:#ffc2ad;color:#7a270b;border-radius:10px}
-.pill-stack{border-radius:20px}
-input[type="text"],input[type="search"],input[type="number"],select,textarea{border-radius:14px}
-input:focus,select:focus,textarea:focus{outline-color:var(--main)}
-.copy-btn,.wh button,.reset-btn{border:0;border-radius:22px;background:var(--soft);min-height:44px}
-.privacy .reset-btn{background:#fff}
-.copy-btn.next{box-shadow:none}
-.copy-btn.copied{background:var(--okf);color:#17522f}
-.copy-status{border:0;border-radius:16px}.copy-status.done{background:var(--okf)}
-.edit{border-radius:20px;border-color:#f3d98f}
-.opts button,.addc button{border-radius:20px;border-color:var(--line)}
-.blank{border-radius:8px;border-bottom:0}
-.blank.empty{background:#ffe9a8}
-.blank.now{outline-color:#e6bf55}
-details.steps{border:0}
-/* 境目の線（丸くしても、区切りは残す） */
-section.card,details.steps,.steps2,.mode-tabs>button{border:1px solid var(--line)}
-.mode-tabs>button.active{border-color:var(--main)}
-.calc-note,.askdoc,.tip,.warn{border:1px solid #e8cd84}
-.calc-note.danger,.warn.danger{border-color:#f2b9a5}
-.privacy,.copy-status{border:1px solid var(--line)}
-.trig button,.trig button.other,.pat-row>.pat-main,.star-btn,.copy-btn,.wh button,.reset-btn{border:1px solid var(--edge)}
-.trig button.on,.copy-btn.next{border-color:var(--main)}.copy-btn.copied,.copy-status.done{border-color:#8fcaa3}
-.pill,.opts button,.addc button,input[type="text"],input[type="search"],input[type="number"],select,textarea{border-color:var(--edge)}
-#formA .field+.field{border-top:1px solid var(--line);padding-top:14px}
-#formA .grid2 .field+.field{border-top:0;padding-top:0}
-@media (max-width:560px){#formA .grid2 .field+.field{border-top:1px solid var(--line);padding-top:14px}}
-#formA .grid2{margin-bottom:14px}
-#formA .grid2+.field{border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
