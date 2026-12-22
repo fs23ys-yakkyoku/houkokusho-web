@@ -102,7 +102,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.6}
 .gc button:hover{background:var(--sel)}
 .gc button::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
 .gc button.on{background:var(--sel);box-shadow:inset 4px 0 var(--accent)}
-.gc button.dev{font-weight:500;color:var(--accent)}
+.gc button.dev{font-weight:500;color:var(--ink)}
 .rule{background:#fff4d6;border:1.5px solid #d9a400;border-radius:8px;margin:0 0 14px;font-size:14px;line-height:1.65}
 .rule summary{cursor:pointer;padding:10px 14px;font-weight:700}
 .rule ul{margin:0;padding:0 14px 10px 34px}
@@ -291,6 +291,8 @@ input[type=text],input[type=date],select,textarea{border-radius:14px;padding:8px
 .mbar{border-radius:24px 24px 0 0}
 /* 問題ありと候補文の間の点線 */
 .pop{border-top:1px dashed #e6a78f;padding-top:12px;margin-top:4px}
+/* スマホでも、上のボタンを1段に収める */
+@media screen and (max-width:480px){.tw{column-gap:8px}.acts{gap:6px}.acts .tbtn{padding:0 9px;font-size:13px;gap:4px;white-space:nowrap}.top h1{white-space:nowrap}}
 /* 1 話しながら聞く／2 仕上げて印刷：1本の丸い枠の中で切り替わる */
 .steps{border:1px solid var(--edge);background:var(--soft);margin:14px 20px;padding:4px;border-radius:27px;gap:4px}
 .steps button,.steps button.on{border:0;border-radius:22px;min-height:44px}
@@ -372,7 +374,7 @@ input[type=text],input[type=date],select,textarea{border-radius:14px;padding:8px
   .mode button{flex:1 1 auto;padding:0 6px;font-size:14px}
   .mode .mic{display:none}
   .acts{margin-left:auto}
-  .acts .tbtn{padding:0 11px;font-size:14px}
+  .acts .tbtn{font-size:13px;padding:0 9px}
   #btnPrint{display:none}
   .setup{margin:12px 12px 0}
   .pick,.wrap{padding:12px}
@@ -400,7 +402,7 @@ input[type=text],input[type=date],select,textarea{border-radius:14px;padding:8px
     <button data-tab="fuku"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h6"/></svg>服薬情報等提供書</button>
   </div>
   <div class="acts" id="appBtns">
-    <button class="tbtn" id="btnNew"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新しく作る</button>
+    <button class="tbtn" id="btnNew"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>次の患者さんへ</button>
     <button class="tbtn" id="btnSettings"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>設定</button>
     <button class="tbtn f" id="btnPrint"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>印刷</button>
   </div>
@@ -598,6 +600,13 @@ const doctorName = () => S.doctor === "__free" ? S.doctorFree : S.doctor;
 const pharmacistName = () => S.pharmacist === "__free" ? S.pharmacistFree : S.pharmacist;
 
 /* ---------- タブ ---------- */
+/* 「次の患者さんへ」：1回目は確かめるだけ。4秒以内にもう一度押すと消す */
+let newTimer = 0, newHTML = "";
+function newSure(on) {
+  const nb = $("btnNew"); if (!newHTML) newHTML = nb.innerHTML;
+  clearTimeout(newTimer); newTimer = 0; nb.innerHTML = on ? "もう一度で消えます" : newHTML;
+  if (on) newTimer = setTimeout(() => newSure(false), 4000);
+}
 function setTab(t) {
   document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
   store.set(TKEY, t);
@@ -605,9 +614,9 @@ function setTab(t) {
   $("appPanel").classList.toggle("hidden", isFuku);
   $("kindTabs").classList.toggle("hidden", isFuku); $("searchBox").classList.toggle("hidden", isFuku);
   $("fukuPanel").classList.toggle("hidden", !isFuku);
-  $("appBtns").style.display = isFuku ? "none" : "flex";
+  $("btnSettings").classList.toggle("hidden", isFuku); newSure(false);
   $("setupBar").classList.toggle("hidden", isFuku || confReady());
-  if (isFuku) { document.body.classList.remove("editing"); measureTop(); if (!$("fukuFrame").src) $("fukuFrame").src = "fukuyaku.html"; return; }
+  if (isFuku) { $("btnNew").classList.remove("hidden"); $("btnPrint").classList.add("hidden"); document.body.classList.remove("editing"); measureTop(); if (!$("fukuFrame").src) $("fukuFrame").src = "fukuyaku.html"; return; }
   if (MODE !== t || !S) {
     if (S) STATES[MODE] = S;
     MODE = t; S = STATES[MODE] || fresh();
@@ -995,9 +1004,10 @@ function bindCommon() {
   };
   $("btnPrint").onclick = () => window.print();
   $("btnNew").onclick = () => {
-    const nb = $("btnNew"); if (!nb.dataset.sure) { const old = nb.innerHTML; nb.dataset.sure = "1"; nb.textContent = "もう一度押すと、入力を消します";
-      setTimeout(() => { nb.innerHTML = old; delete nb.dataset.sure; }, 4000); return; }
-    S = fresh(); STATES[MODE] = S; fillInputs(); show("pick");
+    if (!newTimer) { newSure(true); return; }
+    newSure(false);
+    if (!$("fukuPanel").classList.contains("hidden")) { $("fukuFrame").contentWindow.postMessage("houkokusho-reset", "*"); window.scrollTo(0, 0); return; }
+    S = fresh(); STATES[MODE] = S; fillInputs(); show("pick"); window.scrollTo(0, 0);
   };
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
   /* 設定 */
