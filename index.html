@@ -590,7 +590,9 @@ function buildCands() {
     if (S.items[i] !== "ng") return;
     if (!isOther(q)) groups.push({ title: "問題あり：" + q, ng: true, c: candsFor(q) });
     else if (MODE === "inhale") { const o = (DATA.inhale.candidates.other || {})[S.report];
-      if (o && (o.s.length || o.a.length)) groups.push({ title: "問題あり：その他（手入れ・保管・吸入後の体調など）", ng: true, c: dropOtherDrugs({ s: o.s, a: o.a, p: o.p || [] }) }); } });
+      if (o && (o.s.length || o.a.length)) groups.push({ title: "問題あり：その他（手入れ・保管・吸入後の体調など）", ng: true, c: (() => { const d = soloDrug(), ics = R()[S.report].ics || []; const noIcs = d && !ics.includes(d);
+        const f = (arr) => noIcs ? arr.filter((t) => !/声がれ|白い苔|うがい|食事の前|症状が続く/.test(t)) : arr;
+        return dropOtherDrugs({ s: f(o.s), a: f(o.a), p: f(o.p || []) }); })() }); } });
   if (!groups.length && S.items.some((x) => x === "ok") && !S.items.includes("ng")) groups.push({ title: "全部問題なしのとき", c: allokC });
   const detail = settings.detail;
   const field = { s: detail ? "situation" : "note", a: detail ? "action" : "note", p: detail ? "proposalText" : "note" };
