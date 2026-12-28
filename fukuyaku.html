@@ -395,6 +395,17 @@ h2>.num{display:none}
 html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 .tabs{overscroll-behavior-x:contain}
 button,a,label,summary,select{touch-action:manipulation}
+/* ===== 文字とボタンの大きさ：3つの画面で同じ決まり =====
+   カード見出し17太／小見出し15太／項目名15太／読み上げる質問14／説明13／選ぶボタン14.5・高さ44／入力欄16／進む16・高さ50 */
+section.card{padding:16px 18px}section.card>h2{font-size:17px;font-weight:900}
+.flabel,.flabel[style]{font-size:15px!important}.flabel>.opt{font-size:13px}
+.seg .pill,.seg>label>input:checked+.pill{font-size:14.5px}
+.chipgrid .pill{font-size:14.5px}
+.pill-stack>span{font-size:15px;font-weight:700}.pill-stack>small{font-size:14px;opacity:1;line-height:1.5}
+.trig button small,.pat-row>.pat-main small,.notice-grid>button small,.mode-tabs>button>small{font-size:13px}
+input[type="text"],input[type="search"],input[type="number"],select,textarea{font-size:16px}
+.copy-btn{font-weight:700}
+@media (max-width:560px){section.card{padding:15px 14px}}
 </style>
 </head>
 <body>
